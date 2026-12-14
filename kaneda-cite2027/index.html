@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KANEDA × CITE JAPAN 2027｜ご提案資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--base:#FBF8F4;--blush:#F8EFEC;--paper:#FFFDFA;--ink:#4A3B36;--sub:#7D6E68;--line:#E6D8D0;--gold:#C2A57A;--a:#9C7B62;--b:#C98A9C;--c:#6F8F7B}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--base);color:var(--ink);font:15px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif}
+.wrap{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.left{padding:clamp(32px,7vw,96px) clamp(24px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.right{background:var(--blush);display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,22px);padding:40px}
+.arch{width:clamp(80px,12vw,170px);aspect-ratio:1/2.1;border-radius:999px 999px 6px 6px;border:1px solid var(--gold);padding:6px}
+.arch i{display:block;width:100%;height:100%;border-radius:999px 999px 3px 3px}
+.arch:nth-child(1) i{background:linear-gradient(180deg,#f3eae1,#d9c3ae)}
+.arch:nth-child(2) i{background:linear-gradient(180deg,#f8e9ee,#e7bfcb)}
+.arch:nth-child(3) i{background:linear-gradient(180deg,#e7efe9,#b9cdbf)}
+.eyebrow{font:400 13px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--gold)}
+h1{font:400 clamp(30px,4vw,46px)/1.45 "Shippori Mincho",serif;margin:0;letter-spacing:.04em}
+.sub{color:var(--sub);margin:0}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:420px}
+input{flex:1 1 220px;font:inherit;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);outline:none}
+input:focus-visible{border-color:var(--gold);box-shadow:0 0 0 3px #c2a57a33}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:12px 26px;border:1px solid var(--gold);background:var(--paper);color:var(--ink)}
+button:hover{background:#fff}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.msg{min-height:1.6em;color:#a0545f;font-size:13px;margin:0}
+.list{display:grid;gap:12px;max-width:520px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.item b{font:400 17px/1.4 "Shippori Mincho",serif;display:block}
+.item small{color:var(--sub);font-size:12px}
+.item button{padding:9px 20px;white-space:nowrap}
+.plans{display:flex;gap:8px;flex-wrap:wrap}
+.plans button{padding:7px 16px;font-size:13px}
+.note{font-size:12px;color:var(--sub);margin:0}
+.foot{font:400 12px/1 "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--sub)}
+[hidden]{display:none!important}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}.right{order:-1;padding:28px}.arch{width:22vw}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="left">
+    <div class="eyebrow">KANEDA × CITE JAPAN 2027</div>
+    <h1>展示会で、<br>新たな出会いを</h1>
+    <p class="sub">カネダ株式会社 御中　化粧品原料の体験ブース　3案のご提案<br>株式会社タカヨシ</p>
+
+    <section id="gate">
+      <form id="f" autocomplete="off">
+        <label for="pw" class="note" style="flex-basis:100%">パスワードを入力してください</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+        <button type="submit" id="go">ひらく</button>
+      </form>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="menu" hidden>
+      <div class="list">
+        <div class="item"><div><b>3Dで見る</b><small>3案を切り替えて、正面・鳥瞰・平面で見比べられます</small></div>
+          <div class="plans"><button data-open="#A">A</button><button data-open="#B">B</button><button data-open="#C">C</button><button data-open="#C-diagnosis">診断</button></div></div>
+        <div id="files"></div>
+      </div>
+      <p class="msg" id="msg2" role="status" aria-live="polite"></p>
+      <p class="note">3Dはこのページの中で開きます。戻るときはページを再読み込みしてください。</p>
+    </section>
+    <div class="foot">TAKAYOSHI CO., LTD.</div>
+  </main>
+  <div class="right" aria-hidden="true"><div class="arch"><i></i></div><div class="arch"><i></i></div><div class="arch"><i></i></div></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const hex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+let key = null, index = [], manifest = null;
+const store = { get(){ try{ return sessionStorage.getItem('kpw') }catch(e){ return null } }, set(v){ try{ sessionStorage.setItem('kpw', v) }catch(e){} } };
+
+async function derive(pw){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name:'PBKDF2', salt: hex(manifest.salt), iterations: manifest.iter, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+}
+async function dec(buf){
+  const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  return crypto.subtle.decrypt({ name:'AES-GCM', iv: b.slice(0,12) }, key, b.slice(12));
+}
+async function unlock(pw){
+  if(!manifest) manifest = await (await fetch('manifest.json', { cache:'no-cache' })).json();
+  key = await derive(pw);
+  try { await dec(hex(manifest.check)); } catch(e){ key = null; throw new Error('bad'); }
+  index = JSON.parse(new TextDecoder().decode(await dec(hex(manifest.index))));
+  store.set(pw);
+}
+async function fetchFile(id, onp){
+  const r = await fetch('d/' + id); const total = +r.headers.get('content-length') || 0;
+  const rd = r.body.getReader(); const parts = []; let got = 0;
+  for(;;){ const { done, value } = await rd.read(); if(done) break; parts.push(value); got += value.length; if(total && onp) onp(got/total); }
+  const all = new Uint8Array(got); let o = 0; for(const p of parts){ all.set(p, o); o += p.length; }
+  return dec(all);
+}
+function showMenu(){
+  $('gate').hidden = true; $('menu').hidden = false;
+  const box = $('files'); box.innerHTML = ''; box.className = 'list';
+  index.filter(f => f.kind !== '3d').forEach(f => {
+    const d = document.createElement('div'); d.className = 'item';
+    d.innerHTML = `<div><b></b><small></small></div><button>取り出す</button>`;
+    d.querySelector('b').textContent = f.label;
+    d.querySelector('small').textContent = f.name + '　' + (f.size/1048576).toFixed(1) + ' MB';
+    d.querySelector('button').onclick = () => download(f, d.querySelector('button'));
+    box.appendChild(d);
+  });
+}
+async function download(f, btn){
+  btn.disabled = true; const t = btn.textContent;
+  try{
+    const data = await fetchFile(f.id, p => btn.textContent = Math.round(p*100) + '%');
+    const types = { pdf:'application/pdf', pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation', zip:'application/zip' };
+    const url = URL.createObjectURL(new Blob([data], { type: types[f.kind] || 'application/octet-stream' }));
+    const a = document.createElement('a'); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    btn.textContent = '取り出しました';
+  }catch(e){ btn.textContent = t; $('msg2').textContent = '取り出せませんでした。通信状況を確かめて、もう一度お試しください。'; }
+  btn.disabled = false;
+}
+async function open3d(hash){
+  const f = index.find(x => x.kind === '3d'); if(!f) return;
+  $('msg2').textContent = '3Dを読み込んでいます…'; $('msg').textContent = '3Dを読み込んでいます…';
+  const html = new TextDecoder().decode(await fetchFile(f.id, p => { const s = '3Dを読み込んでいます… ' + Math.round(p*100) + '%'; $('msg2').textContent = s; $('msg').textContent = s; }));
+  try{ history.replaceState(null, '', location.pathname + (hash && hash !== '#3d' ? hash : '')); }catch(e){}
+  document.open(); document.write(html); document.close();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if(b) open3d(b.dataset.open); });
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('msg').textContent = '確認しています…'; $('go').disabled = true;
+  try{ await unlock($('pw').value); $('msg').textContent = ''; if(location.hash.length > 1) await open3d(location.hash); else showMenu(); }
+  catch(err){ $('msg').textContent = err.message === 'bad' ? 'パスワードが違います。' : '読み込めませんでした。もう一度お試しください。'; }
+  $('go').disabled = false;
+});
+(async () => { const pw = store.get(); if(pw){ try{ await unlock(pw); if(location.hash.length > 1) await open3d(location.hash); else showMenu(); }catch(e){} } })();
+</script>
+</body>
+</html>
