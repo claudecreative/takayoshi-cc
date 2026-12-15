@@ -3435,7 +3435,7 @@ glow(head,0,0,35,126);wash(q,X,3050,58,920,835)}
  if(j===1){
  cube(q,Wall,-1262,1350,-50,124,2700,100);cube(q,Wall,-100,1350,-50,600,2700,100);cube(q,Wall,1262,1350,-50,124,2700,100);
  cube(q,Wall,-800,2450,-50,800,500,100);cube(q,Wall,650,2490,-50,900,420,100);curtain(q,650,-40,890,2280);
- {const d=group(q,-800,0,0);cube(d,Wall,0,1100,-50,800,2200,90);panel(d,0,1150,-4,700,2000,Wall);frame(d,0,1100,-3,790,2190,edge,3,2)}
+ {storeLeaf=group(q,-1200,0,-50);storeLeaf.userData.motion=true;storeLeaf.rotation.y=-stockOpen*PI/2;const d=group(storeLeaf,400,0,0);cube(d,Wall,0,1100,0,800,2200,90);panel(d,0,1150,-46,700,2000,Wall);frame(d,0,1100,-47,790,2190,edge,3,2);cube(d,brass,330,1000,-50,14,150,8,3)}
  }else{
  if(false){
  let t=group(q,0,0,0);cube(t,Wall,0,2450,-50,2648,500,100);cube(t,Wall,-585,1100,-50,1478,2200,100);cube(t,Wall,1139,1100,-50,370,2200,100);
@@ -4066,8 +4066,8 @@ window.approachFeature=function(n,opened){
  if(n===0 && !storeLeaf)return false;
  if(measure){measure=grid.visible=false;$('mode').children[2].classList.remove('on')}
  displayZoom=-1;const stamp=++featSerial;
- const u=n?V(0,2790,1200):V(-1921,1100,562);
- const r=n?V(.661,.075,1):V(-.866,.42,.5);
+ const u=n?V(0,2790,1200):V(800,1100,-2995);
+ const r=n?V(.661,.075,1):V(.3,.35,-1);
  const d=(n?3140:3710)*Math.max(1,1.23/camera.aspect);
  control.target.copy(u);camera.position.copy(r.normalize().multiplyScalar(d).add(u));control.update();active('views',-1);
  if(n){if(!lit){lit=true;$('mode').children[1].classList.add('on');setLights()}draw();return true}
@@ -4075,7 +4075,7 @@ window.approachFeature=function(n,opened){
  function step(t){
   if(stamp!==featSerial||leaf!==storeLeaf)return;
   let v=ms?Math.min(1,Math.max(0,(t-start)/ms)):1;
-  stockOpen=from+(goal-from)*v*v*(3-2*v);leaf.rotation.y=stockOpen*PI/2;
+  stockOpen=from+(goal-from)*v*v*(3-2*v);leaf.rotation.y=(I===0?-1:1)*stockOpen*PI/2;
   if(v===1)R.shadowMap.needsUpdate=true;draw();if(v<1)requestAnimationFrame(step);
  }
  step(start);return true;
