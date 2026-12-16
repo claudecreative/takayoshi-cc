@@ -139,7 +139,7 @@ $('f').addEventListener('submit', async e => {
   e.preventDefault(); $('msg').textContent = '確認しています…'; $('go').disabled = true;
   try{ await unlock($('pw').value); $('msg').textContent = ''; if(location.hash.length > 1) await open3d(location.hash); else showMenu(); }
   catch(err){ $('msg').textContent = err.message === 'bad' ? 'パスワードが違います。' : '読み込めませんでした。もう一度お試しください。'; }
-  $('go').disabled = false;
+  if($('go')) $('go').disabled = false;
 });
 (async () => { const pw = store.get(); if(pw){ try{ await unlock(pw); if(location.hash.length > 1) await open3d(location.hash); else showMenu(); }catch(e){} } })();
 </script>
