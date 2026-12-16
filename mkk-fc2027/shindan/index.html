@@ -4,104 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>水素導入診断｜三菱化工機 H2&FC EXPO 2027（試作）</title>
+<title>かんたん水素診断｜三菱化工機 H2&FC EXPO 2027（試作）</title>
 <style>
-:root{--teal:#1aa39a;--teal2:#81ccc6;--pale:#e3f4f2;--ink:#1d2b33;--mute:#5b6b72;--red:#e60012;--blue:#1a6fb5}
+:root{--tf:#81d8d0;--teal:#169a91;--deep:#0f5f5a;--ink:#17262c;--mute:#5d6f76;--pale:#eaf7f5;--red:#e60012}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:#f4f8f8;display:flex;align-items:center;justify-content:center}
-.screen{width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:#fff;position:relative;overflow:clip;display:flex;flex-direction:column;font-size:min(1.6vw,2.85vh)}
-header{display:flex;align-items:center;gap:1.2em;padding:1.1em 2em;background:linear-gradient(90deg,var(--teal),#3fb8ae);color:#fff}
-header b{font-size:1.25em;letter-spacing:.06em}
-header small{opacity:.9}
-header .step{margin-left:auto;font-variant-numeric:tabular-nums;font-size:1.1em}
-.leaf{position:absolute;border-radius:0 70% 0 70%;background:var(--pale);z-index:0}
-main{flex:1;min-height:0;overflow:clip;position:relative;z-index:1;padding:1.6em 3em;display:flex;flex-direction:column}
-h1{font-size:2.1em;line-height:1.35;margin:.2em 0 .7em}
-.lead{color:var(--mute);font-size:1.05em;margin-bottom:1em}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:1em;flex:1}
-.opt{border:3px solid var(--teal2);border-radius:1.1em;background:#fff;font:inherit;font-size:1.25em;text-align:left;padding:1em 1.2em;cursor:pointer;display:flex;align-items:center;gap:.8em;color:var(--ink);transition:transform .15s,background .15s}
-.opt:active,.opt:hover{background:var(--pale);transform:scale(.99)}
-.opt i{font-style:normal;flex:none;width:2em;height:2em;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
-.opt span small{display:block;color:var(--mute);font-size:.72em;margin-top:.2em}
-.start{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:1}
-.start .big{font-size:3em;line-height:1.25;margin-bottom:.5em}
-.start .big em{font-style:normal;color:var(--teal)}
-.btn{font:inherit;font-size:1.4em;border:0;border-radius:999px;background:var(--teal);color:#fff;padding:.8em 2.4em;cursor:pointer;box-shadow:0 .4em 1em #1aa39a44}
-.btn.sub{background:#fff;color:var(--teal);border:3px solid var(--teal);box-shadow:none;font-size:1.1em;padding:.6em 1.6em}
-.result{display:grid;grid-template-columns:1.35fr 1fr;gap:2em;flex:1}
-.tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:.25em 1em;font-size:.95em;margin-bottom:.6em}
-.result h2{font-size:2em;line-height:1.3;margin-bottom:.4em}
-.result .prod{font-size:1.35em;color:var(--teal);font-weight:700;margin-bottom:.8em}
-.result p{font-size:1.05em;line-height:1.6;margin-bottom:.8em}
-.fact{background:var(--pale);border-radius:1em;padding:1em 1.2em;font-size:1em;line-height:1.6}
-.fact b{color:var(--teal)}
-.side{display:flex;flex-direction:column;gap:1em}
-.card{border:2px solid #d6e7e5;border-radius:1em;padding:1em 1.2em}
-.card h3{font-size:1em;color:var(--mute);margin-bottom:.4em;font-weight:500}
-.card .v{font-size:1.15em;font-weight:700}
-.qr{width:5.5em;height:5.5em;background:repeating-linear-gradient(45deg,#1d2b33 0 .35em,#fff .35em .7em);border-radius:.4em;float:right;margin-left:.8em;opacity:.85}
-.prog{display:flex;gap:.4em;margin-bottom:1em}
-.prog span{height:.45em;flex:1;border-radius:1em;background:#dbe9e8}
-.prog span.on{background:var(--teal)}
-.foot{display:flex;gap:1em;margin-top:1em}
-.note{position:absolute;left:3.6em;bottom:.8em;color:#9aa;font-size:.7em}
-.gift{background:#fff6d8;border:2px solid #f0c94a;border-radius:1em;padding:.45em 1em;font-size:.9em;line-height:1.35}
-.bars{display:grid;gap:.35em;margin-top:.2em}.bar{display:grid;grid-template-columns:9.5em 1fr 2.6em;align-items:center;gap:.5em;font-size:.82em}.bar s{display:block;height:.7em;border-radius:1em;background:#dbe9e8;overflow:hidden;text-decoration:none}.bar s u{display:block;height:100%;background:var(--teal);text-decoration:none}.bar.top{font-weight:700}.why{font-size:.9em;line-height:1.55;margin:.2em 0 .6em;color:var(--ink)}.why b{color:var(--teal)}.stage{display:inline-block;margin-left:.5em;font-size:.75em;border:2px solid #f0a33a;color:#b86a00;border-radius:999px;padding:.05em .7em;vertical-align:middle}
-.result h2{font-size:1.8em}.result p{font-size:.98em}.fact{font-size:.92em}.card{padding:.7em 1em}.side{gap:.7em}
+html,body{height:100%;background:#0d3b38;overflow:hidden}
+body{font-family:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:linear-gradient(160deg,#f4fbfa 0%,#e3f4f2 55%,#cfeeea 100%);overflow:hidden;border-radius:6px}
+/* floating molecules */
+.bub{position:absolute;bottom:-160px;opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-1150px) rotate(40deg)}}
+header{position:absolute;left:0;right:0;top:0;height:86px;display:flex;align-items:center;padding:0 48px;gap:18px;z-index:5}
+header .mk{width:34px}
+header .co{font-size:22px;font-weight:700;letter-spacing:.04em}
+header .ev{font-size:17px;color:var(--mute);margin-left:4px}
+header .ttl{margin-left:auto;font-size:20px;font-weight:700;color:var(--deep);background:#fff;border-radius:999px;padding:10px 24px;box-shadow:0 6px 18px rgba(15,95,90,.12)}
+#view{position:absolute;inset:86px 0 0 0}
+.scr{position:absolute;inset:0;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+/* start */
+.st-h{position:absolute;left:96px;top:120px;font-size:88px;line-height:1.18;font-weight:900;letter-spacing:-.01em}
+.st-h em{font-style:normal;color:var(--teal)}
+.st-s{position:absolute;left:100px;top:368px;font-size:28px;color:var(--mute);line-height:1.6}
+.st-b{position:absolute;left:96px;top:520px;font:inherit;font-size:40px;font-weight:800;color:#fff;background:var(--teal);border:0;border-radius:999px;padding:30px 76px 30px 64px;box-shadow:0 18px 40px rgba(22,154,145,.38);cursor:pointer;display:flex;align-items:center;gap:22px}
+.st-b:active{transform:scale(.97)}
+.st-b .pulse{position:absolute;inset:0;border-radius:999px;border:4px solid var(--teal);animation:pl 1.8s ease-out infinite}
+@keyframes pl{to{transform:scale(1.18);opacity:0}}
+.st-meta{position:absolute;left:100px;top:690px;display:flex;gap:28px;font-size:22px;color:var(--deep)}
+.st-meta span{background:#fff;border-radius:14px;padding:12px 20px;box-shadow:0 6px 16px rgba(15,95,90,.1)}
+.st-art{position:absolute;right:40px;top:40px;width:720px;height:720px}
+/* question */
+.q-top{position:absolute;left:96px;right:96px;top:28px;display:flex;align-items:center;gap:26px}
+.q-no{width:118px;height:118px;border-radius:32px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;line-height:1;text-align:center;box-shadow:0 12px 28px rgba(22,154,145,.35)}
+.q-no b{display:block;font-size:56px}
+.q-t{font-size:58px;font-weight:900;letter-spacing:-.01em}
+.dots{position:absolute;right:96px;top:-26px;display:flex;gap:10px}
+.dots i{width:46px;height:12px;border-radius:9px;background:#c9e6e3}
+.dots i.on{background:var(--teal)}
+.tiles{position:absolute;left:96px;right:96px;top:196px;bottom:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.tile{position:relative;border:0;border-radius:34px;background:#fff;font:inherit;text-align:center;cursor:pointer;box-shadow:0 14px 34px rgba(15,95,90,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px 26px;transition:transform .18s,box-shadow .18s;overflow:hidden}
+.tile:active,.tile.pick{transform:translateY(-8px) scale(1.02);box-shadow:0 22px 44px rgba(15,95,90,.26)}
+.tile.pick{outline:6px solid var(--teal)}
+.tile .ic{width:250px;height:250px;border-radius:50%;background:var(--pale);display:grid;place-items:center;margin-bottom:26px}
+.tile .ic svg{width:180px;height:180px}
+.tile b{font-size:38px;line-height:1.25;font-weight:800}
+.tile small{display:block;margin-top:12px;font-size:20px;min-height:64px;color:var(--mute);line-height:1.45}
+.tile .k{position:absolute;left:20px;top:18px;width:46px;height:46px;border-radius:50%;background:var(--tf);color:#fff;font-weight:800;font-size:24px;display:grid;place-items:center}
+.back{position:absolute;left:96px;bottom:14px;font:inherit;font-size:22px;color:var(--deep);background:none;border:0;cursor:pointer;padding:10px 4px}
+/* analyzing */
+.an{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.an p{font-size:40px;font-weight:800;color:var(--deep);margin-top:26px}
+/* result */
+.res{position:absolute;inset:0}
+.r-left{position:absolute;left:56px;top:14px;width:900px;bottom:40px;border-radius:40px;overflow:hidden;color:#fff}
+.r-left .bg{position:absolute;inset:0}
+.r-left .scene{position:absolute;right:18px;bottom:16px;width:500px;height:347px}
+.r-tag{position:absolute;left:52px;top:44px;font-size:24px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:8px 22px}
+.r-code{position:absolute;right:40px;top:34px;font-size:54px;font-weight:900;letter-spacing:.06em;background:#fff;border-radius:20px;padding:4px 22px;line-height:1.1}
+.r-type{position:absolute;left:52px;top:132px;font-size:62px;font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.r-prod{position:absolute;left:54px;top:220px;font-size:26px;font-weight:700;opacity:.95}
+.r-stage{display:inline-block;margin-left:12px;font-size:20px;background:#ffd166;color:#5a3d00;border-radius:999px;padding:3px 14px;vertical-align:4px}
+.r-num{position:absolute;left:54px;top:300px;width:330px}
+.r-num .v{font-size:92px;font-weight:900;line-height:1}
+.r-num .v small{font-size:34px;margin-left:4px}
+.r-num .l{font-size:21px;line-height:1.5;margin-top:10px;opacity:.95}
+.r-why{position:absolute;left:44px;bottom:36px;width:350px;font-size:20px;line-height:1.55;background:rgba(0,0,0,.16);border-radius:20px;padding:16px 20px}
+.r-why b{display:block;font-size:17px;opacity:.85;margin-bottom:4px}
+.r-right{position:absolute;left:986px;right:56px;top:14px;bottom:40px;display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border-radius:30px;box-shadow:0 14px 34px rgba(15,95,90,.12);padding:22px 28px}
+.card h3{font-size:21px;color:var(--mute);font-weight:700;margin-bottom:8px}
+.radar{display:flex;align-items:center;gap:8px}
+.radar svg{width:260px;height:217px;flex:none}
+.legend{font-size:20px;line-height:1.9;white-space:nowrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.map{display:flex;gap:18px;align-items:center}
+.map svg{width:280px;height:224px;flex:none}
+.map .go{font-size:28px;font-weight:800;line-height:1.35}
+.map .go small{display:block;font-size:19px;color:var(--mute);font-weight:500;margin-top:8px}
+.foot{display:flex;gap:16px;align-items:stretch}
+.staff{flex:1;border-radius:24px;padding:16px 22px;font-size:21px;line-height:1.45;color:#5a3d00;background:#fff3cf;border:3px solid #f0c94a}
+.staff b{font-size:28px}
+.again{font:inherit;font-size:24px;font-weight:800;color:var(--teal);background:#fff;border:4px solid var(--teal);border-radius:24px;padding:0 26px;cursor:pointer}
+.note{position:absolute;right:28px;bottom:8px;font-size:14px;color:#7f9499;z-index:6}
+#bubs{position:absolute;inset:0;z-index:0;transition:opacity .4s}#view{z-index:2}header{z-index:3}
+body.q #bubs,body.q .note{opacity:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="screen">
- <div class="leaf" style="width:22em;height:22em;right:-6em;bottom:-8em"></div>
- <div class="leaf" style="width:9em;height:9em;left:-3em;bottom:2em;opacity:.7"></div>
- <header><b>水素導入診断</b><small>三菱化工機｜H2 &amp; FC EXPO 2027</small><span class="step" id="step"></span></header>
- <main id="main"></main>
+<div id="stage">
+ <div id="bubs"></div>
+ <header>
+  <svg class="mk" viewBox="-52 -58 104 98"><g fill="#e60012"><path d="M0 0 -17 -29 0 -58 17 -29Z"/><path d="M0 0 -34 0 -51 29 -17 29Z"/><path d="M0 0 17 29 51 29 34 0Z"/></g></svg>
+  <span class="co">三菱化工機</span><span class="ev">H2 &amp; FC EXPO 2027</span>
+  <span class="ttl">かんたん水素診断</span>
+ </header>
+ <div id="view"></div>
  <div class="note">試作版：回答からの目安です。能力・条件は担当者が個別に確認します。</div>
 </div>
 <script>
-// 6問・重み付けスコアで5タイプの適合度を出す（o:オンサイト l:大規模 g:グリーン b:低炭素 c:はこぶ）
-const Q=[
- {q:'水素を、何に使いますか？',o:[['製造工程で使う','熱処理・半導体・ガラス・化学など',{o:3,l:2,b:1}],['電気をつくる','発電・非常用電源',{c:3,g:1,o:1}],['燃料として使う','水素ステーション・FCモビリティ',{o:3,g:1,l:1}],['これから検討する','情報を集めている段階',{c:1,o:1,g:1,b:1}]]},
- {q:'必要な量は、1時間あたりどのくらい？',o:[['〜50 Nm³','小口・試験用',{c:4,o:1}],['50〜300 Nm³','工場の1ライン・ステーション',{o:4,b:1}],['300〜1,000 Nm³','複数ライン・工場全体',{o:2,l:2,b:1}],['1,000 Nm³ 以上','大規模な製造プロセス',{l:5}]]},
- {q:'手に入る原料・エネルギーは？',o:[['都市ガス・LPG','いま使っているガスがある',{o:3,l:2,b:2}],['バイオガス','下水汚泥・食品残さなど',{g:5}],['再エネの電気','太陽光・風力など',{c:4}],['原料はない','水素を届けてほしい',{c:4}]]},
- {q:'いまの水素の調達は？',o:[['ボンベ・カードル','高圧ガスで購入',{o:2,c:2}],['液化水素・ローリー','タンクに受け入れ',{o:3,l:1}],['自社で製造している','設備の更新・増設を検討',{l:2,b:2}],['まだ使っていない','これから導入',{c:1,g:1}]]},
- {q:'いちばん重視することは？',o:[['CO₂を減らす','脱炭素の目標がある',{g:2,b:3}],['安定供給とコスト','止まらない・安く',{o:2,l:2}],['扱いやすさ・安全','法規制や運用の手間を減らしたい',{c:3,o:1}],['実績と信頼','導入例を見て決めたい',{o:2,l:2}]]},
- {q:'導入の時期は？',o:[['1年以内','すぐに使いたい',{o:2,c:1}],['2〜3年後','計画を立てている',{o:1,l:1,g:1,b:1}],['5年以上先','構想の段階',{b:2,g:1,l:1}],['未定','まずは情報収集',{}]]}
-];
-const R={
- o:{t:'オンサイト製造タイプ',p:'小型オンサイト水素製造装置「HyGeia-A」',d:'都市ガスやLPGから、使う場所で高純度の水素をつくります。1基<span style="white-space:nowrap">300 Nm³/h</span>クラスで、台数を組み合わせて能力を合わせられます。運搬の手間と調達のリスクを抑えられます。',f:'HyGeia シリーズは<b>約100基</b>、水素製造装置全体では国内外で<b>約200基</b>の納入実績。製鉄所の試験高炉向けに<b>7基</b>の受注例も。',go:'前面パネル「納入実績マップ」へ'},
- l:{t:'大規模供給タイプ',p:'中型「M-HyGeia 1000」〜大型水素製造装置',d:'1系統あたり 1,000 Nm³/h。系統を組み合わせて、鉄鋼などの大規模なプロセス転換を支えます。',f:'鉄鋼の電炉化向けに<b>3系統</b>を受注（2028年納入予定）。液化水素サプライチェーン向けには<b>8,400 Nm³/h</b>の大型装置を受注。',go:'壁面パネル「水素がつくる未来」へ'},
- g:{t:'地産地消グリーンタイプ',p:'下水バイオガス原料の水素製造システム',d:'下水汚泥などから出るバイオガスを精製し、水素をつくります。地域で生まれる資源で、エネルギーの地産地消を。',f:'福岡市での実証：バイオガス <b>2,400 m³/日</b> から水素 <b>3,300 m³/日</b>（燃料電池車 約65台分）。',go:'「下水バイオガス水素」の模型へ'},
- b:{t:'低炭素（ブルー水素）タイプ',p:'CO₂分離回収型の水素製造',s:'実証中',d:'都市ガスから水素をつくる過程で出る CO₂ を、分離膜（分子ゲート膜）で回収します。いまの原料のまま、排出を減らす道を。',f:'川崎製作所で実証。目標は回収 CO₂ の濃度 <b>90%超</b>・回収率 <b>90%超</b>。',go:'スタッフにご相談ください'},
- c:{t:'はこんで使うタイプ',p:'水素吸蔵合金配送システム／据え置き型「HyDel」',d:'高圧ガスに該当しないタンクに水素をためて運び、燃料電池で電気にします。小口の利用や災害時の電源にも。',f:'吸蔵合金は未圧縮の水素の<b>約1/300</b>の体積にためられ、<b>高圧ガスに該当しない</b>ため扱いやすい。陸上養殖の実証事業にも採用。',go:'体験コーナー「持ってみる水素」へ'}
+/* ---------- scale the 1600x900 stage to the screen ---------- */
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`;stage.style.transformOrigin='center';stage.style.left='50%';stage.style.top='50%';stage.style.marginLeft='0';stage.style.translate='0 0'}
+stage.style.transform='';addEventListener('resize',fit);fit();
+/* ---------- floating H2 molecules ---------- */
+const H2=(c,o)=>`<svg viewBox="0 0 120 70" width="${o}" height="${o*.58}"><line x1="35" y1="35" x2="85" y2="35" stroke="${c}" stroke-width="8"/><circle cx="32" cy="35" r="28" fill="${c}"/><circle cx="88" cy="35" r="28" fill="${c}"/><text x="32" y="45" font-size="28" text-anchor="middle" fill="#fff" font-weight="700" font-family="sans-serif">H</text><text x="88" y="45" font-size="28" text-anchor="middle" fill="#fff" font-weight="700" font-family="sans-serif">H</text></svg>`;
+document.getElementById('bubs').innerHTML=[[820,90,26,0],[1500,60,34,9],[900,70,30,14],[1100,70,38,4],[1400,100,28,18],[1250,80,22,11]].map(([x,s,d,dl])=>`<div class="bub" style="left:${x}px;animation-duration:${d}s;animation-delay:-${dl}s">${H2('#81d8d0',s)}</div>`).join('');
+/* ---------- icons (single line style) ---------- */
+const S='fill="none" stroke="#0f5f5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
+const A='fill="#81d8d0"';
+const I={
+factory:`<svg viewBox="0 0 160 160"><path ${A} d="M20 128V74l30 18V74l30 18V54h22v74z"/><path ${S} d="M16 132h128M20 132V74l30 18V74l30 18V44h22v88M102 70h40v62M114 44V24h12v20"/><path ${S} d="M34 112h10M62 112h10M120 92h10M120 112h10"/></svg>`,
+bolt:`<svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="54" ${A} opacity=".55"/><path fill="#ffd166" stroke="#0f5f5a" stroke-width="6" stroke-linejoin="round" d="M88 22 46 92h30l-8 46 46-72H82z"/></svg>`,
+car:`<svg viewBox="0 0 160 160"><path ${A} d="M22 106l10-30c3-8 9-12 17-12h52c8 0 14 4 18 11l17 31z"/><path ${S} d="M16 106h128v16H16zM22 106l10-30c3-8 9-12 17-12h52c8 0 14 4 18 11l17 31"/><circle cx="48" cy="124" r="13" fill="#fff" stroke="#0f5f5a" stroke-width="6"/><circle cx="114" cy="124" r="13" fill="#fff" stroke="#0f5f5a" stroke-width="6"/><text x="80" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#0f5f5a" font-family="sans-serif">H₂</text></svg>`,
+search:`<svg viewBox="0 0 160 160"><circle cx="68" cy="68" r="40" ${A}/><circle cx="68" cy="68" r="40" ${S}/><path ${S} d="M98 98l36 36" stroke-width="12"/><path ${S} d="M52 60a18 18 0 0 1 18-14"/></svg>`,
+lv:n=>`<svg viewBox="0 0 160 160"><g>${[0,1,2,3].map(i=>`<rect x="${18+i*33}" y="${128-(i+1)*26}" width="24" height="${(i+1)*26}" rx="6" fill="${i<n?'#169a91':'#d6ecea'}"/>`).join('')}</g><path ${S} d="M12 134h136"/></svg>`,
+flame:`<svg viewBox="0 0 160 160"><path fill="#7ec8f0" stroke="#0f5f5a" stroke-width="6" stroke-linejoin="round" d="M80 20c6 26 36 40 36 74a36 36 0 0 1-72 0c0-18 10-28 18-38 2 12 8 18 14 20-6-20 0-40 4-56z"/><path fill="#fff" d="M80 86c4 10 16 14 16 28a16 16 0 0 1-32 0c0-10 8-16 16-28z"/></svg>`,
+bio:`<svg viewBox="0 0 160 160"><path ${A} d="M24 98h112v30H24z"/><path ${S} d="M24 98h112v30H24zM40 98V70c0-20 18-32 40-32s40 12 40 32v28"/><path fill="#6cc070" stroke="#0f5f5a" stroke-width="5" d="M80 30c18-14 40-8 44-2-10 18-30 22-44 14"/><circle cx="58" cy="78" r="6" fill="#0f5f5a"/><circle cx="80" cy="68" r="8" fill="#0f5f5a"/><circle cx="102" cy="80" r="5" fill="#0f5f5a"/></svg>`,
+renew:`<svg viewBox="0 0 160 160"><circle cx="48" cy="50" r="18" fill="#ffd166" stroke="#0f5f5a" stroke-width="5"/><path ${S} d="M48 16v8M48 76v8M14 50h8M74 50h8M24 26l6 6M66 68l6 6M24 74l6-6M66 32l6-6"/><path ${S} d="M112 140V70"/><path fill="#81d8d0" stroke="#0f5f5a" stroke-width="5" stroke-linejoin="round" d="M112 70l-6-44 12 0zM112 70l40 16-6 10zM112 70l-34 26-6-10z"/><circle cx="112" cy="70" r="6" fill="#0f5f5a"/></svg>`,
+truck:`<svg viewBox="0 0 160 160"><path ${A} d="M14 54h82v58H14z"/><path ${S} d="M14 54h82v58H14zM96 74h26l20 22v16H96z"/><circle cx="40" cy="118" r="12" fill="#fff" stroke="#0f5f5a" stroke-width="6"/><circle cx="118" cy="118" r="12" fill="#fff" stroke="#0f5f5a" stroke-width="6"/><text x="55" y="92" text-anchor="middle" font-size="24" font-weight="800" fill="#0f5f5a" font-family="sans-serif">H₂</text></svg>`,
+cyl:`<svg viewBox="0 0 160 160">${[36,80,124].map(x=>`<rect x="${x-17}" y="40" width="34" height="96" rx="16" fill="#81d8d0" stroke="#0f5f5a" stroke-width="5"/><rect x="${x-7}" y="24" width="14" height="18" rx="3" fill="#0f5f5a"/>`).join('')}</svg>`,
+lorry:`<svg viewBox="0 0 160 160"><rect x="10" y="56" width="96" height="52" rx="26" fill="#d9f0ee" stroke="#0f5f5a" stroke-width="6"/><path ${S} d="M106 74h22l20 20v20h-42z"/><circle cx="38" cy="120" r="12" fill="#fff" stroke="#0f5f5a" stroke-width="6"/><circle cx="124" cy="120" r="12" fill="#fff" stroke="#0f5f5a" stroke-width="6"/><text x="58" y="90" text-anchor="middle" font-size="20" font-weight="800" fill="#0f5f5a" font-family="sans-serif">液化H₂</text></svg>`,
+plant:`<svg viewBox="0 0 160 160"><rect x="20" y="60" width="44" height="72" rx="4" ${A} stroke="#0f5f5a" stroke-width="6"/><rect x="80" y="38" width="22" height="94" rx="11" fill="#d9f0ee" stroke="#0f5f5a" stroke-width="6"/><rect x="112" y="70" width="28" height="62" rx="14" fill="#d9f0ee" stroke="#0f5f5a" stroke-width="6"/><path ${S} d="M64 84h16M102 96h10M12 132h138"/></svg>`,
+sprout:`<svg viewBox="0 0 160 160"><path ${S} d="M80 136V76"/><path fill="#6cc070" stroke="#0f5f5a" stroke-width="6" stroke-linejoin="round" d="M80 82c-30 0-46-18-48-40 26 0 46 14 48 40zM80 70c4-26 22-40 50-40-2 26-22 42-50 40z"/><path ${S} d="M40 136h80"/></svg>`,
+co2:`<svg viewBox="0 0 160 160"><path fill="#d9f0ee" stroke="#0f5f5a" stroke-width="6" d="M40 104a26 26 0 0 1 4-52 34 34 0 0 1 64-6 28 28 0 0 1 8 56z"/><text x="76" y="88" text-anchor="middle" font-size="30" font-weight="900" fill="#0f5f5a" font-family="sans-serif">CO₂</text><path fill="#169a91" d="M68 112h18v18h14l-23 22-23-22h14z"/></svg>`,
+shield:`<svg viewBox="0 0 160 160"><path ${A} stroke="#0f5f5a" stroke-width="6" stroke-linejoin="round" d="M80 18l50 18v36c0 34-22 58-50 70-28-12-50-36-50-70V36z"/><path ${S} d="M56 80l16 16 32-34" stroke="#fff" stroke-width="10"/></svg>`,
+hand:`<svg viewBox="0 0 160 160"><path fill="#ffe2c9" stroke="#0f5f5a" stroke-width="6" stroke-linejoin="round" d="M50 136V78c0-8 12-8 12 0V52c0-8 12-8 12 0v22-34c0-8 12-8 12 0v34-26c0-8 12-8 12 0v34-14c0-8 12-8 12 0v44c0 18-12 30-30 30H74c-10 0-18-4-24-14z"/></svg>`,
+medal:`<svg viewBox="0 0 160 160"><path fill="#81d8d0" stroke="#0f5f5a" stroke-width="5" d="M52 14h22l14 40H66zM108 14H86L72 54h22z"/><circle cx="80" cy="96" r="44" fill="#ffd166" stroke="#0f5f5a" stroke-width="6"/><path fill="#fff" d="M80 70l8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z"/></svg>`,
+cal:t=>`<svg viewBox="0 0 160 160"><rect x="22" y="34" width="116" height="104" rx="14" fill="#fff" stroke="#0f5f5a" stroke-width="6"/><path fill="#169a91" d="M22 48a14 14 0 0 1 14-14h88a14 14 0 0 1 14 14v18H22z"/><path ${S} d="M54 22v24M106 22v24"/><text x="80" y="118" text-anchor="middle" font-size="${t.length>2?34:44}" font-weight="900" fill="#0f5f5a" font-family="sans-serif">${t}</text></svg>`
 };
-const CODE={o:'ON',l:'LG',g:'GR',b:'BL',c:'MH'};const ORDER=['o','l','g','b','c'],NAME={o:'オンサイト製造',l:'大規模供給',g:'地産地消グリーン',b:'低炭素（ブルー）',c:'はこんで使う'};
-let a=[],stepEl=document.getElementById('step'),M=document.getElementById('main');
-function score(){const sc={o:0,l:0,g:0,b:0,c:0};a.forEach((k,i)=>{for(const [t,v] of Object.entries(Q[i].o[k][2]))sc[t]+=v});
- // 成立条件：原料と規模で、あり得ないタイプを外す
- if(a[2]!==1)sc.g=0;                 // グリーン＝バイオガスがあるときだけ
- if(a[2]!==0&&a[3]!==2)sc.b=0;       // 低炭素＝都市ガス等で製造する場合だけ
- if(a[1]<2)sc.l=0;                   // 大規模＝300 Nm³/h以上
- if(a[1]===3)sc.c=0;                 // はこぶ＝1,000 Nm³/h以上は対象外
- if(a[2]===3)sc.o=Math.min(sc.o,sc.c-1); // 原料なし＝現地製造より配送を優先
- return sc}
-function rank(sc){return ORDER.slice().sort((x,y)=>sc[y]-sc[x]||ORDER.indexOf(x)-ORDER.indexOf(y))}
-function reasons(t){return a.map((k,i)=>({w:Q[i].o[k][2][t]||0,l:Q[i].o[k][0]})).filter(r=>r.w>=2).sort((x,y)=>y.w-x.w).slice(0,3).map(r=>r.l)}
-function start(){a=[];stepEl.textContent='';M.innerHTML=`<div class="start"><div class="big">6つの質問で<br>あなたに合う<em>水素のつくり方・はこび方</em>がわかります</div><p class="lead">所要時間 約60秒。結果をもとに、展示とスタッフがご案内します。</p><button class="btn" onclick="ask()">診断をはじめる</button></div>`}
-function ask(){const i=a.length;if(i===Q.length)return show();stepEl.textContent=`Q${i+1} / ${Q.length}`;
- M.innerHTML=`<div class="prog">${Q.map((_,k)=>`<span class="${k<=i?'on':''}"></span>`).join('')}</div><h1>${Q[i].q}</h1><div class="opts">${Q[i].o.map((o,k)=>`<button class="opt" onclick="a.push(${k});ask()"><i>${k+1}</i><span>${o[0]}<small>${o[1]}</small></span></button>`).join('')}${i?'':''}</div>`}
-function show(){const sc=score(),rk=rank(sc),top=rk[0],r=R[top],mx=sc[top]||1;stepEl.textContent='RESULT';logResult(top);
- const why=reasons(top);
- M.innerHTML=`<div class="result"><div><span class="tag">あなたに近いのは</span><h2>${r.t}${r.s?`<span class="stage">${r.s}</span>`:''}</h2><div class="prod">${r.p}</div><p class="why">判定の決め手：${why.map(w=>`<b>${w}</b>`).join('／')}</p><p>${r.d}</p><div class="fact">${r.f}</div></div><div class="side"><div class="card"><h3>5タイプとの近さ</h3><div class="bars">${rk.map(t=>`<div class="bar ${t===top?'top':''}"><span>${NAME[t]}</span><s><u style="width:${Math.round(sc[t]/mx*100)}%"></u></s><span>${sc[t]?Math.round(sc[t]/mx*100):'—'}</span></div>`).join('')}</div></div><div class="card"><h3>2番目の候補</h3><div class="v">${R[rk[1]].p}</div></div><div class="card"><h3>このあと見てほしい展示</h3><div class="v">${r.go}</div></div><div class="foot" style="margin-top:0;align-items:center"><div class="gift" style="flex:1">結果コード <b style="font-size:1.3em;color:#b86a00">${CODE[top]}</b><br><small>この画面をスタッフへ</small></div><button class="btn sub" onclick="start()">もう一度</button></div></div></div>`}
-
-// 60秒操作がなければスタート画面へ戻る（展示会の無人時間対策）
-let idle;function poke(){clearTimeout(idle);idle=setTimeout(()=>{if(a.length||stepEl.textContent)start()},60000)}
+/* ---------- questions: [label, sub, icon, weights] ---------- */
+const Q=[
+ {q:'水素を、何に使いますか？',o:[['製造工程','熱処理・半導体・ガラス・化学',I.factory,{o:3,l:2,b:1}],['電気をつくる','発電・非常用電源',I.bolt,{c:3,g:1,o:1}],['燃料として','ステーション・FC車両',I.car,{o:3,g:1,l:1}],['これから検討','情報を集めている段階',I.search,{c:1,o:1,g:1,b:1}]]},
+ {q:'必要な量は、1時間あたり？',o:[['〜50 Nm³','小口・試験用',I.lv(1),{c:4,o:1}],['50〜300 Nm³','工場1ライン・ステーション',I.lv(2),{o:4,b:1}],['300〜1,000 Nm³','複数ライン・工場全体',I.lv(3),{o:2,l:2,b:1}],['1,000 Nm³ 以上','大規模な製造プロセス',I.lv(4),{l:5}]]},
+ {q:'手に入る原料・エネルギーは？',o:[['都市ガス・LPG','いま使っているガスがある',I.flame,{o:3,l:2,b:2}],['バイオガス','下水汚泥・食品残さなど',I.bio,{g:5}],['再エネの電気','太陽光・風力など',I.renew,{c:4}],['原料はない','水素を届けてほしい',I.truck,{c:4}]]},
+ {q:'いまの水素の調達は？',o:[['ボンベ・カードル','高圧ガスで購入',I.cyl,{o:2,c:2}],['液化水素・ローリー','タンクに受け入れ',I.lorry,{o:3,l:1}],['自社で製造','設備の更新・増設を検討',I.plant,{l:2,b:2}],['まだ使っていない','これから導入',I.sprout,{c:1,g:1}]]},
+ {q:'いちばん重視することは？',o:[['CO₂を減らす','脱炭素の目標がある',I.co2,{g:2,b:3}],['安定供給とコスト','止まらない・安く',I.shield,{o:2,l:2}],['扱いやすさ・安全','規制・運用の手間を減らす',I.hand,{c:3,o:1}],['実績と信頼','導入例を見て決めたい',I.medal,{o:2,l:2}]]},
+ {q:'導入の時期は？',o:[['1年以内','すぐに使いたい',I.cal('1年'),{o:2,c:1}],['2〜3年後','計画を立てている',I.cal('2-3'),{o:1,l:1,g:1,b:1}],['5年以上先','構想の段階',I.cal('5年+'),{b:2,g:1,l:1}],['未定','まずは情報収集',I.cal('?'),{}]]}
+];
+/* ---------- results ---------- */
+const COL={o:'#169a91',l:'#1d5d8f',g:'#3f9b4f',b:'#2c74c9',c:'#c27a12'};
+const NAME={o:'オンサイト製造',l:'大規模供給',g:'地産地消グリーン',b:'低炭素（ブルー）',c:'はこんで使う'};
+const CODE={o:'ON',l:'LG',g:'GR',b:'BL',c:'MH'};
+const R={
+ o:{t:'オンサイト製造タイプ',p:'小型オンサイト水素製造装置「HyGeia-A」',v:'約100',u:'基',n:'HyGeiaシリーズの納入実績。都市ガス・LPGから、使う場所で高純度の水素を。',go:'納入実績マップ',gs:'正面右の斜面パネル',spot:[621,473]},
+ l:{t:'大規模供給タイプ',p:'中型「M-HyGeia 1000」〜大型装置',v:'1,000',u:'Nm³/h',n:'1系統あたりの製造量。鉄鋼の電炉化向けに3系統を受注。',go:'壁面パネル',gs:'奥の壁',spot:[500,150]},
+ g:{t:'地産地消グリーンタイプ',p:'下水バイオガス原料の水素製造',v:'3,300',u:'m³/日',n:'福岡市の実証で、バイオガス2,400 m³/日からつくった水素（FCV約65台分）。',go:'下水バイオガス水素の模型',gs:'正面左の模型台',spot:[60,558]},
+ b:{t:'低炭素（ブルー）タイプ',p:'CO₂分離回収型の水素製造',s:'実証中',v:'90',u:'%超',n:'回収するCO₂の濃度・回収率の目標。分離膜で、いまの原料のまま排出を減らす。',go:'スタッフにご相談',gs:'受付・ハイカウンター',spot:[34,86]},
+ c:{t:'はこんで使うタイプ',p:'水素吸蔵合金配送システム／HyDel',v:'約1/300',u:'',n:'未圧縮の水素に比べた体積。高圧ガスに該当しないタンクで、誰でも扱える。',go:'持ってみる水素',gs:'正面左のハイテーブル',spot:[62,464]}
+};
+/* ---------- result scenes ---------- */
+const W='#ffffff';
+const SC={
+o:`<svg viewBox="0 0 620 430"><rect x="40" y="380" width="560" height="10" rx="5" fill="${W}" opacity=".35"/><rect x="120" y="170" width="300" height="210" rx="18" fill="${W}" opacity=".95"/><rect x="150" y="200" width="110" height="150" rx="8" fill="#cfeeea"/><rect x="280" y="200" width="110" height="70" rx="8" fill="#cfeeea"/><rect x="280" y="290" width="110" height="60" rx="8" fill="#cfeeea"/><text x="270" y="166" text-anchor="middle" font-size="26" font-weight="800" fill="${W}" font-family="sans-serif">HyGeia-A</text><path d="M420 300h90v-60" stroke="${W}" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="470" y="140" width="80" height="110" rx="40" fill="${W}"/><text x="510" y="204" text-anchor="middle" font-size="30" font-weight="900" fill="#169a91" font-family="sans-serif">H₂</text></svg>`,
+l:`<svg viewBox="0 0 620 430"><rect x="20" y="380" width="580" height="10" rx="5" fill="${W}" opacity=".35"/>${[0,1,2].map(i=>`<rect x="${60+i*170}" y="${150}" width="130" height="230" rx="12" fill="${W}" opacity=".95"/><rect x="${80+i*170}" y="180" width="40" height="170" rx="20" fill="#cfe0ee"/><rect x="${130+i*170}" y="220" width="40" height="130" rx="8" fill="#cfe0ee"/><text x="${125+i*170}" y="140" text-anchor="middle" font-size="20" font-weight="800" fill="${W}" font-family="sans-serif">1,000</text>`).join('')}<path d="M40 110h560" stroke="${W}" stroke-width="6" stroke-dasharray="12 10" opacity=".6"/></svg>`,
+g:`<svg viewBox="0 0 620 430"><rect x="20" y="380" width="580" height="10" rx="5" fill="${W}" opacity=".35"/><ellipse cx="140" cy="300" rx="100" ry="80" fill="${W}" opacity=".95"/><text x="140" y="310" text-anchor="middle" font-size="24" font-weight="800" fill="#3f9b4f" font-family="sans-serif">下水汚泥</text><path d="M240 300h80" stroke="${W}" stroke-width="12" stroke-linecap="round"/><rect x="320" y="200" width="120" height="180" rx="14" fill="${W}" opacity=".95"/><text x="380" y="300" text-anchor="middle" font-size="18" font-weight="800" fill="#3f9b4f" font-family="sans-serif">精製・改質</text><path d="M440 260h50" stroke="${W}" stroke-width="12" stroke-linecap="round"/><rect x="490" y="160" width="90" height="140" rx="45" fill="${W}"/><text x="535" y="240" text-anchor="middle" font-size="30" font-weight="900" fill="#3f9b4f" font-family="sans-serif">H₂</text><path fill="${W}" d="M110 150c30-40 90-40 110-20-30 40-80 40-110 20z" opacity=".9"/></svg>`,
+b:`<svg viewBox="0 0 620 430"><rect x="20" y="380" width="580" height="10" rx="5" fill="${W}" opacity=".35"/><rect x="80" y="200" width="200" height="180" rx="16" fill="${W}" opacity=".95"/><text x="180" y="300" text-anchor="middle" font-size="24" font-weight="800" fill="#2c74c9" font-family="sans-serif">水素製造</text><rect x="320" y="150" width="40" height="230" rx="10" fill="${W}"/><path d="M340 160v210" stroke="#2c74c9" stroke-width="6" stroke-dasharray="6 8"/><text x="340" y="136" text-anchor="middle" font-size="20" fill="${W}" font-family="sans-serif">分離膜</text><path d="M280 290h40M360 250h70M360 330h70" stroke="${W}" stroke-width="12" stroke-linecap="round"/><rect x="440" y="200" width="100" height="90" rx="45" fill="${W}"/><text x="490" y="258" text-anchor="middle" font-size="28" font-weight="900" fill="#2c74c9" font-family="sans-serif">H₂</text><rect x="440" y="300" width="100" height="70" rx="12" fill="${W}" opacity=".7"/><text x="490" y="346" text-anchor="middle" font-size="24" font-weight="900" fill="#2c74c9" font-family="sans-serif">CO₂</text></svg>`,
+c:`<svg viewBox="0 0 620 430"><rect x="20" y="380" width="580" height="10" rx="5" fill="${W}" opacity=".35"/><rect x="60" y="220" width="300" height="130" rx="20" fill="${W}" opacity=".95"/><rect x="360" y="250" width="110" height="100" rx="14" fill="${W}" opacity=".95"/><circle cx="130" cy="360" r="28" fill="#7a5410"/><circle cx="300" cy="360" r="28" fill="#7a5410"/><circle cx="420" cy="360" r="28" fill="#7a5410"/>${[0,1,2,3].map(i=>`<rect x="${90+i*64}" y="240" width="46" height="90" rx="23" fill="#f3e1bf"/>`).join('')}<rect x="480" y="120" width="70" height="150" rx="35" fill="${W}"/><text x="515" y="204" text-anchor="middle" font-size="26" font-weight="900" fill="#c27a12" font-family="sans-serif">MH</text></svg>`
+};
+/* ---------- booth mini map (top view, 8.1 x 6 m) ---------- */
+function boothMap(spot,color){
+ const [sx,sy]=spot,T=(x,y,t,sz=26,f='#33454d')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" font-weight="700" fill="${f}" font-family="sans-serif">${t}</text>`;
+ return `<svg viewBox="-20 -20 850 680"><rect x="0" y="0" width="810" height="600" rx="12" fill="#f3faf9" stroke="#9fc9c5" stroke-width="5"/>
+ <polygon points="180,6 804,6 804,30 180,192" fill="#dfe5e6"/>${T(330,80,'ストック',24,'#8a9aa0')}
+ <polygon points="205,196 799,37 805,90 219,249" fill="#81d8d0"/>${T(520,215,'壁面パネル',26)}
+ <polygon points="434,469 781,376 809,478 462,571" fill="#81d8d0"/>${T(640,535,'実績マップ',26)}
+ <rect x="4" y="11" width="60" height="150" rx="4" fill="#fff" stroke="#e60012" stroke-width="4"/>${T(120,95,'受付',26)}
+ <rect x="0" y="523" width="120" height="74" rx="4" fill="#81d8d0"/>${T(175,575,'模型',26)}
+ <circle cx="62" cy="464" r="32" fill="#fff" stroke="#9fc9c5" stroke-width="4"/>${T(62,420,'体験',22)}
+ <rect x="230" y="360" width="110" height="70" rx="8" fill="#0f5f5a"/>${T(285,404,'診断',24,'#fff')}
+ ${T(405,650,'▼ 正面通路',30,'#5d6f76')}
+ <circle cx="${sx}" cy="${sy}" r="40" fill="${color}" opacity=".3"><animate attributeName="r" values="30;76;30" dur="1.8s" repeatCount="indefinite"/></circle>
+ <path d="M${sx} ${sy+6}c-18-22-30-34-30-52a30 30 0 0 1 60 0c0 18-12 30-30 52z" fill="${color}" stroke="#fff" stroke-width="6"/><circle cx="${sx}" cy="${sy-46}" r="11" fill="#fff"/>
+ ${T(285,350,'いまここ',24,'#0f5f5a')}</svg>`}
+/* ---------- radar ---------- */
+function radar(sc,top){
+ const ks=['o','l','g','b','c'],mx=Math.max(1,...ks.map(k=>sc[k])),cx=150,cy=128,r=96;
+ const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+Math.cos(a)*r*v,cy+Math.sin(a)*r*v]};
+ const grid=[.33,.66,1].map(f=>`<polygon points="${ks.map((_,i)=>pt(i,f).join(',')).join(' ')}" fill="none" stroke="#d6e7e5" stroke-width="2"/>`).join('');
+ const poly=ks.map((k,i)=>pt(i,Math.max(.06,sc[k]/mx)).join(',')).join(' ');
+ const labels=ks.map((k,i)=>{const [x,y]=pt(i,1.24);return `<text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="${k===top?800:500}" fill="${k===top?COL[k]:'#5d6f76'}" font-family="sans-serif">${CODE[k]}</text>`}).join('');
+ return `<svg viewBox="0 0 300 250">${grid}<polygon points="${poly}" fill="${COL[top]}" fill-opacity=".28" stroke="${COL[top]}" stroke-width="4" stroke-linejoin="round"><animate attributeName="points" from="${ks.map(()=>cx+','+cy).join(' ')}" to="${poly}" dur=".7s" fill="freeze"/></polygon>${labels}</svg>`}
+/* ---------- logic ---------- */
+let a=[];const V=document.getElementById('view');
+function score(){const sc={o:0,l:0,g:0,b:0,c:0};a.forEach((k,i)=>{for(const[t,v]of Object.entries(Q[i].o[k][3]))sc[t]+=v});
+ if(a[2]!==1)sc.g=0; if(a[2]!==0&&a[3]!==2)sc.b=0; if(a[1]<2)sc.l=0; if(a[1]===3)sc.c=0; if(a[2]===3)sc.o=Math.min(sc.o,sc.c-1); return sc}
+const ORDER=['o','l','g','b','c'];
+const rank=sc=>ORDER.slice().sort((x,y)=>sc[y]-sc[x]||ORDER.indexOf(x)-ORDER.indexOf(y));
+const reasons=t=>a.map((k,i)=>({w:Q[i].o[k][3][t]||0,l:Q[i].o[k][0]})).filter(r=>r.w>=2).sort((x,y)=>y.w-x.w).slice(0,3).map(r=>r.l);
+function start(){a=[];document.body.classList.remove('q');V.innerHTML=`<div class="scr">
+ <div class="st-h">水素を、<br><em>どうつくる？</em><br><em>どうはこぶ？</em></div>
+ <div class="st-s" style="top:458px">6つの質問で、あなたに合う方法と<br>三菱化工機の装置・実績がわかります。</div>
+ <button class="st-b" style="top:585px" onclick="ask()"><span class="pulse"></span>タッチしてはじめる<svg width="40" height="40" viewBox="0 0 40 40"><path d="M14 8l14 12-14 12" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <div class="st-meta" style="top:735px"><span>6問</span><span>約60秒</span><span>結果は5タイプ</span></div>
+ <div class="st-art">${startArt()}</div></div>`}
+function startArt(){return `<svg viewBox="0 0 720 720"><circle cx="380" cy="360" r="300" fill="#fff" opacity=".7"/><circle cx="380" cy="360" r="220" fill="#81d8d0" opacity=".35"/>
+ <g transform="translate(250 270)">${H2('#169a91',280)}</g>
+ ${[[150,160,I.flame],[590,170,I.bio],[620,500,I.truck],[150,540,I.factory],[380,620,I.bolt]].map(([x,y,ic])=>`<g transform="translate(${x-60} ${y-60})"><circle cx="60" cy="60" r="62" fill="#fff" stroke="#cfeeea" stroke-width="4"/><g transform="translate(14 14) scale(.58)">${ic.replace('<svg viewBox="0 0 160 160">','').replace('</svg>','')}</g></g>`).join('')}</svg>`}
+function ask(){document.body.classList.add('q');const i=a.length;if(i===Q.length)return analyzing();
+ V.innerHTML=`<div class="scr"><div class="q-top"><div class="q-no"><span>Q<b>${i+1}</b></span></div><div class="q-t">${Q[i].q}</div><div class="dots">${Q.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div></div>
+ <div class="tiles">${Q[i].o.map((o,k)=>`<button class="tile" onclick="choose(this,${k})"><span class="k">${k+1}</span><span class="ic">${o[2]}</span><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div>
+ ${i?'<button class="back" onclick="a.pop();ask()">← ひとつ戻る</button>':''}</div>`}
+function choose(el,k){el.classList.add('pick');setTimeout(()=>{a.push(k);ask()},260)}
+function analyzing(){V.innerHTML=`<div class="scr an"><div><svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="90" fill="none" stroke="#cfeeea" stroke-width="16"/><circle cx="110" cy="110" r="90" fill="none" stroke="#169a91" stroke-width="16" stroke-linecap="round" stroke-dasharray="565" stroke-dashoffset="565" transform="rotate(-90 110 110)"><animate attributeName="stroke-dashoffset" from="565" to="0" dur="1.1s" fill="freeze"/></circle><text x="110" y="128" text-anchor="middle" font-size="50" font-weight="900" fill="#169a91" font-family="sans-serif">H₂</text></svg><p>あなたに合う方法を診断しています</p></div></div>`;setTimeout(show,1250)}
+function show(){const sc=score(),rk=rank(sc),t=rk[0],r=R[t],c=COL[t];log(t);
+ V.innerHTML=`<div class="scr res">
+ <div class="r-left"><div class="bg" style="background:linear-gradient(140deg,${c},${shade(c)})"></div>
+  <div class="scene">${SC[t]}</div>
+  <span class="r-tag">あなたに近いのは</span><span class="r-code" style="color:${c}">${CODE[t]}</span>
+  <div class="r-type">${r.t}</div>
+  <div class="r-prod">${r.p}${r.s?`<span class="r-stage">${r.s}</span>`:''}</div>
+  <div class="r-num"><div class="v">${r.v}<small>${r.u}</small></div><div class="l">${r.n}</div></div>
+  <div class="r-why"><b>判定の決め手</b>${reasons(t).join('・')||'回答の組み合わせ'}</div></div>
+ <div class="r-right">
+  <div class="card"><h3>5タイプとの近さ</h3><div class="radar">${radar(sc,t)}<div class="legend">${rk.slice(0,3).map((k,i)=>`<div><i style="background:${COL[k]}"></i>${i+1}位　${NAME[k]}</div>`).join('')}</div></div></div>
+  <div class="card"><h3>このあと見てほしい展示</h3><div class="map">${boothMap(r.spot,c)}<div class="go">${r.go}<small>${r.gs}</small></div></div></div>
+  <div class="foot"><div class="staff">この画面をスタッフへ<br>結果コード <b>${CODE[t]}</b>　→ カードと資料</div><button class="again" onclick="start()">もう一度</button></div>
+ </div></div>`}
+function shade(h){const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.round(v*.62));return '#'+[f(n>>16),f(n>>8&255),f(n&255)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* idle reset (60s) and local log without personal data */
+let idle;function poke(){clearTimeout(idle);idle=setTimeout(()=>{if(a.length||V.querySelector('.res'))start()},60000)}
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,poke));
-// 端末内の記録（個人情報なし）：日時と結果コードのみ。見出しを3秒長押しで集計を表示
-function logResult(t){try{const L=JSON.parse(localStorage.getItem('mkk_log')||'[]');L.push({at:new Date().toISOString(),c:CODE[t],a:a.join('')});localStorage.setItem('mkk_log',JSON.stringify(L))}catch(e){}}
-let lp;document.querySelector('header b').addEventListener('pointerdown',()=>{lp=setTimeout(()=>{let L=[];try{L=JSON.parse(localStorage.getItem('mkk_log')||'[]')}catch(e){};const n={};L.forEach(r=>n[r.c]=(n[r.c]||0)+1);alert('診断数 '+L.length+'\n'+Object.entries(n).map(([k,v])=>k+' '+v).join('\n'))},3000)});
-document.querySelector('header b').addEventListener('pointerup',()=>clearTimeout(lp));
+function log(t){try{const L=JSON.parse(localStorage.getItem('mkk_log')||'[]');L.push({at:new Date().toISOString(),c:CODE[t],a:a.join('')});localStorage.setItem('mkk_log',JSON.stringify(L))}catch(e){}}
+let lp;const tt=document.querySelector('.ttl');tt.addEventListener('pointerdown',()=>{lp=setTimeout(()=>{let L=[];try{L=JSON.parse(localStorage.getItem('mkk_log')||'[]')}catch(e){};const n={};L.forEach(r=>n[r.c]=(n[r.c]||0)+1);alert('診断数 '+L.length+'\n'+Object.entries(n).map(([k,v])=>k+' '+v).join('\n'))},3000)});tt.addEventListener('pointerup',()=>clearTimeout(lp));
 start();poke();
 </script>
 </body>
