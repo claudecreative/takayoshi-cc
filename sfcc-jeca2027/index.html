@@ -62,7 +62,7 @@ async function unlock(pw){
   IDX=JSON.parse(new TextDecoder().decode(await dec(hex(m.index))));
 }
 async function getFile(e){const r=await fetch('d/'+e.id,{cache:'no-store'});return dec(await r.arrayBuffer());}
-const MIME={pdf:'application/pdf',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation','3d':'text/html',img:'image/jpeg'};
+const MIME={html:'text/html',pdf:'application/pdf',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation','3d':'text/html',img:'image/jpeg'};
 async function open3d(e){
   const buf=await getFile(e);const url=URL.createObjectURL(new Blob([buf],{type:'text/html'}));
   $('frame').innerHTML='<iframe src="'+url+'#A" allowfullscreen></iframe>';$('frame').style.display='block';$('close').style.display='block';
@@ -75,7 +75,7 @@ async function showMenu(){
   if(hero){const b=await getFile(hero);$('hero').style.backgroundImage='url('+URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))+')';}
   if(d3)$('hero').onclick=()=>open3d(d3);
   for(const e of IDX){if(e.kind==='img')continue;const c=document.createElement('div');c.className='card';
-    c.innerHTML='<b>'+e.label+'</b><small>'+(e.kind==='3d'?'ブラウザで開く・案A/B/Cを切り替え':'ダウンロード（'+(e.size/1048576).toFixed(1)+' MB）')+'</small>';
+    c.innerHTML='<b>'+e.label+'</b><small>'+(e.kind==='3d'?'ブラウザで開く・①〜④を切り替え':'ダウンロード（'+(e.size/1048576).toFixed(1)+' MB）')+'</small>';
     c.onclick=()=>e.kind==='3d'?open3d(e):dl(e);$('grid').appendChild(c);}
 }
 $('f').onsubmit=async ev=>{ev.preventDefault();$('err').textContent='確認しています…';
