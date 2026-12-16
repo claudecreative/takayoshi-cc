@@ -45,8 +45,10 @@ h1{font-size:2.1em;line-height:1.35;margin:.2em 0 .7em}
 .prog span{height:.45em;flex:1;border-radius:1em;background:#dbe9e8}
 .prog span.on{background:var(--teal)}
 .foot{display:flex;gap:1em;margin-top:1em}
-.note{position:absolute;right:1.4em;bottom:.8em;color:#9aa;font-size:.7em}
-.gift{background:#fff6d8;border:2px solid #f0c94a;border-radius:1em;padding:.6em 1em;font-size:.95em}
+.note{position:absolute;left:3.6em;bottom:.8em;color:#9aa;font-size:.7em}
+.gift{background:#fff6d8;border:2px solid #f0c94a;border-radius:1em;padding:.45em 1em;font-size:.9em;line-height:1.35}
+.bars{display:grid;gap:.35em;margin-top:.2em}.bar{display:grid;grid-template-columns:9.5em 1fr 2.6em;align-items:center;gap:.5em;font-size:.82em}.bar s{display:block;height:.7em;border-radius:1em;background:#dbe9e8;overflow:hidden;text-decoration:none}.bar s u{display:block;height:100%;background:var(--teal);text-decoration:none}.bar.top{font-weight:700}.why{font-size:.9em;line-height:1.55;margin:.2em 0 .6em;color:var(--ink)}.why b{color:var(--teal)}.stage{display:inline-block;margin-left:.5em;font-size:.75em;border:2px solid #f0a33a;color:#b86a00;border-radius:999px;padding:.05em .7em;vertical-align:middle}
+.result h2{font-size:1.8em}.result p{font-size:.98em}.fact{font-size:.92em}.card{padding:.7em 1em}.side{gap:.7em}
 </style>
 </head>
 <body>
@@ -55,36 +57,52 @@ h1{font-size:2.1em;line-height:1.35;margin:.2em 0 .7em}
  <div class="leaf" style="width:9em;height:9em;left:-3em;bottom:2em;opacity:.7"></div>
  <header><b>水素導入診断</b><small>三菱化工機｜H2 &amp; FC EXPO 2027</small><span class="step" id="step"></span></header>
  <main id="main"></main>
- <div class="note">試作版：設問・結果は検討用です。内容はご担当者さまと確定します。</div>
+ <div class="note">試作版：回答からの目安です。能力・条件は担当者が個別に確認します。</div>
 </div>
 <script>
+// 6問・重み付けスコアで5タイプの適合度を出す（o:オンサイト l:大規模 g:グリーン b:低炭素 c:はこぶ）
 const Q=[
- {q:'水素を、何に使いますか？',o:[['製造工程で使う','熱処理・半導体・ガラス・化学など'],['電気をつくる','発電・非常用電源'],['燃料として使う','FCV・FCトラック・フォークリフト'],['これから検討する','情報を集めている段階']]},
- {q:'必要な量は、1時間あたりどのくらい？',o:[['〜100 Nm³','小規模・試験用'],['100〜1,000 Nm³','工場・水素ステーション'],['1,000 Nm³ 以上','大規模な製造プロセス'],['まだわからない','一緒に考えたい']]},
- {q:'手に入る原料・エネルギーは？',o:[['都市ガス・LPG','いま使っているガスがある'],['バイオガス','下水汚泥・食品残さなど'],['再エネの電気','太陽光・風力など'],['原料はない','水素を届けてほしい']]},
- {q:'いちばん重視することは？',o:[['CO₂を減らす','脱炭素の目標がある'],['安定供給とコスト','止まらない・安く'],['扱いやすさ','法規制や運用の手間を減らしたい'],['実績と信頼','導入例を見て決めたい']]}
+ {q:'水素を、何に使いますか？',o:[['製造工程で使う','熱処理・半導体・ガラス・化学など',{o:3,l:2,b:1}],['電気をつくる','発電・非常用電源',{c:3,g:1,o:1}],['燃料として使う','水素ステーション・FCモビリティ',{o:3,g:1,l:1}],['これから検討する','情報を集めている段階',{c:1,o:1,g:1,b:1}]]},
+ {q:'必要な量は、1時間あたりどのくらい？',o:[['〜50 Nm³','小口・試験用',{c:4,o:1}],['50〜300 Nm³','工場の1ライン・ステーション',{o:4,b:1}],['300〜1,000 Nm³','複数ライン・工場全体',{o:2,l:2,b:1}],['1,000 Nm³ 以上','大規模な製造プロセス',{l:5}]]},
+ {q:'手に入る原料・エネルギーは？',o:[['都市ガス・LPG','いま使っているガスがある',{o:3,l:2,b:2}],['バイオガス','下水汚泥・食品残さなど',{g:5}],['再エネの電気','太陽光・風力など',{c:4}],['原料はない','水素を届けてほしい',{c:4}]]},
+ {q:'いまの水素の調達は？',o:[['ボンベ・カードル','高圧ガスで購入',{o:2,c:2}],['液化水素・ローリー','タンクに受け入れ',{o:3,l:1}],['自社で製造している','設備の更新・増設を検討',{l:2,b:2}],['まだ使っていない','これから導入',{c:1,g:1}]]},
+ {q:'いちばん重視することは？',o:[['CO₂を減らす','脱炭素の目標がある',{g:2,b:3}],['安定供給とコスト','止まらない・安く',{o:2,l:2}],['扱いやすさ・安全','法規制や運用の手間を減らしたい',{c:3,o:1}],['実績と信頼','導入例を見て決めたい',{o:2,l:2}]]},
+ {q:'導入の時期は？',o:[['1年以内','すぐに使いたい',{o:2,c:1}],['2〜3年後','計画を立てている',{o:1,l:1,g:1,b:1}],['5年以上先','構想の段階',{b:2,g:1,l:1}],['未定','まずは情報収集',{}]]}
 ];
 const R={
- onsite:{t:'オンサイト製造タイプ',p:'小型オンサイト水素製造装置「HyGeia-A」',d:'都市ガスやLPGから、使う場所で高純度の水素をつくります。運搬の手間と調達のリスクを抑えられます。',f:'HyGeia シリーズは<b>約100基</b>、水素製造装置全体では国内外で<b>約200基</b>の納入実績。',go:'前面パネル「納入実績マップ」へ'},
- large:{t:'大規模供給タイプ',p:'中型「M-HyGeia 1000」〜大型水素製造装置',d:'1系統あたり 1,000 Nm³/h。系統を組み合わせて、鉄鋼などの大規模なプロセス転換を支えます。',f:'鉄鋼の電炉化向けに<b>3系統</b>を受注。液化水素サプライチェーン向けには<b>8,400 Nm³/h</b>の大型装置を受注。',go:'壁面パネル「水素がつくる未来」へ'},
- green:{t:'地産地消グリーンタイプ',p:'下水バイオガス原料の水素製造システム',d:'下水汚泥から出るバイオガスを精製し、水素をつくります。都市で生まれる資源で、エネルギーの地産地消を。',f:'福岡市での実証：バイオガス <b>2,400 m³/日</b> から水素 <b>3,300 m³/日</b>（燃料電池車 約65台分）。',go:'「下水バイオガス水素」の模型へ'},
- blue:{t:'低炭素（ブルー水素）タイプ',p:'CO₂分離回収型の水素製造（開発中）',d:'都市ガスから水素をつくる過程で出る CO₂ を、分離膜で回収します。いまの原料のまま、排出を減らす道を。',f:'実証の目標：回収した CO₂ の濃度 <b>90%超</b>・回収率 <b>90%超</b>。',go:'スタッフにご相談ください'},
- carry:{t:'はこんで使うタイプ',p:'水素吸蔵合金配送システム／据え置き型「HyDel」',d:'高圧ガスに該当しないタンクに水素をためて運び、燃料電池で電気にします。小規模な場所や災害時の電源にも。',f:'吸蔵合金タンクは<b>高圧ガスに該当せず</b>、誰でも扱えます。陸上養殖の実証事業にも採用。',go:'体験コーナー「持ってみる水素」へ'}
+ o:{t:'オンサイト製造タイプ',p:'小型オンサイト水素製造装置「HyGeia-A」',d:'都市ガスやLPGから、使う場所で高純度の水素をつくります。1基<span style="white-space:nowrap">300 Nm³/h</span>クラスで、台数を組み合わせて能力を合わせられます。運搬の手間と調達のリスクを抑えられます。',f:'HyGeia シリーズは<b>約100基</b>、水素製造装置全体では国内外で<b>約200基</b>の納入実績。製鉄所の試験高炉向けに<b>7基</b>の受注例も。',go:'前面パネル「納入実績マップ」へ'},
+ l:{t:'大規模供給タイプ',p:'中型「M-HyGeia 1000」〜大型水素製造装置',d:'1系統あたり 1,000 Nm³/h。系統を組み合わせて、鉄鋼などの大規模なプロセス転換を支えます。',f:'鉄鋼の電炉化向けに<b>3系統</b>を受注（2028年納入予定）。液化水素サプライチェーン向けには<b>8,400 Nm³/h</b>の大型装置を受注。',go:'壁面パネル「水素がつくる未来」へ'},
+ g:{t:'地産地消グリーンタイプ',p:'下水バイオガス原料の水素製造システム',d:'下水汚泥などから出るバイオガスを精製し、水素をつくります。地域で生まれる資源で、エネルギーの地産地消を。',f:'福岡市での実証：バイオガス <b>2,400 m³/日</b> から水素 <b>3,300 m³/日</b>（燃料電池車 約65台分）。',go:'「下水バイオガス水素」の模型へ'},
+ b:{t:'低炭素（ブルー水素）タイプ',p:'CO₂分離回収型の水素製造',s:'実証中',d:'都市ガスから水素をつくる過程で出る CO₂ を、分離膜（分子ゲート膜）で回収します。いまの原料のまま、排出を減らす道を。',f:'川崎製作所で実証。目標は回収 CO₂ の濃度 <b>90%超</b>・回収率 <b>90%超</b>。',go:'スタッフにご相談ください'},
+ c:{t:'はこんで使うタイプ',p:'水素吸蔵合金配送システム／据え置き型「HyDel」',d:'高圧ガスに該当しないタンクに水素をためて運び、燃料電池で電気にします。小口の利用や災害時の電源にも。',f:'吸蔵合金は未圧縮の水素の<b>約1/300</b>の体積にためられ、<b>高圧ガスに該当しない</b>ため扱いやすい。陸上養殖の実証事業にも採用。',go:'体験コーナー「持ってみる水素」へ'}
 };
+const CODE={o:'ON',l:'LG',g:'GR',b:'BL',c:'MH'};const ORDER=['o','l','g','b','c'],NAME={o:'オンサイト製造',l:'大規模供給',g:'地産地消グリーン',b:'低炭素（ブルー）',c:'はこんで使う'};
 let a=[],stepEl=document.getElementById('step'),M=document.getElementById('main');
-function pick(){const [u,v,s,w]=a;
- if(s===1)return'green';
- if(s===3||u===1&&v===0)return'carry';
- if(v===2)return'large';
- if(w===0&&s===0)return'blue';
- if(s===2)return'carry';
- return'onsite'}
-function start(){a=[];stepEl.textContent='';M.innerHTML=`<div class="start"><div class="big">4つの質問で<br>あなたに合う<em>水素のつくり方・はこび方</em>がわかります</div><p class="lead">所要時間 約60秒。結果をもとに、展示とスタッフがご案内します。</p><button class="btn" onclick="ask()">診断をはじめる</button></div>`}
+function score(){const sc={o:0,l:0,g:0,b:0,c:0};a.forEach((k,i)=>{for(const [t,v] of Object.entries(Q[i].o[k][2]))sc[t]+=v});
+ // 成立条件：原料と規模で、あり得ないタイプを外す
+ if(a[2]!==1)sc.g=0;                 // グリーン＝バイオガスがあるときだけ
+ if(a[2]!==0&&a[3]!==2)sc.b=0;       // 低炭素＝都市ガス等で製造する場合だけ
+ if(a[1]<2)sc.l=0;                   // 大規模＝300 Nm³/h以上
+ if(a[1]===3)sc.c=0;                 // はこぶ＝1,000 Nm³/h以上は対象外
+ if(a[2]===3)sc.o=Math.min(sc.o,sc.c-1); // 原料なし＝現地製造より配送を優先
+ return sc}
+function rank(sc){return ORDER.slice().sort((x,y)=>sc[y]-sc[x]||ORDER.indexOf(x)-ORDER.indexOf(y))}
+function reasons(t){return a.map((k,i)=>({w:Q[i].o[k][2][t]||0,l:Q[i].o[k][0]})).filter(r=>r.w>=2).sort((x,y)=>y.w-x.w).slice(0,3).map(r=>r.l)}
+function start(){a=[];stepEl.textContent='';M.innerHTML=`<div class="start"><div class="big">6つの質問で<br>あなたに合う<em>水素のつくり方・はこび方</em>がわかります</div><p class="lead">所要時間 約60秒。結果をもとに、展示とスタッフがご案内します。</p><button class="btn" onclick="ask()">診断をはじめる</button></div>`}
 function ask(){const i=a.length;if(i===Q.length)return show();stepEl.textContent=`Q${i+1} / ${Q.length}`;
- M.innerHTML=`<div class="prog">${Q.map((_,k)=>`<span class="${k<=i?'on':''}"></span>`).join('')}</div><h1>${Q[i].q}</h1><div class="opts">${Q[i].o.map((o,k)=>`<button class="opt" onclick="a.push(${k});ask()"><i>${k+1}</i><span>${o[0]}<small>${o[1]}</small></span></button>`).join('')}</div>`}
-function show(){const r=R[pick()];stepEl.textContent='RESULT';
- M.innerHTML=`<div class="result"><div><span class="tag">あなたは</span><h2>${r.t}</h2><div class="prod">${r.p}</div><p>${r.d}</p><div class="fact">${r.f}</div></div><div class="side"><div class="gift">名刺交換で、結果カードと資料をお渡しします</div><div class="card"><h3>このあと見てほしい展示</h3><div class="v">${r.go}</div></div><div class="card"><div class="qr"></div><h3>資料をダウンロード</h3><div class="v" style="font-size:1.05em">QRコードから、製品資料をスマートフォンで受け取れます</div></div><div class="foot"><button class="btn sub" onclick="start()">はじめから</button></div></div></div>`}
-start();
+ M.innerHTML=`<div class="prog">${Q.map((_,k)=>`<span class="${k<=i?'on':''}"></span>`).join('')}</div><h1>${Q[i].q}</h1><div class="opts">${Q[i].o.map((o,k)=>`<button class="opt" onclick="a.push(${k});ask()"><i>${k+1}</i><span>${o[0]}<small>${o[1]}</small></span></button>`).join('')}${i?'':''}</div>`}
+function show(){const sc=score(),rk=rank(sc),top=rk[0],r=R[top],mx=sc[top]||1;stepEl.textContent='RESULT';logResult(top);
+ const why=reasons(top);
+ M.innerHTML=`<div class="result"><div><span class="tag">あなたに近いのは</span><h2>${r.t}${r.s?`<span class="stage">${r.s}</span>`:''}</h2><div class="prod">${r.p}</div><p class="why">判定の決め手：${why.map(w=>`<b>${w}</b>`).join('／')}</p><p>${r.d}</p><div class="fact">${r.f}</div></div><div class="side"><div class="card"><h3>5タイプとの近さ</h3><div class="bars">${rk.map(t=>`<div class="bar ${t===top?'top':''}"><span>${NAME[t]}</span><s><u style="width:${Math.round(sc[t]/mx*100)}%"></u></s><span>${sc[t]?Math.round(sc[t]/mx*100):'—'}</span></div>`).join('')}</div></div><div class="card"><h3>2番目の候補</h3><div class="v">${R[rk[1]].p}</div></div><div class="card"><h3>このあと見てほしい展示</h3><div class="v">${r.go}</div></div><div class="foot" style="margin-top:0;align-items:center"><div class="gift" style="flex:1">結果コード <b style="font-size:1.3em;color:#b86a00">${CODE[top]}</b><br><small>この画面をスタッフへ</small></div><button class="btn sub" onclick="start()">もう一度</button></div></div></div>`}
+
+// 60秒操作がなければスタート画面へ戻る（展示会の無人時間対策）
+let idle;function poke(){clearTimeout(idle);idle=setTimeout(()=>{if(a.length||stepEl.textContent)start()},60000)}
+['pointerdown','keydown'].forEach(e=>addEventListener(e,poke));
+// 端末内の記録（個人情報なし）：日時と結果コードのみ。見出しを3秒長押しで集計を表示
+function logResult(t){try{const L=JSON.parse(localStorage.getItem('mkk_log')||'[]');L.push({at:new Date().toISOString(),c:CODE[t],a:a.join('')});localStorage.setItem('mkk_log',JSON.stringify(L))}catch(e){}}
+let lp;document.querySelector('header b').addEventListener('pointerdown',()=>{lp=setTimeout(()=>{let L=[];try{L=JSON.parse(localStorage.getItem('mkk_log')||'[]')}catch(e){};const n={};L.forEach(r=>n[r.c]=(n[r.c]||0)+1);alert('診断数 '+L.length+'\n'+Object.entries(n).map(([k,v])=>k+' '+v).join('\n'))},3000)});
+document.querySelector('header b').addEventListener('pointerup',()=>clearTimeout(lp));
+start();poke();
 </script>
 </body>
 </html>
