@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CLUB DAM 15周年 大感謝歌祭｜ご提案</title>
+<style>
+:root{--ink:#1E1B3A;--red:#FF5A5F;--yel:#FFD23F;--cream:#FFF8EC;--sub:#5B5870}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--cream)}
+.gate{min-height:100%;display:grid;grid-template-columns:minmax(320px,46%) 1fr}
+.l{background:var(--ink);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.l:before{content:"";position:absolute;left:0;top:0;width:8px;height:58%;background:var(--red)}
+.tag{display:inline-block;background:var(--red);font-size:12px;font-weight:700;padding:6px 12px;margin-bottom:28px;align-self:flex-start;border-radius:99px}
+h1{font-size:clamp(30px,4vw,50px);line-height:1.15;margin:0 0 14px}
+.sub{color:#C9C6DA;font-size:15px;margin:0 0 40px}
+form{display:flex;gap:8px;max-width:420px}
+input{flex:1;font-size:16px;padding:13px 14px;border:0;border-radius:8px;font-family:inherit}
+button{font-family:inherit;font-size:15px;font-weight:700;border:0;border-radius:8px;background:var(--yel);color:var(--ink);padding:0 22px;cursor:pointer}
+.err{color:#ffb3b3;font-size:13px;margin-top:10px;min-height:18px}
+.foot{position:absolute;bottom:22px;left:48px;font-size:12px;color:#9C98B5}
+.r{background:var(--red) radial-gradient(#ff8a8d 2.5px,transparent 3px) 0 0/26px 26px;display:flex;align-items:center;justify-content:center;padding:36px;color:#fff;font-weight:700}
+#menu{display:none;max-width:1000px;margin:0 auto;padding:40px 24px 60px}
+#menu .k{color:var(--red);font-weight:700;font-size:12px;letter-spacing:.12em}
+#menu h2{font-size:26px;margin:6px 0 4px}#menu .lead{color:var(--sub);font-size:14px;margin:0 0 24px}
+.wrap{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:22px;align-items:start}
+.hero{width:100%;border-radius:10px;box-shadow:7px 7px 0 var(--ink);cursor:pointer}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);padding:18px 20px;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translate(-2px,-2px)}.card b{display:block;font-size:17px;margin-bottom:4px}.card small{color:var(--sub);font-size:13px}
+#frame{position:fixed;inset:0;display:none;background:#fff;z-index:9}#frame iframe{width:100%;height:100%;border:0}
+#close{position:fixed;right:14px;bottom:14px;z-index:10;display:none;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(max-width:760px){.gate{grid-template-columns:1fr}.r{min-height:100px}.l{padding:44px 26px}.foot{left:26px}.wrap{grid-template-columns:1fr}}
+</style></head><body>
+<div class="gate" id="gate">
+  <div class="l">
+    <span class="tag">ご提案　閲覧用</span>
+    <h1>CLUB DAM 15周年<br>大感謝歌祭</h1>
+    <p class="sub">持ち帰りハガキ（スクラッチ）と特設サイト</p>
+    <form id="f"><input id="pw" type="password" placeholder="パスワード" autocomplete="current-password" aria-label="パスワード"><button>開く</button></form>
+    <div class="err" id="err" role="status"></div>
+    <div class="foot">株式会社タカヨシ　2026.12.18</div>
+  </div>
+  <div class="r">パスワードを入れると、ご提案が開きます。</div>
+</div>
+<div id="menu">
+  <div class="k">CLUB DAM 15th ANNIVERSARY</div>
+  <h2>大感謝歌祭　ご提案（2026.12.18）</h2>
+  <p class="lead">あたりはハガキで応募。抽選で390名さまに当たる！　ハガキのデザインと特設サイトをご確認いただけます。</p>
+  <div class="wrap"><img class="hero" id="hero" alt="持ち帰りハガキ（絵柄面）"><div class="grid" id="grid"></div></div>
+</div>
+<div id="frame"></div><button id="close">✕ 閉じる</button>
+<script>
+const $=id=>document.getElementById(id);
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+let KEY=null,IDX=[];
+async function dec(buf){const b=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12));}
+async function unlock(pw){
+  const m=await (await fetch('manifest.json',{cache:'no-store'})).json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  KEY=await crypto.subtle.deriveKey({name:'PBKDF2',salt:hex(m.salt),iterations:m.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  await dec(hex(m.check));
+  IDX=JSON.parse(new TextDecoder().decode(await dec(hex(m.index))));
+}
+async function getFile(e){const r=await fetch('d/'+e.id,{cache:'no-store'});return dec(await r.arrayBuffer());}
+async function openPage(e){
+  const buf=await getFile(e);const url=URL.createObjectURL(new Blob([buf],{type:'text/html'}));
+  $('frame').innerHTML='<iframe src="'+url+'" title="'+e.label+'"></iframe>';$('frame').style.display='block';$('close').style.display='block';
+}
+$('close').onclick=()=>{$('frame').style.display='none';$('frame').innerHTML='';$('close').style.display='none';};
+async function showMenu(){
+  $('gate').style.display='none';$('menu').style.display='block';
+  const hero=IDX.find(e=>e.kind==='img');const hg=IDX.find(e=>e.kind==='page'&&e.label.includes('ハガキ'));
+  if(hero){const b=await getFile(hero);$('hero').src=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}));}
+  if(hg)$('hero').onclick=()=>openPage(hg);
+  for(const e of IDX){if(e.kind!=='page')continue;const c=document.createElement('button');c.className='card';c.style.textAlign='left';c.style.font='inherit';c.style.color='inherit';
+    c.innerHTML='<b>'+e.label+'</b><small>ブラウザで開く</small>';c.onclick=()=>openPage(e);$('grid').appendChild(c);}
+}
+$('f').onsubmit=async ev=>{ev.preventDefault();$('err').textContent='確認しています…';
+  try{await unlock($('pw').value);$('err').textContent='';try{sessionStorage.setItem('dampw',$('pw').value)}catch(_){}showMenu();}
+  catch(e){$('err').textContent='パスワードが違います。';}};
+(async()=>{try{const p=sessionStorage.getItem('dampw');if(p){await unlock(p);showMenu();}}catch(_){}})();
+</script>
+</body></html>
