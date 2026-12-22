@@ -57,7 +57,7 @@ button{font-family:inherit;font-size:15px;font-weight:700;border:0;border-radius
   <div class="plans" id="plans"></div>
   <div class="grid" id="grid"></div>
 </div>
-<div id="frame"></div><div id="close">✕ 閉じる</div><div id="busy">読み込み中…</div>
+<div id="frame"></div><div id="close">✕ 閉じる</div><div id="busy">読み込み中…（3Dは約8MB）</div>
 <script>
 const $=id=>document.getElementById(id);
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
@@ -78,7 +78,7 @@ $('close').onclick=()=>{$('frame').style.display='none';$('frame').innerHTML='';
 async function dl(e){const a=document.createElement('a');a.href=await url(e);a.download=e.name;document.body.appendChild(a);a.click();a.remove();}
 async function showMenu(){
   $('gate').style.display='none';$('menu').style.display='block';
-  const d3=IDX.find(e=>e.kind==='3d');$('o3').onclick=async()=>show('<iframe src="'+await url(d3)+'" allowfullscreen></iframe>');
+  const d3=IDX.find(e=>e.kind==='3d');$('o3').onclick=async()=>{try{show('<iframe src="'+await url(d3)+'" allowfullscreen></iframe>');}catch(err){alert('3Dを開けませんでした。ページを再読み込みしてもう一度お試しください。');}};
   for(const e of IDX.filter(e=>e.kind==='img')){
     const c=document.createElement('div');c.className='plan';c.innerHTML='<div class="im"></div><p>'+e.label+'</p>';$('plans').appendChild(c);
     url(e).then(u=>{c.querySelector('.im').style.backgroundImage='url('+u+')';c.onclick=()=>show('<img src="'+u+'">');});
