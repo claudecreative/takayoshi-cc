@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>JECA FAIR 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;color:#12305f;background:#fff}
+#gate{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+h1{margin:0 0 26px;font-size:22px;line-height:1.6;font-weight:700}
+form{display:flex;gap:8px;width:100%;max-width:340px}
+input{flex:1;min-width:0;font-family:inherit;font-weight:500;font-size:16px;line-height:1.2;padding:13px 14px;border:1px solid #b9c6da;border-radius:8px;color:inherit;background:#fff}
+button{font-family:inherit;font-weight:700;font-size:15px;padding:0 20px;border:0;border-radius:8px;background:#163e8c;color:#fff;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.6;cursor:default}input:focus-visible,button:focus-visible{outline:2px solid #1f6fe0;outline-offset:2px}
+#msg{min-height:24px;margin-top:14px;font-size:14px;font-weight:500}
+body.auto form{visibility:hidden}
+</style></head><body>
+<main id="gate"><h1>JECA FAIR 2027</h1>
+<form id="f"><input id="pw" type="password" placeholder="パスワード" aria-label="パスワード" autocomplete="current-password" autocapitalize="off"><button id="go">開く</button></form><div id="msg" role="status"></div></main>
+<script>
+(function(){
+var S='hstjeca',$=function(i){return document.getElementById(i);},hex=function(h){return new Uint8Array(h.match(/../g).map(function(x){return parseInt(x,16);}));};
+function store(v){try{if(v===undefined)return sessionStorage.getItem(S);if(v===null)sessionStorage.removeItem(S);else sessionStorage.setItem(S,v);}catch(e){}return null;}
+async function dec(k,b){b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));}
+async function open_(pw,raw){
+  var m=await (await fetch('../manifest.json',{cache:'no-store'})).json(),bits;
+  if(raw)bits=hex(raw);else{var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(m.salt),iterations:m.iter,hash:'SHA-256'},b,256));}
+  var k=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+  try{await dec(k,hex(m.check));}catch(e){throw new Error('pw');}
+  store(Array.from(bits).map(function(x){return x.toString(16).padStart(2,'0');}).join(''));
+  $('msg').textContent='読み込んでいます…';
+  var ix=JSON.parse(new TextDecoder().decode(await dec(k,hex(m.index)))),r=await fetch('../d/'+ix[1].id);if(!r.ok)throw new Error('net');
+  var h=new TextDecoder().decode(await dec(k,await r.arrayBuffer()));document.open();document.write(h);document.close();
+}
+function fail(e){document.body.classList.remove('auto');$('go').disabled=false;$('msg').textContent=e.message==='pw'?'パスワードが違います。もう一度入力してください。':'読み込めませんでした。通信を確かめて、もう一度開いてください。';}
+$('f').onsubmit=function(e){e.preventDefault();$('go').disabled=true;$('msg').textContent='確認しています…';open_($('pw').value.trim()).catch(fail);};
+var raw=store();if(raw){document.body.classList.add('auto');$('msg').textContent='読み込んでいます…';open_('',raw).catch(function(e){if(e.message==='pw'){store(null);document.body.classList.remove('auto');$('msg').textContent='';}else fail(e);});}
+})();
+</script></body></html>
