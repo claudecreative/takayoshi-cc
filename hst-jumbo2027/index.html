@@ -1,33 +1,23 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>住電HSTケーブル ジャンボ2027 ブース3D</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;color:#fff;background:linear-gradient(160deg,#0e3580,#174aa8);overflow:hidden}
-#art{position:fixed;inset:0;width:100%;height:100%}
-#gate{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(26px,8vw,130px);max-width:900px}
-h1{margin:0 0 10px;font-size:clamp(34px,5.2vw,66px);line-height:1.15;font-weight:900}
-p{margin:0 0 34px;font-size:clamp(15px,1.4vw,18px);line-height:1.8;font-weight:500;color:#d7e7ff}
-form{display:flex;gap:10px;max-width:460px}
-input{flex:1;min-width:0;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;padding:16px 18px;border:0;border-radius:12px;color:#0f2f70;background:#fff}
-button{font-family:inherit;font-weight:900;font-size:17px;padding:0 28px;border:0;border-radius:12px;background:#ffd83d;color:#0f2f70;cursor:pointer;white-space:nowrap}
-button:disabled{opacity:.6;cursor:default}input:focus-visible,button:focus-visible{outline:3px solid #9cc6ff;outline-offset:3px}
-#msg{min-height:26px;margin-top:14px;font-size:15px;font-weight:700;color:#ffe27a}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;color:#12305f;background:#fff}
+#gate{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+h1{margin:0 0 26px;font-size:22px;line-height:1.6;font-weight:700}
+form{display:flex;gap:8px;width:100%;max-width:340px}
+input{flex:1;min-width:0;font-family:inherit;font-weight:500;font-size:16px;line-height:1.2;padding:13px 14px;border:1px solid #b9c6da;border-radius:8px;color:inherit;background:#fff}
+button{font-family:inherit;font-weight:700;font-size:15px;padding:0 20px;border:0;border-radius:8px;background:#163e8c;color:#fff;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.6;cursor:default}input:focus-visible,button:focus-visible{outline:2px solid #1f6fe0;outline-offset:2px}
+#msg{min-height:24px;margin-top:14px;font-size:14px;font-weight:500}
 body.auto form{visibility:hidden}
-@media(max-width:760px){#gate{justify-content:flex-start;padding-top:9vh}#art{top:auto;bottom:0;height:54vh}p{margin-bottom:24px}}
 </style></head><body>
-<svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<defs><radialGradient id="w" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e3bd86"/><stop offset="1" stop-color="#cfa467"/></radialGradient></defs>
-<g fill="none" stroke-linecap="round"><path id="c" d="M-40 830H1140A355 355 0 1 0 785 475" stroke="#0a2a66" stroke-width="58"/><path d="M-40 830H1140A355 355 0 1 0 785 475" stroke="#3f8dff" stroke-width="38"/><path d="M-40 821H1140A346 346 0 1 0 794 475" stroke="#a9cdff" stroke-width="7"/></g>
-<circle cx="1140" cy="475" r="292" fill="url(#w)"/><g fill="#eef2f7"><circle cx="1140" cy="225" r="13"/><circle cx="1140" cy="725" r="13"/><circle cx="890" cy="475" r="13"/><circle cx="1390" cy="475" r="13"/><circle cx="963" cy="298" r="13"/><circle cx="1317" cy="298" r="13"/><circle cx="963" cy="652" r="13"/><circle cx="1317" cy="652" r="13"/></g>
-<circle cx="1140" cy="475" r="196" fill="#1f6fe0"/><circle cx="1140" cy="475" r="176" fill="#fff"/><g font-family="'Zen Kaku Gothic New','Hiragino Sans',sans-serif" font-weight="900" fill="#0f2f70" text-anchor="middle"><text x="1140" y="458" font-size="70">ジャンボ</text><text x="1140" y="548" font-size="84">2027</text></g>
-</svg>
-<main id="gate"><h1>住電HSTケーブル<br>ブース3D</h1><p>大阪 4小間と東京 2小間、それぞれ2案。<br>画面の中で回したり、歩いたりできます。</p>
+<main id="gate"><h1>住電HSTケーブル<br>ジャンボ2027 ブース3D</h1>
 <form id="f"><input id="pw" type="password" placeholder="パスワード" aria-label="パスワード" autocomplete="current-password" autocapitalize="off"><button id="go">開く</button></form><div id="msg" role="status"></div></main>
 <script>
 (function(){
-var A=document.getElementById('art'),mq=matchMedia('(max-width:760px)');function fit(){A.setAttribute('viewBox',mq.matches?'730 60 820 820':'0 0 1600 900');A.setAttribute('preserveAspectRatio',mq.matches?'xMidYMax meet':'xMaxYMid slice');}fit();mq.addEventListener('change',fit);
 var S='hstjumbo',$=function(i){return document.getElementById(i);},hex=function(h){return new Uint8Array(h.match(/../g).map(function(x){return parseInt(x,16);}));};
 function store(v){try{if(v===undefined)return sessionStorage.getItem(S);if(v===null)sessionStorage.removeItem(S);else sessionStorage.setItem(S,v);}catch(e){}return null;}
 async function dec(k,b){b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));}
