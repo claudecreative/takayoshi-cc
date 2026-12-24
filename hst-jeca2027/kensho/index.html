@@ -22,13 +22,13 @@ var S='hstjeca',$=function(i){return document.getElementById(i);},hex=function(h
 function store(v){try{if(v===undefined)return sessionStorage.getItem(S);if(v===null)sessionStorage.removeItem(S);else sessionStorage.setItem(S,v);}catch(e){}return null;}
 async function dec(k,b){b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));}
 async function open_(pw,raw){
-  var m=await (await fetch('../manifest.json',{cache:'no-store'})).json(),bits;
+  var m=await (await fetch('../manifest.json?t='+Date.now(),{cache:'no-store'})).json(),bits;
   if(raw)bits=hex(raw);else{var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(m.salt),iterations:m.iter,hash:'SHA-256'},b,256));}
   var k=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
   try{await dec(k,hex(m.check));}catch(e){throw new Error('pw');}
   store(Array.from(bits).map(function(x){return x.toString(16).padStart(2,'0');}).join(''));
   $('msg').textContent='読み込んでいます…';
-  var ix=JSON.parse(new TextDecoder().decode(await dec(k,hex(m.index)))),r=await fetch('../d/'+ix[1].id);if(!r.ok)throw new Error('net');
+  var ix=JSON.parse(new TextDecoder().decode(await dec(k,hex(m.index)))),r=await fetch('../d/'+ix[1].id);if(!r.ok)r=await fetch('../d/'+ix[1].id+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('net');
   var h=new TextDecoder().decode(await dec(k,await r.arrayBuffer()));document.open();document.write(h);document.close();
 }
 function fail(e){document.body.classList.remove('auto');$('go').disabled=false;$('msg').textContent=e.message==='pw'?'パスワードが違います。もう一度入力してください。':'読み込めませんでした。通信を確かめて、もう一度開いてください。';}
