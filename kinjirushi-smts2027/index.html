@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SMTS2027 展示ブース</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;color:#17402e;background:#f6f6ee}
+#gate{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+h1{margin:0 0 26px;font-size:22px;line-height:1.6;font-weight:700;letter-spacing:.04em}
+form{display:flex;gap:8px;width:100%;max-width:340px}
+input{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #b5c4b6;border-radius:8px;color:inherit;background:#fff}
+button{font:inherit;font-weight:700;font-size:15px;padding:0 20px;border:0;border-radius:8px;background:#0f6b45;color:#fff;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.6;cursor:default}input:focus-visible,button:focus-visible{outline:2px solid #b58d3c;outline-offset:2px}
+#msg{min-height:24px;margin-top:16px;font-size:14px}#bar{width:100%;max-width:340px;height:6px;margin-top:10px;border-radius:3px;background:#dde5da;overflow:hidden;visibility:hidden}#bar i{display:block;height:100%;width:0;background:#0f6b45;transition:width .2s}
+body.auto form{visibility:hidden}body.load #bar{visibility:visible}
+</style></head><body>
+<main id="gate"><h1>SMTS2027 展示ブース</h1>
+<form id="f"><input id="pw" type="password" placeholder="パスワード" aria-label="パスワード" autocomplete="current-password" autocapitalize="off"><button id="go">開く</button></form><div id="msg" role="status"></div><div id="bar"><i></i></div></main>
+<script>
+(function(){
+var S='kinsmts',$=function(i){return document.getElementById(i);},hex=function(h){return new Uint8Array(h.match(/../g).map(function(x){return parseInt(x,16);}));};
+function store(v){try{if(v===undefined)return sessionStorage.getItem(S);if(v===null)sessionStorage.removeItem(S);else sessionStorage.setItem(S,v);}catch(e){}return null;}
+async function dec(k,b){b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12));}
+async function get(u){for(var i=0;i<3;i++){try{var r=await fetch(u+(i?'?t='+Date.now():''),i?{cache:'no-store'}:{});if(r.ok)return r;}catch(e){}}throw new Error('net');}
+async function open_(pw,raw){
+  var m=await (await get('manifest.json?t='+Date.now())).json(),bits;
+  if(raw)bits=hex(raw);else{var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(m.salt),iterations:m.iter,hash:'SHA-256'},b,256));}
+  var k=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+  try{await dec(k,hex(m.check));}catch(e){throw new Error('pw');}
+  store(Array.from(bits).map(function(x){return x.toString(16).padStart(2,'0');}).join(''));
+  document.body.classList.add('load');$('msg').textContent='3Dを読み込んでいます。初回は少し時間がかかります。';
+  var ix=JSON.parse(new TextDecoder().decode(await dec(k,hex(m.index)))),all=ix.reduce(function(a,p){return a+p.n;},0),done=0,M={},css=[],html='',q=ix.slice();
+  async function work(){for(;;){var p=q.shift();if(!p)return;var d=new Uint8Array(await dec(k,await (await get('d/'+p.id)).arrayBuffer()));p.f.forEach(function(f){var x=d.subarray(f[1],f[1]+f[2]);if(f[0]==='index.html')html=new TextDecoder().decode(x);else if(/\.css$/.test(f[0]))css.push([f[0],new TextDecoder().decode(x)]);else M[f[0]]=URL.createObjectURL(new Blob([x],{type:f[3]}));});done+=p.n;$('bar').firstChild.style.width=Math.round(done/all*100)+'%';}}
+  await Promise.all([work(),work(),work()]);
+  var clean=function(u,d){var a=(d+u.replace(/[?#].*$/,'')).split('/'),o=[];a.forEach(function(s){if(s==='..')o.pop();else if(s&&s!=='.')o.push(s);});return o.join('/');};
+  css.forEach(function(c){var d=c[0].replace(/[^/]*$/,'');M[c[0]]=URL.createObjectURL(new Blob([c[1].replace(/url\((["']?)([^"')]+)\1\)/g,function(a,s,u){var b=M[clean(u,d)];return b?'url('+b+')':a;})],{type:'text/css'}));});
+  window.__KIN=M;html=html.replace(/\b(src|href)="([^"]+)"/g,function(a,s,u){var b=M[clean(u,'')];return b?s+'="'+b+'"':a;}).replace(/url\((["']?)([^"')]+)\1\)/g,function(a,s,u){var b=M[clean(u,'')];return b?'url('+b+')':a;});
+  document.open();document.write(html);document.close();
+}
+function fail(e){document.body.classList.remove('auto','load');$('go').disabled=false;$('msg').textContent=e.message==='pw'?'パスワードが違います。もう一度入力してください。':'読み込めませんでした。通信を確かめて、もう一度開いてください。';}
+$('f').onsubmit=function(e){e.preventDefault();$('go').disabled=true;$('msg').textContent='確認しています…';open_($('pw').value.trim()).catch(fail);};
+var raw=store();if(raw){document.body.classList.add('auto');$('msg').textContent='3Dを読み込んでいます…';open_('',raw).catch(function(e){if(e.message==='pw'){store(null);document.body.classList.remove('auto');$('msg').textContent='';}else fail(e);});}
+})();
+</script></body></html>
