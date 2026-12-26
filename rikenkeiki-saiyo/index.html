@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>採用サイト 修正版の確認用ページ</title>
+<style>
+:root{--ink:#121214;--red:#e60012;--sub:#5a5a62;--line:#dedbe0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.gate{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(340px,46%) 1fr}
+.l{padding:64px clamp(26px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;line-height:1;padding:8px 12px;margin-bottom:26px}
+h1{font-size:clamp(32px,3.7vw,50px);line-height:1.25;font-weight:800;margin:0 0 16px;letter-spacing:-.01em}
+.sub{color:var(--sub);font-size:15px;line-height:1.8;margin:0 0 34px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.row{display:flex;gap:8px;max-width:430px}
+input{flex:1;min-width:0;font:inherit;font-size:16px;padding:14px 15px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+button{font:inherit;font-size:15px;font-weight:700;border:0;background:var(--ink);color:#fff;padding:0 26px;cursor:pointer}button:hover{background:#000}
+:is(input,button,a):focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.err{color:var(--red);font-size:13.5px;font-weight:700;margin:12px 0 0;min-height:20px}
+.foot{margin-top:44px;font-size:12.5px;color:var(--sub)}
+.r{background:var(--red);position:relative;overflow:hidden}
+.r svg{position:absolute;inset:0;width:100%;height:100%}
+.list{word-break:keep-all;overflow-wrap:anywhere;max-width:1180px;margin:0 auto;padding:56px 26px 80px}
+.list h2{font-size:clamp(26px,3vw,38px);line-height:1.35;font-weight:800;margin:0 0 10px}.list .lead{color:var(--sub);font-size:15px;line-height:1.8;margin:0 0 34px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:#fff;transition:border-color .15s,transform .15s}.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card .im{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#f3f1f3;border-bottom:1px solid var(--line)}
+.card b{display:block;font-size:19px;line-height:1.5;margin:18px 18px 6px}.card span{display:block;font-size:14px;line-height:1.75;color:#3a3a42;margin:0 18px 20px}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;align-items:center}.card.big .im{border-bottom:0;border-right:1px solid var(--line)}.card.big b{font-size:26px;margin:0 30px 10px}.card.big span{font-size:15.5px;margin:0 30px}
+.sh{font-size:15px;margin:46px 0 12px}.subs{display:flex;flex-wrap:wrap;gap:10px}.subs a{color:inherit;text-decoration:none;border:1px solid #bdb9bf;padding:11px 16px;font-size:14px;font-weight:700}.subs a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:820px){.gate{grid-template-columns:1fr;grid-template-rows:1fr 120px}.l{padding:56px 24px 34px}.list{padding:36px 18px 70px}.cards{grid-template-columns:1fr;gap:18px}.card.big{display:block}.card.big .im{border-right:0;border-bottom:1px solid var(--line)}.card.big b{font-size:21px;margin:18px 18px 6px}.card.big span{font-size:14px;margin:0 18px 20px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+<main class="gate" id="gate" hidden>
+  <div class="l"><span class="tag">確認用</span><h1>採用サイト<br>修正版の確認</h1><p class="sub">動画の埋め込みと、背景の写真を直した版です。<br>パスワードを入れると、一覧が開きます。</p>
+    <form id="f"><label for="pw">パスワード</label><div class="row"><input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button>開く</button></div><p class="err" id="err" role="status"></p></form>
+    <div class="foot">株式会社タカヨシ　2026年12月26日</div></div>
+  <div class="r" aria-hidden="true"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" id="ray"></svg></div>
+</main>
+<main class="list" id="list" hidden><h2 id="lt"></h2><p class="lead" id="ll"></p><div class="cards" id="cards"></div><h3 class="sh" id="sh"></h3><div class="subs" id="subs"></div></main>
+<script>
+const $=i=>document.getElementById(i),hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+{let s='',a=0;const c=[600,120];let n=7;const R=()=>(n=(n*16807)%2147483647)/2147483647;while(a<360){const w=1.5+R()*4,p=[-w/2,w/2].map(t=>[(c[0]+Math.cos((a+t)*Math.PI/180)*1400).toFixed(0),(c[1]+Math.sin((a+t)*Math.PI/180)*1400).toFixed(0)]);s+=`<path d="M${c[0]} ${c[1]}L${p[0]}L${p[1]}z" fill="${R()<.6?'#c2000f':'#121214'}" opacity="${R()<.6?1:.9}"/>`;a+=w+3+R()*7}$('ray').innerHTML=s}
+const NAME='rikenkeiki-saiyo';let KEY=null,M=null;
+const dec=async b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12))};
+const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+async function show(){
+  const L=JSON.parse(new TextDecoder().decode(await dec(hex(M.index))));
+  const nx=new URLSearchParams(location.search).get('next');if(nx&&(L.cards.some(c=>c.u===nx)||L.subs.some(c=>c[1]===nx))){location.replace(nx);return}
+  $('gate').hidden=true;$('list').hidden=false;$('lt').textContent=L.title;$('ll').textContent=L.lead;$('sh').textContent=L.subh;document.title=L.title.replace(/\u200b/g,'');
+  for(const c of L.cards){const a=document.createElement('a');a.className='card'+(c.big?' big':'');a.href=c.u;const im=document.createElement('img');im.className='im';im.alt='';const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=c.h;s.textContent=c.t;d.append(b,s);a.append(im,d);$('cards').append(a);
+    fetch('d/'+c.img).then(r=>r.arrayBuffer()).then(dec).then(x=>{im.src=URL.createObjectURL(new Blob([x],{type:'image/jpeg'}))})}
+  for(const [t,u] of L.subs){const a=document.createElement('a');a.href=u;a.textContent=t;$('subs').append(a)}
+}
+(async()=>{M=await(await fetch('manifest.json',{cache:'no-store'})).json();
+  try{const o=JSON.parse(localStorage.getItem(NAME)||'null');if(o&&o.t>Date.now()){KEY=await imp(hex(o.k));await dec(hex(M.check));await show();return}}catch(e){try{localStorage.removeItem(NAME)}catch(_){}}
+  $('gate').hidden=false;$('pw').focus()})();
+$('f').onsubmit=async e=>{e.preventDefault();$('err').textContent='確認しています…';
+  try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim()),'PBKDF2',false,['deriveBits']);const raw=await crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(M.salt),iterations:M.iter,hash:'SHA-256'},base,256);KEY=await imp(raw);await dec(hex(M.check));
+    try{localStorage.setItem(NAME,JSON.stringify({k:toHex(raw),t:Date.now()+864e5}))}catch(_){}$('err').textContent='';await show();window.scrollTo(0,0)}
+  catch(x){$('err').textContent='パスワードが違います。'}};
+</script></body></html>
