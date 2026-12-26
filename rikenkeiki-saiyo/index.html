@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="color-scheme" content="only light"><meta name="darkreader-lock">
 <title>採用サイト 修正版の確認用ページ</title>
 <style>
-:root{--ink:#121214;--red:#e60012;--sub:#5a5a62;--line:#dedbe0}
+:root{color-scheme:only light;--ink:#121214;--red:#e60012;--sub:#5a5a62;--line:#dedbe0}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 .gate{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(340px,46%) 1fr}
@@ -46,7 +46,7 @@ const dec=async b=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-
 const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
 async function show(){
   const L=JSON.parse(new TextDecoder().decode(await dec(hex(M.index))));
-  const nx=new URLSearchParams(location.search).get('next');if(nx&&(L.cards.some(c=>c.u===nx)||L.subs.some(c=>c[1]===nx))){location.replace(nx);return}
+  const nx=new URLSearchParams(location.search).get('next');if(nx&&L.pages&&Object.hasOwn(L.pages,nx)){location.replace(nx+'?v='+L.v+'&r=1');return}
   $('gate').hidden=true;$('list').hidden=false;$('lt').textContent=L.title;$('ll').textContent=L.lead;$('sh').textContent=L.subh;document.title=L.title.replace(/\u200b/g,'');
   for(const c of L.cards){const a=document.createElement('a');a.className='card'+(c.big?' big':'');a.href=c.u;const im=document.createElement('img');im.className='im';im.alt='';const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=c.h;s.textContent=c.t;d.append(b,s);a.append(im,d);$('cards').append(a);
     fetch('d/'+c.img).then(r=>r.arrayBuffer()).then(dec).then(x=>{im.src=URL.createObjectURL(new Blob([x],{type:'image/jpeg'}))})}
