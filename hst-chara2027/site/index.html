@@ -83,11 +83,18 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
 .ask .bl{left:calc(50% - var(--k)*var(--bw)/2)}.ask .bl p{font-size:calc(var(--k)*12)}
 
 
-/* ほっとけない理由 */
-.ng{margin:calc(var(--u)*40) calc(var(--u)*var(--mg)*-1) 0;padding:calc(var(--u)*34) calc(var(--u)*var(--mg)) calc(var(--u)*36);background:var(--night);color:#fff}
+/* ほっとけない理由：十二年前の、あの夜 */
+.ng{margin:calc(var(--u)*40) calc(var(--u)*var(--mg)*-1) 0;padding-bottom:calc(var(--u)*40);background:var(--night);color:#fff;overflow:hidden}
+.ng figure{position:relative;aspect-ratio:4/3}.ng figure img{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.ng figure p{position:absolute;top:8.5%;right:7%;font-family:Min,serif;font-size:calc(var(--u)*18);line-height:1.75;letter-spacing:.14em;text-shadow:0 0 calc(var(--u)*9) rgba(4,8,20,.75)}
+#dan .ng img{object-position:34% 50%}#kyoro .ng img{object-position:88% 50%}#kyoro .ng figure p{right:auto;left:10%}#akari .ng img{object-position:14% 50%}#akari .ng figure p{color:#141b33;text-shadow:0 0 calc(var(--u)*6) rgba(236,242,250,.9);font-size:calc(var(--u)*16.5);top:7%}#makio .ng img{object-position:100% 50%}#makio .ng figure p{right:4%;font-size:calc(var(--u)*16.5)}
+.bt{padding:calc(var(--u)*14) calc(var(--u)*var(--mg)) 0}
 .ng small{display:block;font-size:calc(var(--u)*11.5);font-weight:700;letter-spacing:.14em;color:var(--cy);line-height:1}
-.ng p{font-family:Min,serif;font-size:calc(var(--u)*20);line-height:1.75;letter-spacing:.06em;margin-top:calc(var(--u)*16)}
-.ng .ima{font-family:Kaku,sans-serif;font-weight:500;font-size:calc(var(--u)*13);color:#aeb8d6;margin-top:calc(var(--u)*10);letter-spacing:.04em}
+.bt p{font-family:Min,serif;font-size:calc(var(--u)*17);line-height:1.95;letter-spacing:.06em;margin-top:calc(var(--u)*14)}
+.bt .ima{font-family:Kaku,sans-serif;font-weight:700;font-size:calc(var(--u)*14);margin-top:calc(var(--u)*12);letter-spacing:.04em}
+#onaji{background:var(--night);color:#fff;text-align:center;padding-bottom:calc(var(--u)*72)}
+#onaji img{width:100%;-webkit-mask:linear-gradient(transparent,#000 16%,#000 80%,transparent);mask:linear-gradient(transparent,#000 16%,#000 80%,transparent)}
+#onaji p{font-family:Min,serif;font-size:calc(var(--u)*21);line-height:1.9;letter-spacing:.1em}#onaji img+p{margin-top:calc(var(--u)*18)}
 
 /* 訴え */
 #uta{background:var(--night);color:#fff;padding:calc(var(--u)*84) calc(var(--u)*var(--mg)) calc(var(--u)*100);overflow:hidden}
@@ -186,7 +193,10 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
  #toi h2{font-size:calc(var(--u)*84)}#toi{padding-bottom:calc(var(--u)*110)}
  #toha{padding-top:calc(var(--u)*120)}#toha ul{grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*10)}#toha span{height:calc(var(--u)*250)}#toha img{height:calc(var(--u)*214)!important}#toha li:nth-child(1) img{height:calc(var(--u)*200)!important}#toha li:nth-child(4) img{height:calc(var(--u)*188)!important}
  #toha b{font-size:calc(var(--u)*18)}#toha p{font-size:calc(var(--u)*13)}#toha .tl p{font-size:calc(var(--u)*15)}
- .ng{margin-top:calc(var(--u)*56);padding-block:calc(var(--u)*52)}.ng small{font-size:calc(var(--u)*14)}.ng p{font-size:calc(var(--u)*34)}.ng .ima{font-size:calc(var(--u)*16)}
+ .ng{margin-top:calc(var(--u)*56);padding:0;display:grid;grid-template-columns:calc(var(--u)*420) 1fr;align-items:center}.ng figure{aspect-ratio:4/3}.ng figure img{-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent)}.ng figure p,#makio .ng figure p{font-size:calc(var(--u)*20)}#akari .ng figure p{font-size:calc(var(--u)*18)}
+ :is(#kyoro,#makio) .ng{grid-template-columns:1fr calc(var(--u)*420)}:is(#kyoro,#makio) .ng figure{order:2}:is(#kyoro,#makio) .ng figure img{-webkit-mask:linear-gradient(270deg,#000 86%,transparent);mask:linear-gradient(270deg,#000 86%,transparent)}
+ .bt{padding:0 calc(var(--u)*24) 0 calc(var(--u)*22)}:is(#kyoro,#makio) .bt{padding:0 calc(var(--u)*10) 0 calc(var(--u)*var(--mg))}.ng small{font-size:calc(var(--u)*13)}.bt p{font-size:calc(var(--u)*17.5)}.bt .ima{font-size:calc(var(--u)*15)}
+ #onaji{padding-bottom:calc(var(--u)*96)}#onaji p{font-size:calc(var(--u)*30)}
  #x{padding-block:calc(var(--u)*150) calc(var(--u)*150)}.feed{grid-auto-columns:calc(var(--u)*312);gap:calc(var(--u)*18);padding-top:calc(var(--u)*44)}#x h3{font-size:calc(var(--u)*27)}
  #ei2{padding-top:calc(var(--u)*100)}#ei2 .h{font-size:calc(var(--u)*28)}.koe{grid-template-columns:repeat(4,1fr)}.koe span{width:calc(var(--u)*120);height:calc(var(--u)*120)}.koe p{font-size:calc(var(--u)*18)}.koe small{font-size:calc(var(--u)*13)}
  .ro ol{font-size:calc(var(--u)*13)}.ro li b{font-size:calc(var(--u)*18)}.jo{font-size:calc(var(--u)*38)}
@@ -237,8 +247,11 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
  #toha{padding-top:calc(var(--u)*150)}#toha .tl{display:flex;justify-content:space-between;align-items:flex-end}#toha .tl p{font-size:calc(var(--u)*var(--tb));margin:0;width:calc(var(--u)*420)}
  #toha ul{margin-top:calc(var(--u)*56);gap:calc(var(--u)*12)}#toha span{height:calc(var(--u)*470);padding-bottom:calc(var(--u)*26)}#toha img{height:calc(var(--u)*412)!important}#toha li:nth-child(1) img{height:calc(var(--u)*392)!important}#toha li:nth-child(4) img{height:calc(var(--u)*366)!important}
  #toha a:hover span{background:#e3e9f8}#toha small{font-size:calc(var(--u)*14);margin-top:calc(var(--u)*18)}#toha b{font-size:calc(var(--u)*24)}#toha li p{font-size:calc(var(--u)*16);margin-top:calc(var(--u)*6)}#toha li p br{display:none}
- .ng{grid-column:1/3;margin-top:calc(var(--u)*84);padding-block:calc(var(--u)*76);box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);display:grid;grid-template-columns:calc(var(--u)*220) 1fr auto;align-items:baseline}
- .ng small{font-size:calc(var(--u)*15)}.ng p{font-size:calc(var(--u)*40);margin:0}.ng p br{display:none}.ng .ima{font-size:calc(var(--u)*17);margin:0}
+ .ng{grid-column:1/3;margin:calc(var(--u)*84) 0 0;padding-block:calc(var(--u)*84);overflow:visible;box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);grid-template-columns:calc(var(--u)*800) 1fr;column-gap:calc(var(--u)*72)}
+ :is(#kyoro,#makio) .ng{grid-template-columns:1fr calc(var(--u)*800)}.ng figure{aspect-ratio:16/9}.ng figure img{object-position:50% 50%!important;-webkit-mask:none!important;mask:none!important}
+ .ng figure p{top:9%;font-size:calc(var(--u)*33)}#dan .ng figure p{right:9%}#kyoro .ng figure p{left:15%}#akari .ng figure p{right:8%;top:6.5%;font-size:calc(var(--u)*28)}#makio .ng figure p{right:2.6%;font-size:calc(var(--u)*28);line-height:1.65}
+ .bt,:is(#kyoro,#makio) .bt{padding:0}.ng small{font-size:calc(var(--u)*15)}.bt p{font-size:calc(var(--u)*25);margin-top:calc(var(--u)*26)}.bt .ima{font-size:calc(var(--u)*18);margin-top:calc(var(--u)*24)}
+ #onaji{padding-bottom:calc(var(--u)*150)}#onaji img{height:min(41.9vw,82vh);object-fit:cover;object-position:50% 60%}#onaji p{font-size:calc(var(--u)*46);line-height:1.75}#onaji img+p{margin-top:calc(var(--u)*6)}
  #wa .tl h2{font-size:calc(var(--u)*44)}#wa .tl p{margin-top:calc(var(--u)*26)}.wa .w{font-size:calc(var(--k)*9.6)}
  #x{padding-block:calc(var(--u)*180) calc(var(--u)*170)}#x h2 br{display:none}
  .feed{grid-template-columns:repeat(4,1fr);grid-auto-flow:row;max-width:calc(var(--u)*1440);margin-inline:auto;overflow:visible;gap:calc(var(--u)*16);padding-top:calc(var(--u)*52)}
@@ -297,7 +310,8 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
   <p class="tx r">団長、五十代。仕事の相談も、<br>飼い犬の話も、同じ顔で聞く。<br>聞いたことは全部、手帳に書く。<br>いまの手帳は、四十七冊目。</p>
   <dl class="r"><div><dt>好きなもの</dt><dd>あまい缶コーヒー</dd></div><div><dt>苦手なもの</dt><dd>「たぶん大丈夫」という返事</dd></div><div><dt>頼みどき</dt><dd>何から相談すればいいか、<br>分からないとき</dd></div><div><dt>くわしいこと</dt><dd>現場の困りごと、ぜんぶ</dd></div></dl>
   <div class="row"><ul class="fc r"><li><img src="face_dan0.webp" alt=""><p>いつもの顔。怒っていない。</p></li><li><img src="face_dan1.webp" alt=""><p>朝四時の顔。まだ聞いている。</p></li><li><img src="face_dan2.webp" alt=""><p>鍵をかけたか、思い出した顔。</p></li><li><img src="face_dan3.webp" alt=""><p>相談が終わった顔。</p></li></ul><ul class="it r"><li><span><img src="item_dan0.webp" alt=""></span><b>手帳</b><p>だれにも<br>見せない</p></li><li><span><img src="item_dan1.webp" alt=""></span><b>缶コーヒー</b><p>相談の<br>おとも</p></li><li><span><img src="item_dan2.webp" alt=""></span><b>眼鏡</b><p>寝るときも<br>かけている</p></li></ul></div>
-  <div class="ng"><small class="r">ほっとけない理由</small><p class="r">最後まで聞かずに、<br>帰った夜がある。</p><p class="r ima" style="--d:.35s">だから、朝になるまで聞く。</p></div>
+  <div class="ng"><figure class="r"><img src="bk_dan.webp" alt="雨の窓ぎわで、受話器を持ったまま固まる、十二年前のダンさん" loading="lazy"><p class="v">あのとき、<br>聞いていれば。</p></figure>
+  <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前の、夕方。<br>呼びとめられたのに、<br>最後まで聞かずに、帰った。<br>その夜、ケーブルが消えた。</p><p class="r ima" style="--d:.35s">だから、朝になるまで聞く。</p></div></div>
 </section>
 <section class="p" id="kyoro">
   <header class="r"><p>気づく人</p><h2>キョロ</h2></header>
@@ -306,7 +320,8 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
   <p class="tx r">見張り、二十四歳。双眼鏡は、<br>寝るときも、食べるときも外さない。<br>遠くの異変には、いちばんに気づく。<br>足もとのバケツには、気づかない。</p>
   <dl class="r"><div><dt>好きなもの</dt><dd>見晴らしのいい場所</dd></div><div><dt>苦手なもの</dt><dd>目の前のもの</dd></div><div><dt>頼みどき</dt><dd>夜や休みの日、置いたケーブルが<br>気になるとき</dd></div><div><dt>くわしいこと</dt><dd>ケーブルの見守り<nb>（Cable-i）、</nb><br>ドラムの位置<nb>（Drum-i）</nb></dd></div></dl>
   <div class="row"><ul class="fc r"><li><img src="face_kyoro0.webp" alt=""><p>見張り中。</p></li><li><img src="face_kyoro1.webp" alt=""><p>異変に気づいた。</p></li><li><img src="face_kyoro2.webp" alt=""><p>見られているのは、自分だ。</p></li><li><img src="face_kyoro3.webp" alt=""><p>異変は、タヌキだった。</p></li></ul><ul class="it r"><li><span><img src="item_kyoro0.webp" alt=""></span><b>双眼鏡</b><p>外した顔は<br>だれも知らない</p></li><li><span><img src="item_kyoro1.webp" alt=""></span><b>スマホ</b><p>近すぎて、<br>読めない</p></li><li><span><img src="item_kyoro2.webp" alt=""></span><b>寝袋</b><p>金曜の荷物は<br>これだけ</p></li></ul></div>
-  <div class="ng"><small class="r">ほっとけない理由</small><p class="r">窓から見たことを、<br>だれにも言えなかった。</p><p class="r ima" style="--d:.35s">だから、見張って、知らせる。</p></div>
+  <div class="ng"><figure class="r"><img src="bk_kyoro.webp" alt="夜明けの部屋で、双眼鏡を抱えてうずくまる、十二歳のキョロ" loading="lazy"><p class="v">あのとき、<br>知らせていれば。</p></figure>
+  <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前の、夜。十二歳。<br>双眼鏡で、見てしまった。<br>でも、だれにも言えなかった。</p><p class="r ima" style="--d:.35s">だから、見張って、知らせる。</p></div></div>
 </section>
 <section class="p" id="akari">
   <header class="r"><p>段取る人</p><h2>アカリ</h2></header>
@@ -315,7 +330,8 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
   <p class="tx r">段取り、三十四歳。使う日から数えて、<br>届く日と、置く場所を決める。<br>予定は、すべて分きざみ。<br>鍋の白菜を入れる時間も、決めてある。</p>
   <dl class="r"><div><dt>好きなもの</dt><dd>予定どおり</dd></div><div><dt>苦手なもの</dt><dd>「とりあえず、そこに置いて」</dd></div><div><dt>頼みどき</dt><dd>届いてから使うまで、<br>日が空いてしまうとき</dd></div><div><dt>くわしいこと</dt><dd>使う日に合わせた再配送<nb>（cargo-i）</nb></dd></div></dl>
   <div class="row"><ul class="fc r"><li><img src="face_akari0.webp" alt=""><p>ふつう。</p></li><li><img src="face_akari1.webp" alt=""><p>少し、怒っている。</p></li><li><img src="face_akari2.webp" alt=""><p>説明する。長くはない。</p></li><li><img src="face_akari3.webp" alt=""><p>予定どおりに、終わった。</p></li></ul><ul class="it r"><li><span><img src="item_akari0.webp" alt=""></span><b>地図のピン</b><p>刺した場所に<br>届く</p></li><li><span><img src="item_akari1.webp" alt=""></span><b>地図</b><p>折る順番が<br>決まっている</p></li><li><span><img src="item_akari2.webp" alt=""></span><b>工具袋</b><p>中身を動かすと<br>すぐ分かる</p></li></ul></div>
-  <div class="ng"><small class="r">ほっとけない理由</small><p class="r">早めに届けたケーブルが、<br>次の朝、消えていた。</p><p class="r ima" style="--d:.35s">だから、使う日に届ける。</p></div>
+  <div class="ng"><figure class="r"><img src="bk_akari.webp" alt="朝霧の置き場で、地面に残った跡に手を置く、二十二歳のアカリ" loading="lazy"><p class="v">あのとき、<br>間に合っていれば。</p></figure>
+  <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前。二十二歳。<br>早めに届けたケーブルが、<br>次の朝、消えていた。</p><p class="r ima" style="--d:.35s">だから、使う日に届ける。</p></div></div>
 </section>
 <section class="p" id="makio">
   <header class="r"><p>試す人</p><h2>マキオ</h2></header>
@@ -324,8 +340,11 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
   <p class="tx r">力仕事、四十代。黒い銅のケーブルと、<br>青いアルミのケーブル。両手に持って、<br>まず、持ち比べてもらう。<br>みんなが楽に運べるほど、自分の出番は<br>減っていく。それでも、すすめる。</p>
   <dl class="r"><div><dt>好きなもの</dt><dd>青いケーブル</dd></div><div><dt>苦手なもの</dt><dd>持たずに決めること</dd></div><div><dt>頼みどき</dt><dd>重いケーブルを運ぶ人手が、<br>足りないとき</dd></div><div><dt>くわしいこと</dt><dd>アルミケーブル、銅との持ち比べ</dd></div></dl>
   <div class="row"><ul class="fc r"><li><img src="face_makio0.webp" alt=""><p>すすめている顔。</p></li><li><img src="face_makio1.webp" alt=""><p>重いほうを、持っている顔。</p></li><li><img src="face_makio2.webp" alt=""><p>軽さが、伝わった顔。</p></li><li><img src="face_makio3.webp" alt=""><p>青いほうは、連れて帰りたい。</p></li></ul><ul class="it r"><li><span><img src="item_makio0.webp" alt=""></span><b>銅ケーブル</b><p>重い。<br>でも、頼れる</p></li><li><span><img src="item_makio1.webp" alt=""></span><b>アルミケーブル</b><p>同じサイズなら<br>銅の半分以下※</p></li><li><span><img src="item_makio2.webp" alt=""></span><b>はかり</b><p>論より、<br>目盛り</p></li></ul></div>
-  <div class="ng"><small class="r">ほっとけない理由</small><p class="r">重くて、<br>一本しか、運べなかった。</p><p class="r ima" style="--d:.35s">だから、軽いほうをすすめる。</p></div>
+  <div class="ng"><figure class="r"><img src="bk_makio.webp" alt="大雨の中、去っていくトラックへ手をのばす、十二年前のマキオ" loading="lazy"><p class="v">あのとき、<br>もう一本、<br>運べていれば。</p></figure>
+  <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前の、大雨。<br>重くて、一本しか、運べなかった。<br>残りは、持っていかれた。</p><p class="r ima" style="--d:.35s">だから、軽いほうをすすめる。</p></div></div>
 </section>
+
+<section id="onaji"><img src="bk_onaji.webp" alt="夜の置き場に、ダンさん、マキオ、アカリが別々に立っている。山の家の窓に、あかりが一つ" loading="lazy"><p class="r">四人は、まだ知らない。</p><p class="r" style="--d:.7s">同じ現場に、いたことを。</p></section>
 
 <section id="wa">
   <div class="tl"><h2 class="r">ひとりでは、足りない。<br>四人で、一本。</h2><p class="r">団のしるしは、四本の芯が入ったケーブル。<br>一本ずつでは、細い。だから、束になる。</p></div>
