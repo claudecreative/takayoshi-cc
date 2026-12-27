@@ -1,45 +1,411 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>ご提案資料</title>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>現場ほっとけん団 ティザーサイト</title>
+<meta name="robots" content="noindex,nofollow">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:#0a1030;background:#fff}
-#gate{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
-h1{margin:0 0 26px;font-size:20px;line-height:1.6;font-weight:700;letter-spacing:.06em}
-form{display:flex;gap:8px;width:100%;max-width:340px}
-input{flex:1;min-width:0;font-family:inherit;font-size:16px;line-height:1.2;padding:13px 14px;border:1px solid #b9c3da;border-radius:4px;color:inherit;background:#fff}
-button{font-family:inherit;font-weight:700;font-size:15px;padding:0 22px;border:0;border-radius:4px;background:#013be4;color:#fff;cursor:pointer;white-space:nowrap}
-button:disabled{opacity:.5;cursor:default}input:focus-visible,button:focus-visible{outline:2px solid #013be4;outline-offset:2px}
-#msg{min-height:24px;margin-top:16px;font-size:14px;line-height:1.7}
-#bar{width:220px;height:3px;background:#e3e8f4;margin-top:10px;visibility:hidden}#bar i{display:block;height:100%;width:0;background:#013be4}
-body.go form{visibility:hidden}body.go #bar{visibility:visible}
-</style></head><body>
-<main id="gate"><h1>ご提案資料</h1>
-<form id="f"><input id="pw" type="password" placeholder="パスワード" aria-label="パスワード" autocomplete="current-password" autocapitalize="off"><button id="ok">開く</button></form><div id="msg" role="status"></div><div id="bar"><i></i></div></main>
-<script>
-(function(){
-var S='hstchara',PAGE='site',R='../',$=function(i){return document.getElementById(i)},hex=function(h){return new Uint8Array(h.match(/../g).map(function(x){return parseInt(x,16)}))};
-function store(v){try{if(v===undefined)return sessionStorage.getItem(S);if(v===null)sessionStorage.removeItem(S);else sessionStorage.setItem(S,v)}catch(e){}return null}
-async function dec(k,b){b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}
-async function get(id){for(var i=0;i<3;i++){try{var r=await fetch(R+'d/'+id+(i?'?t='+Date.now():''),i?{cache:'no-store'}:{});if(r.ok)return await r.arrayBuffer()}catch(e){}await new Promise(function(s){setTimeout(s,500*(i+1))})}throw new Error('net')}
-async function run(pw,raw){
-  var m=await(await fetch(R+'manifest.json?t='+Date.now(),{cache:'no-store'})).json(),bits;
-  if(raw)bits=hex(raw);else{var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(m.salt),iterations:m.iter,hash:'SHA-256'},b,256))}
-  var k=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
-  try{await dec(k,hex(m.check))}catch(e){throw new Error('pw')}
-  store(Array.from(bits).map(function(x){return x.toString(16).padStart(2,'0')}).join(''));
-  document.body.classList.add('go');$('msg').textContent='読み込んでいます。';
-  var ix=JSON.parse(new TextDecoder().decode(await dec(k,hex(m.index)))),p=ix[PAGE],n=Object.keys(p.a),sum=p.s,got=0,u={},html;
-  var add=function(s){got+=s;$('bar').firstChild.style.width=Math.min(100,100*got/sum)+'%'};
-  var q=n.slice(),job=async function(){while(q.length){var f=q.shift(),a=p.a[f],d=await dec(k,await get(a[0]));u[f]=URL.createObjectURL(new Blob([d],{type:a[1]}));add(a[2])}};
-  var w=[(async function(){html=new TextDecoder().decode(await dec(k,await get(p.h)));add(p.z)})()];for(var i=0;i<6;i++)w.push(job());await Promise.all(w);
-  // あとから取り出すもの（PDFや動画）は、開いたページから呼ぶ
-  window.__file=async function(f){var a=p.l[f];return URL.createObjectURL(new Blob([await dec(k,await get(a[0]))],{type:a[1]}))};
-  html=html.replace(/@@([\w.\/-]+)@@/g,function(_,f){return u[f]||''});
-  document.open();document.write(html);document.close();
+@font-face{font-family:Kaku;font-weight:500;src:url(f/k5.woff2) format("woff2");font-display:block}
+@font-face{font-family:Kaku;font-weight:700;src:url(f/k7.woff2) format("woff2");font-display:block}
+@font-face{font-family:Kaku;font-weight:900;src:url(f/k9.woff2) format("woff2");font-display:block}
+@font-face{font-family:Koma;src:url(f/koma.woff2) format("woff2");font-display:block}
+@font-face{font-family:Min;src:url(f/mincho.woff2) format("woff2");font-display:block}
+@font-face{font-family:Suji;src:url(f/suji.woff2) format("woff2");font-display:block}
+/* 寸法はすべて u の倍数。スマホ390・タブレット760・PC1440を基準に伸び縮みする */
+:root{--u:calc(100vw/390);--c:calc(100vw/390);--mg:24;--ink:#0a1030;--co:#013be4;--cy:#14f3fb;--sub:#66708f;--hair:#d8deec;--pale:#f1f4fb;--night:#05060b;--ease:cubic-bezier(.22,.7,.2,1);
+ --tb:14;--ts:13;--tr:13;--th:24;--tn:44;--hh:27}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#fff}
+body{font-family:Kaku,sans-serif;font-weight:500;color:var(--ink);font-feature-settings:"palt";-webkit-font-smoothing:antialiased;line-break:strict;font-size:calc(var(--u)*var(--tb));line-height:2;letter-spacing:.03em}
+img,svg{display:block}ul,ol{list-style:none}nb{white-space:nowrap}i,s{font-style:normal;text-decoration:none}
+main{position:relative;overflow:clip}
+section{position:relative}
+.a{position:absolute}.w1{display:none}
+.v{writing-mode:vertical-rl;white-space:nowrap;font-feature-settings:"vpal"}
+/* 動きは、すっと出るだけ */
+.r{opacity:0;transform:translateY(calc(var(--u)*10));transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.r.on{opacity:1;transform:none}
+section>h2,.tl h2,.two h2{font-weight:900;font-size:calc(var(--u)*var(--hh));line-height:1.55;letter-spacing:.04em}
+em{font-style:normal;font-weight:500;letter-spacing:.04em}
+
+/* 表紙 */
+#top{--lt:clamp(calc(var(--c)*44),8svh,calc(var(--c)*92));height:clamp(calc(var(--c)*660),100svh,calc(var(--c)*860));background:var(--co);overflow:hidden}
+#top .dia{left:0;bottom:0;width:100vw;height:calc(var(--c)*916)}
+#top .kv{left:calc(var(--c)*-5);bottom:0;width:calc(var(--c)*400);-webkit-mask:linear-gradient(transparent,#000 calc(var(--c)*24));mask:linear-gradient(transparent,#000 calc(var(--c)*24))}
+#top .lg{left:calc(var(--c)*22);width:calc(var(--c)*346);top:var(--lt);filter:drop-shadow(0 calc(var(--c)*4) calc(var(--c)*7) rgba(0,12,70,.2))}
+#top .cp{left:calc(var(--c)*22);top:calc(var(--lt) + var(--c)*198);font-weight:900;font-size:calc(var(--c)*15.6);line-height:1.66;letter-spacing:.055em}
+#top .dt{right:calc(var(--c)*24);bottom:calc(var(--c)*338);color:#fff;text-align:right;font-weight:700;font-size:calc(var(--c)*12.5);line-height:1.8;letter-spacing:.05em}
+#top .dt b{display:block;font:400 calc(var(--c)*27)/1.15 Suji;letter-spacing:.02em}
+
+/* 四人 */
+.p{padding:calc(var(--u)*104) calc(var(--u)*var(--mg)) 0}
+.p header p{font-weight:700;font-size:calc(var(--u)*var(--tr));line-height:1;letter-spacing:.12em;color:var(--co)}
+.p h2{font-weight:900;font-size:calc(var(--u)*var(--tn));line-height:1.25;letter-spacing:.02em;margin-top:calc(var(--u)*8)}
+.fg,#koma li,.ask li{--k:var(--u)}
+.fg{position:relative;width:calc(var(--k)*390);height:calc(var(--k)*var(--fh));margin:calc(var(--u)*22) calc(var(--u)*-24) 0}
+.fg>img{left:calc(var(--k)*var(--fl));top:0;width:calc(var(--k)*var(--fw))}
+.bl{left:calc(var(--k)*var(--x));top:calc(var(--k)*var(--y));width:calc(var(--k)*var(--bw));height:calc(var(--k)*var(--bh))}
+.bl svg{width:100%;height:100%;overflow:visible}.bl path{fill:#fff;stroke:#0a0c14;stroke-width:2.4;stroke-linejoin:round}
+.bl p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Koma,serif;font-size:calc(var(--k)*15);line-height:1.3;letter-spacing:.02em;color:#0a0c14}
+.r.bl{transform:scale(.94);transform-origin:var(--ox) var(--oy)}.r.bl.on{transform:none}
+.bl.s p{font-size:calc(var(--k)*13)}.bl.s path{stroke-width:0}
+.p h3{margin-top:calc(var(--u)*34);font-weight:900;font-size:calc(var(--u)*var(--th));line-height:1.6;letter-spacing:.04em}
+.tx{margin-top:calc(var(--u)*14)}
+.p dl{margin-top:calc(var(--u)*26);border-bottom:1px solid var(--hair)}
+.p dl div{display:flex;border-top:1px solid var(--hair);padding:calc(var(--u)*11) 0;line-height:1.7;font-size:calc(var(--u)*var(--ts))}
+.p dt{width:7.8em;color:var(--sub);font-size:.92em;line-height:1.85}.p dd{font-weight:700}
+.fc{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8);margin-top:calc(var(--u)*34)}
+.fc li{position:relative;height:calc(var(--u)*196);background:var(--pale);overflow:hidden}
+.fc img{position:absolute;left:50%;bottom:0;width:calc(var(--u)*134);transform:translateX(-50%)}
+.fc p,.it p{word-break:auto-phrase;text-wrap:balance}
+.fc p{position:absolute;right:calc(var(--u)*8);left:calc(var(--u)*10);top:calc(var(--u)*8);font-size:calc(var(--u)*10.5);line-height:1.5;letter-spacing:0}
+.it{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*12);margin-top:calc(var(--u)*34);text-align:center}
+.it span{display:flex;height:calc(var(--u)*72);align-items:center;justify-content:center}
+.it img{max-width:calc(var(--u)*88);max-height:calc(var(--u)*72)}
+.it b{display:block;margin-top:calc(var(--u)*10);font-size:calc(var(--u)*12);line-height:1.5}
+.it p{font-size:calc(var(--u)*10.5);line-height:1.6;color:var(--sub);letter-spacing:0}
+
+/* 四人のあいだ */
+#wa{padding:calc(var(--u)*100) calc(var(--u)*var(--mg)) 0}
+.wa{--k:var(--u);position:relative;width:calc(var(--k)*390);height:calc(var(--k)*440);margin:calc(var(--u)*24) calc(var(--u)*-24) 0}
+.wa svg{left:0;top:0;width:calc(var(--k)*390);height:calc(var(--k)*400);overflow:visible}
+.wa .f{width:calc(var(--k)*94);height:calc(var(--k)*94);border-radius:50%;overflow:hidden;background:var(--pale);left:calc(var(--k)*(var(--x) - 47));top:calc(var(--k)*(var(--y) - 47))}
+.wa .f img{position:absolute;left:50%;top:calc(var(--k)*var(--t,8));width:calc(var(--k)*var(--iw,86));transform:translateX(-50%)}
+.wa .w{font-size:calc(var(--k)*11.5);line-height:1.6;font-weight:700;letter-spacing:.02em;left:calc(var(--k)*var(--x));top:calc(var(--k)*var(--y))}
+.wa .c{left:0;right:0;top:calc(var(--k)*175);text-align:center;font-size:calc(var(--k)*13);line-height:1.9}
+
+
+
+.ask{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*6);margin-top:calc(var(--u)*18)}
+.ask li{position:relative;height:calc(var(--k)*232);background:var(--pale);overflow:hidden}
+.ask li>img{position:absolute;left:50%;bottom:0;width:calc(var(--k)*72);transform:translateX(-50%)}
+.ask .bl{left:calc(50% - var(--k)*var(--bw)/2)}.ask .bl p{font-size:calc(var(--k)*12)}
+
+
+/* ほっとけない理由 */
+.ng{margin:calc(var(--u)*40) calc(var(--u)*var(--mg)*-1) 0;padding:calc(var(--u)*34) calc(var(--u)*var(--mg)) calc(var(--u)*36);background:var(--night);color:#fff}
+.ng small{display:block;font-size:calc(var(--u)*11.5);font-weight:700;letter-spacing:.14em;color:var(--cy);line-height:1}
+.ng p{font-family:Min,serif;font-size:calc(var(--u)*20);line-height:1.75;letter-spacing:.06em;margin-top:calc(var(--u)*16)}
+.ng .ima{font-family:Kaku,sans-serif;font-weight:500;font-size:calc(var(--u)*13);color:#aeb8d6;margin-top:calc(var(--u)*10);letter-spacing:.04em}
+
+/* 訴え */
+#uta{background:var(--night);color:#fff;padding:calc(var(--u)*84) calc(var(--u)*var(--mg)) calc(var(--u)*100);overflow:hidden}
+#uta .in{font-size:calc(var(--u)*13);color:#aeb8d6}
+.two figure{margin-top:calc(var(--u)*46)}.two .fa2{margin-top:calc(var(--u)*92)}
+.two figcaption{font-size:calc(var(--u)*11.5);line-height:1.9;color:#aeb8d6;margin-top:calc(var(--u)*14)}
+.ch{width:100%;margin-top:calc(var(--u)*18);overflow:visible}
+.ch path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ch .o{stroke:var(--night);stroke-width:9}.ch .l{stroke:var(--cy);stroke-width:5}
+.ch .sj{font-family:Suji}.ch .kk{font-family:Kaku;font-weight:500}
+.ch{clip-path:inset(-100vh 100% -100vh -100vw);transition:clip-path 2.6s cubic-bezier(.45,.1,.25,1) .1s,opacity .9s!important}.ch.on{clip-path:inset(-100vh -20% -100vh -100vw)}
+.met{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*16) calc(var(--u)*14);margin-top:calc(var(--u)*30)}
+.met svg{width:100%;overflow:visible}.met path{fill:#fff;stroke:#fff;stroke-width:0;transition:fill 1s ease,stroke-width 1s ease;transition-delay:calc((var(--i) - 7)*.45s + .9s)}.met .ri{fill:none;stroke:#c3cbe0;stroke-width:2}
+.met.on .ki path{fill:rgba(255,255,255,.03);stroke:#4a578a;stroke-width:1.6;stroke-dasharray:3.4 3}.met.on .ki .ri{stroke-width:0}
+
+/* 問い */
+#toi{background:var(--night);color:#fff;overflow:hidden;padding-bottom:calc(var(--u)*76)}
+#toi h2{padding:0 calc(var(--u)*var(--mg));font-size:calc(var(--u)*43);line-height:1.5;letter-spacing:.03em}
+#toi img{width:104vw;max-width:none;margin:calc(var(--u)*30) 0 0 -3vw;-webkit-mask:linear-gradient(transparent,#000 14%,#000 88%,transparent);mask:linear-gradient(transparent,#000 14%,#000 88%,transparent)}
+
+/* 四人 */
+#toha{padding:calc(var(--u)*92) calc(var(--u)*var(--mg)) 0}
+.tl p{margin-top:calc(var(--u)*14)}
+#toha ul{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*30) calc(var(--u)*10);margin-top:calc(var(--u)*34)}
+#toha a{display:block;color:inherit;text-decoration:none}
+#toha span{display:flex;height:calc(var(--u)*232);background:var(--pale);justify-content:center;align-items:flex-end;padding-bottom:calc(var(--u)*12)}
+#toha img{height:calc(var(--u)*200)}#toha li:nth-child(1) img{height:calc(var(--u)*188)}#toha li:nth-child(4) img{height:calc(var(--u)*178)}
+#toha small{display:inline-block;margin-top:calc(var(--u)*12);font-size:calc(var(--u)*11.5);font-weight:700;color:var(--co);line-height:1.4;letter-spacing:.06em}
+#toha b{display:inline-block;font-weight:900;font-size:calc(var(--u)*17);line-height:1.5;margin-left:calc(var(--u)*8)}
+#toha p{font-size:calc(var(--u)*12.5);line-height:1.75;margin-top:calc(var(--u)*4)}
+.wa .si{left:calc(var(--k)*148);top:calc(var(--k)*153);width:calc(var(--k)*94)}
+
+/* X */
+#x{padding:calc(var(--u)*110) 0 calc(var(--u)*120)}
+#x .tl,#x .bo{padding-inline:calc(var(--u)*var(--mg))}
+#x h2 em{display:inline-block;font-size:.5em;color:var(--sub)}
+.feed{display:grid;grid-auto-flow:column;grid-auto-columns:calc(var(--u)*262);gap:calc(var(--u)*14);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:calc(var(--u)*var(--mg));padding:calc(var(--u)*34) calc(var(--u)*var(--mg)) calc(var(--u)*8);scrollbar-width:none;overscroll-behavior-x:contain}
+.feed::-webkit-scrollbar{display:none}
+.po{scroll-snap-align:start;border:1px solid var(--hair);border-radius:calc(var(--u)*16);padding:calc(var(--u)*14);background:#fff}
+.po header{display:flex;align-items:center;gap:calc(var(--u)*9)}.po header img{width:calc(var(--u)*38);height:calc(var(--u)*38);border-radius:50%;background:#ffd84a;object-fit:cover;object-position:50% 12%}
+.po header b{display:block;font-size:calc(var(--u)*12.5);line-height:1.35;letter-spacing:0}.po header small{display:block;font-size:calc(var(--u)*10.5);line-height:1.45;color:var(--sub)}
+.po>p{font-size:calc(var(--u)*12.5);line-height:1.6;margin:calc(var(--u)*9) 0}
+.po ol{display:grid;gap:calc(var(--u)*5)}.po li img{width:100%}
+.i1{background:#ff9a3c!important}.i3{background:#ff8f9b!important}.i4{background:#7fdcf5!important}
+.oc{position:relative;margin:calc(var(--u)*13) 0 calc(var(--u)*2);min-height:calc(var(--u)*62)}.oc small{display:block;font-size:calc(var(--u)*10.5);color:var(--sub);line-height:1.5}.oc b{display:block;font-weight:900;font-size:calc(var(--u)*14.5);line-height:1.65;letter-spacing:.01em}.oc img{position:absolute;right:calc(var(--u)*-4);bottom:calc(var(--u)*-2);width:calc(var(--u)*64);transform:rotate(-11deg);mix-blend-mode:multiply}
+#x .bo{margin-top:calc(var(--u)*76)}#x h3{font-weight:900;font-size:calc(var(--u)*21);line-height:1.65;letter-spacing:.03em}#x .bo p:not(.v){font-size:calc(var(--u)*var(--ts));line-height:1.9;margin-top:calc(var(--u)*10)}
+
+/* 映画 */
+#ei{background:#000;color:#fff;height:960svh}
+.st{--s:calc(100vw/390);position:sticky;top:0;height:100svh;overflow:hidden;font-family:Min,serif}
+.b{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}.b.on{opacity:1}
+.b>img:not(.lg2){position:absolute;object-fit:cover;transform:scale(1.05);transition:transform 7s cubic-bezier(.2,.6,.3,1)}.b.on>img:not(.lg2){transform:none}
+.b .m{position:absolute;left:calc(var(--s)*24);right:calc(var(--s)*24);font-size:calc(var(--s)*25);line-height:1.85;letter-spacing:.08em;opacity:0;transition:opacity 1.2s ease .45s}.b.on .m{opacity:1}
+.st em{font-family:Kaku,sans-serif;font-size:.42em;letter-spacing:.06em}
+.b0 .m{top:50%;transform:translateY(-50%);text-align:center}
+.b1 .m{top:50%;transform:translateY(-50%);text-align:center}
+.pa li{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}.pa li.on{opacity:1}
+.pa img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.pa .v{position:absolute;top:5svh;right:calc(var(--s)*26);font-size:min(calc(var(--s)*29),3.7svh);line-height:1.85;letter-spacing:.1em}
+.pa .k3 .v{color:var(--ink)}
+.pa small{position:absolute;left:calc(var(--s)*24);bottom:calc(var(--s)*26);font-family:Kaku;font-weight:700;font-size:calc(var(--s)*13);letter-spacing:.12em;text-shadow:0 0 calc(var(--s)*8) rgba(0,0,0,.7)}
+.yon{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--s)*3)}.yon i{background-size:cover;background-position:50% 60%;opacity:.34}
+.b6 .m{top:50%;transform:translateY(-50%);text-align:center;font-size:calc(var(--s)*27);text-shadow:0 0 calc(var(--s)*20) #000}
+.b8 .m{top:50%;transform:translateY(-50%);text-align:center}
+.b9{background:linear-gradient(#071a63 0,#0c44b7 38svh,#0c44b7 calc(100svh - var(--s)*380),#171c33 calc(100svh - var(--s)*96),#070912)}
+.b9>img{left:0;bottom:calc(var(--s)*64);width:100%;height:calc(var(--s)*290);object-position:54% 50%;-webkit-mask:linear-gradient(transparent,#000 26%,#000 90%,transparent);mask:linear-gradient(transparent,#000 26%,#000 90%,transparent)}
+.b9 .m{top:20svh;font-size:calc(var(--s)*64);line-height:1.4;letter-spacing:.02em}.b9 em{font-size:.24em;margin-left:.2em}
+.b10{background:radial-gradient(ellipse 90% 34% at 50% 47%,#0b2f9e 0,rgba(6,20,74,.55) 45%,#000 100%)}
+.b10>img:not(.lg2){left:0;top:9svh;width:100%;height:calc(var(--s)*330);object-position:50% 0;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.b10 .m{top:calc(9svh + var(--s)*296);left:0;right:0;text-align:center;font-size:calc(var(--s)*122);line-height:1.2;letter-spacing:0}.b10 .m span{background:linear-gradient(#fff 34%,#8dbfff 58%,#fff 61%,#d6e8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 calc(var(--s)*22) rgba(40,120,255,.75))}.b10 em{display:block;font-size:calc(var(--s)*27);font-weight:900;letter-spacing:.24em;margin-top:calc(var(--s)*6);text-indent:.24em}
+.b10 .lg2{position:absolute;left:50%;bottom:7svh;width:calc(var(--s)*210);transform:translateX(-50%)}
+.w2{display:none}
+
+#ei2{background:#000;color:#fff;padding:calc(var(--u)*70) calc(var(--u)*var(--mg)) calc(var(--u)*110)}
+#ei2 .h{font-weight:900;font-size:calc(var(--u)*20);line-height:1.6;letter-spacing:.04em}#ei2 em{font-size:.62em;color:#aeb8d6}
+.koe{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*34) calc(var(--u)*14);margin-top:calc(var(--u)*28);text-align:center}
+.koe span{display:block;width:calc(var(--u)*92);height:calc(var(--u)*92);border-radius:50%;background:#dfe6f7;overflow:hidden;margin:0 auto}.koe img{width:86%;margin:9% auto 0}
+.koe p{font-family:Min,serif;font-size:calc(var(--u)*16);line-height:1.7;margin-top:calc(var(--u)*14);letter-spacing:.04em}.koe small{font-size:calc(var(--u)*11);color:#aeb8d6}
+.ro{margin-top:calc(var(--u)*84)}.mc{width:100%;height:calc(var(--u)*30);margin-top:calc(var(--u)*14)}.mc path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:calc(var(--u)*4)}
+.ro ol{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*6);font-size:calc(var(--u)*10.5);line-height:1.6;color:#aeb8d6;letter-spacing:0}.ro li b{display:block;font-weight:900;font-size:calc(var(--u)*13);color:#fff}.ro li:first-child b{color:var(--cy)}
+.cr{margin-top:calc(var(--u)*76);border-bottom:1px solid #263058}.cr div{display:flex;border-top:1px solid #263058;padding:calc(var(--u)*11) 0;font-size:calc(var(--u)*var(--ts));line-height:1.7}.cr dt{width:6.4em;color:#8893b8;font-size:.92em;line-height:1.85;flex:none}.cr dd{font-weight:700}
+.jo{margin-top:calc(var(--u)*76);text-align:center;font-family:Min,serif;font-size:calc(var(--u)*26);letter-spacing:.08em}#ei2 .jo em{font-size:.56em}
+
+/* 朝 */
+#asa{--g:calc(var(--u)*1);background:linear-gradient(#000 0,#071347 calc(var(--g)*110),#0a35c8 calc(var(--g)*230),#6ea3ff calc(var(--g)*335),#fff calc(var(--g)*440));padding:calc(var(--u)*424) calc(var(--u)*var(--mg)) calc(var(--u)*56);text-align:center}
+#asa>p:not(.d):not(.n){font-family:Min,serif;font-size:calc(var(--u)*20);line-height:1.95;letter-spacing:.08em;margin-top:calc(var(--u)*34)}
+.kan{position:relative;margin-top:calc(var(--u)*58);height:calc(var(--u)*5)}
+.kan i{position:absolute;left:-100vw;right:-100vw;bottom:0;height:calc(var(--u)*5);background:var(--cy);box-shadow:0 0 0 calc(var(--u)*1.6) #0a0c14}
+#asa .lo{width:calc(var(--u)*250);margin:calc(var(--u)*110) auto 0}#asa .d{margin-top:calc(var(--u)*22);font-weight:900;font-size:calc(var(--u)*17);letter-spacing:.08em;line-height:1.9}
+#asa .n{margin-top:calc(var(--u)*80);text-align:left;font-size:calc(var(--u)*10);line-height:1.9;color:var(--sub);letter-spacing:.01em}
+@media (min-width:600px){.b1 .sp,.b6 .sp{display:none}}
+@media (min-width:1100px){.b9 .sp{display:none}}
+@media (min-width:600px) and (max-width:1099px){.pa img,.yon i{object-position:50% 14%!important}}
+
+/* ───── 横に広い画面 ───── */
+@media (min-width:600px){
+ :root{--u:calc(100vw/760);--mg:44;--tb:15;--ts:14;--tr:14;--th:27;--tn:58;--hh:36}
+ .p{display:grid;grid-template-columns:repeat(2,calc(var(--u)*320));column-gap:calc(var(--u)*32);grid-template-rows:auto auto auto auto 1fr;padding-top:calc(var(--u)*110)}
+ .fg{--k:calc(var(--u)*.92);grid-column:1;grid-row:1/6;margin:calc(var(--u)*20) 0 0 calc(var(--u)*-34);align-self:center}
+ .p header{margin-top:calc(var(--u)*10)}.p header,.p h3,.tx,.p dl{grid-column:2}
+ :is(#dan,#akari) .fg{grid-column:2;margin-left:calc(var(--u)*-10)}:is(#dan,#akari) :is(header,h3,.tx,dl){grid-column:1}
+ .p h3{margin-top:calc(var(--u)*22)}.tx{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*14)}
+ .fc{grid-template-columns:repeat(4,1fr)}.fc li{height:calc(var(--u)*204)}
+ .row,.ng{grid-column:1/3}.fc p{font-size:calc(var(--u)*12.4)}.it b{font-size:calc(var(--u)*14)}.it p{font-size:calc(var(--u)*12.4)}.it span{height:calc(var(--u)*92)}.it img{max-width:calc(var(--u)*112);max-height:calc(var(--u)*92)}
+ .wa{--k:calc(var(--u)*1.35);margin:calc(var(--u)*20) auto 0}
+ .ask li{--k:calc(var(--u)*1.2)}
+ #uta{padding-block:calc(var(--u)*110) calc(var(--u)*130)}#uta .in{font-size:calc(var(--u)*15)}.two figcaption{font-size:calc(var(--u)*13.5)}
+ .two{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*52)}.two figure,.two .fa2{margin-top:calc(var(--u)*40)}.met{margin-top:calc(var(--u)*40)}
+ #toi h2{font-size:calc(var(--u)*84)}#toi{padding-bottom:calc(var(--u)*110)}
+ #toha{padding-top:calc(var(--u)*120)}#toha ul{grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*10)}#toha span{height:calc(var(--u)*250)}#toha img{height:calc(var(--u)*214)!important}#toha li:nth-child(1) img{height:calc(var(--u)*200)!important}#toha li:nth-child(4) img{height:calc(var(--u)*188)!important}
+ #toha b{font-size:calc(var(--u)*18)}#toha p{font-size:calc(var(--u)*13)}#toha .tl p{font-size:calc(var(--u)*15)}
+ .ng{margin-top:calc(var(--u)*56);padding-block:calc(var(--u)*52)}.ng small{font-size:calc(var(--u)*14)}.ng p{font-size:calc(var(--u)*34)}.ng .ima{font-size:calc(var(--u)*16)}
+ #x{padding-block:calc(var(--u)*150) calc(var(--u)*150)}.feed{grid-auto-columns:calc(var(--u)*312);gap:calc(var(--u)*18);padding-top:calc(var(--u)*44)}#x h3{font-size:calc(var(--u)*27)}
+ #ei2{padding-top:calc(var(--u)*100)}#ei2 .h{font-size:calc(var(--u)*28)}.koe{grid-template-columns:repeat(4,1fr)}.koe span{width:calc(var(--u)*120);height:calc(var(--u)*120)}.koe p{font-size:calc(var(--u)*18)}.koe small{font-size:calc(var(--u)*13)}
+ .ro ol{font-size:calc(var(--u)*13)}.ro li b{font-size:calc(var(--u)*18)}.jo{font-size:calc(var(--u)*38)}
+ #asa{--g:calc(var(--u)*1.32);padding-top:calc(var(--u)*570)}#asa>p:not(.d):not(.n){font-size:calc(var(--u)*30)}#asa .lo{width:calc(var(--u)*330)}
+ .st{--s:calc(100vw/520)}
 }
-function fail(e){document.body.classList.remove('go');$('ok').disabled=false;$('msg').textContent=e.message==='pw'?'パスワードが違います。もう一度入力してください。':'読み込めませんでした。通信を確かめて、もう一度開いてください。'}
-$('f').onsubmit=function(e){e.preventDefault();$('ok').disabled=true;$('msg').textContent='確認しています。';run($('pw').value.trim()).catch(fail)};
-var raw=store();if(raw){document.body.classList.add('go');$('msg').textContent='読み込んでいます。';run('',raw).catch(function(e){if(e.message==='pw'){store(null);document.body.classList.remove('go');$('msg').textContent=''}else fail(e)})}
-})();
-</script></body></html>
+@media (min-width:600px) and (max-aspect-ratio:13/10){
+ #top .lg{width:calc(var(--c)*300)}#top .cp{font-size:calc(var(--c)*13.2);top:calc(var(--lt) + var(--c)*174)}#top .dt{font-size:calc(var(--c)*10.5)}#top .dt b{font-size:calc(var(--c)*23)}
+}
+@media (min-width:1100px){
+ :root{--u:calc(min(100vw,1760px)/1440);--mg:72;--tb:16.5;--ts:15;--tr:16;--th:36;--tn:88;--hh:52}
+ .p,#toha,#wa,#x .tl,#x .bo{max-width:calc(var(--u)*1440);margin-inline:auto}
+ /* 四人：左右に開いて、交互に */
+ .p{display:grid;grid-template-columns:calc(var(--u)*640) calc(var(--u)*580);column-gap:calc(var(--u)*76);grid-template-rows:1fr auto auto auto 1fr;padding-top:calc(var(--u)*150)}
+ .fg{--k:calc(var(--u)*1.72);grid-column:1;grid-row:1/6;align-self:center;margin:0 0 0 calc(var(--u)*-26)}
+ #akari .fg{--k:calc(var(--u)*1.86);margin-left:calc(var(--u)*-60);margin-top:calc(var(--u)*150)}
+ .p header{grid-column:2;align-self:end}.p h3,.tx,.p dl{grid-column:2}.p dl{align-self:start}
+ :is(#dan,#akari){grid-template-columns:calc(var(--u)*580) calc(var(--u)*640)}
+ :is(#dan,#akari) .fg{grid-column:2;margin-left:0}:is(#dan,#akari) :is(header,h3,.tx,dl){grid-column:1}
+ .p h2{line-height:1.2;margin-top:calc(var(--u)*10)}
+ .p h3{margin-top:calc(var(--u)*30)}.tx{margin-top:calc(var(--u)*16);font-size:calc(var(--u)*var(--tb))}
+ .p dl{margin-top:calc(var(--u)*32)}.p dl br{display:none}.p dl div{padding:calc(var(--u)*13) 0}
+ .row{grid-column:1/3;display:grid;grid-template-columns:calc(var(--u)*824) 1fr;column-gap:calc(var(--u)*52);align-items:end;margin-top:calc(var(--u)*72)}
+ .fc{margin:0;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*8)}.fc li{height:calc(var(--u)*250)}.fc img{width:calc(var(--u)*166)}.fc p{font-size:calc(var(--u)*12);left:calc(var(--u)*14);top:calc(var(--u)*12)}
+ .it{margin:0;gap:calc(var(--u)*14)}.it span{height:calc(var(--u)*112)}.it img{max-width:calc(var(--u)*124);max-height:calc(var(--u)*112)}.it b{font-size:calc(var(--u)*14.5);margin-top:calc(var(--u)*18)}.it p{font-size:calc(var(--u)*12.5)}
+ /* 輪 */
+ #wa{padding-top:calc(var(--u)*150);display:grid;grid-template-columns:1fr calc(var(--u)*760)}
+ .wa{--k:calc(var(--u)*1.72);margin:0;margin-left:calc(var(--u)*20);height:calc(var(--k)*400)}
+  .ask{gap:calc(var(--u)*10);margin-top:calc(var(--u)*28)}.ask li{--k:calc(var(--u)*1.24)}
+}
+@media (min-aspect-ratio:13/10) and (min-width:900px){
+ #top{height:clamp(540px,100svh,60vw)}
+ #top .dia,#top .kv{display:none}#top .w1{display:block;left:0;bottom:0;width:100vw}#top .kvw{-webkit-mask:linear-gradient(transparent,#000 3vw);mask:linear-gradient(transparent,#000 3vw)}
+ #top .lg{left:3.2vw;width:29.4vw;top:8svh;filter:drop-shadow(0 .4vw .6vw rgba(0,12,70,.16))}
+ #top .cp{left:4.4vw;top:calc(8svh + 19vw);font-size:1.9vw;line-height:1.7}
+ #top .dt{right:3.4vw;bottom:auto;top:7.4svh;font-size:1.12vw}#top .dt b{font-size:2.5vw;margin-top:.2vw}
+}
+@media (min-width:1100px){
+ .st{--s:calc(100vw/1440)}
+ #uta{--u:calc(100vw/1440);padding:calc(var(--u)*96) 0 calc(var(--u)*120)}#uta>*{width:calc(var(--u)*1296);margin-inline:auto}#uta .in{font-size:calc(var(--u)*16)}#uta .in br{display:none}
+ .two{grid-template-columns:calc(var(--u)*640) calc(var(--u)*520);justify-content:space-between}.two figure,.two .fa2{margin-top:calc(var(--u)*44)}.two h2{font-size:calc(var(--u)*56)!important}
+ .two figcaption{font-size:calc(var(--u)*15)}.met{gap:calc(var(--u)*34) calc(var(--u)*26);margin-top:calc(var(--u)*76)}.fa2 figcaption{margin-top:calc(var(--u)*66)}
+ #toi{--u:calc(100vw/1440);height:56.25vw;padding:0}#toi img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}#toi h2{position:absolute;z-index:1;right:calc(var(--u)*72);top:calc(var(--u)*46);padding:0;font-size:calc(var(--u)*76);line-height:1.42;text-shadow:0 0 calc(var(--u)*26) rgba(5,8,20,.75)}
+ #toha{padding-top:calc(var(--u)*150)}#toha .tl{display:flex;justify-content:space-between;align-items:flex-end}#toha .tl p{font-size:calc(var(--u)*var(--tb));margin:0;width:calc(var(--u)*420)}
+ #toha ul{margin-top:calc(var(--u)*56);gap:calc(var(--u)*12)}#toha span{height:calc(var(--u)*470);padding-bottom:calc(var(--u)*26)}#toha img{height:calc(var(--u)*412)!important}#toha li:nth-child(1) img{height:calc(var(--u)*392)!important}#toha li:nth-child(4) img{height:calc(var(--u)*366)!important}
+ #toha a:hover span{background:#e3e9f8}#toha small{font-size:calc(var(--u)*14);margin-top:calc(var(--u)*18)}#toha b{font-size:calc(var(--u)*24)}#toha li p{font-size:calc(var(--u)*16);margin-top:calc(var(--u)*6)}#toha li p br{display:none}
+ .ng{grid-column:1/3;margin-top:calc(var(--u)*84);padding-block:calc(var(--u)*76);box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);display:grid;grid-template-columns:calc(var(--u)*220) 1fr auto;align-items:baseline}
+ .ng small{font-size:calc(var(--u)*15)}.ng p{font-size:calc(var(--u)*40);margin:0}.ng p br{display:none}.ng .ima{font-size:calc(var(--u)*17);margin:0}
+ #wa .tl h2{font-size:calc(var(--u)*44)}#wa .tl p{margin-top:calc(var(--u)*26)}.wa .w{font-size:calc(var(--k)*9.6)}
+ #x{padding-block:calc(var(--u)*180) calc(var(--u)*170)}#x h2 br{display:none}
+ .feed{grid-template-columns:repeat(4,1fr);grid-auto-flow:row;max-width:calc(var(--u)*1440);margin-inline:auto;overflow:visible;gap:calc(var(--u)*16);padding-top:calc(var(--u)*52)}
+ .po{padding:calc(var(--u)*18);border-radius:calc(var(--u)*18)}.po header img{width:calc(var(--u)*44);height:calc(var(--u)*44)}.po header b{font-size:calc(var(--u)*14.5)}.po header small{font-size:calc(var(--u)*12)}.po>p{font-size:calc(var(--u)*14.5)}.oc b{font-size:calc(var(--u)*16.5)}.oc small{font-size:calc(var(--u)*12)}.oc img{width:calc(var(--u)*78)}
+ #x .bo{display:grid;grid-template-columns:1fr calc(var(--u)*700);column-gap:calc(var(--u)*60);align-items:center;margin-top:calc(var(--u)*130)}#x h3{font-size:calc(var(--u)*34)}
+ .ask{gap:calc(var(--u)*10);margin:0}.ask li{--k:calc(var(--u)*1.42)}
+ /* 映画：横長の画面では、四枚がならぶ */
+ .b .m{font-size:calc(var(--s)*52);left:calc(var(--s)*120);right:calc(var(--s)*120)}.b0 .m{font-size:calc(var(--s)*58)}
+ .pa li{right:auto;width:25%;left:calc(25%*var(--n))}.pa .k1{--n:0}.pa .k2{--n:1}.pa .k3{--n:2}.pa .k4{--n:3}.pa li.was{opacity:.42}
+ .pa .v{top:6svh;right:calc(var(--s)*26);font-size:min(calc(var(--s)*32),3.9svh)}.pa small{font-size:calc(var(--s)*17);left:calc(var(--s)*26);bottom:calc(var(--s)*26)}
+ .yon{gap:0}.b6 .m{font-size:calc(var(--s)*60)}
+ .b9>img{inset:0;width:100%;height:100%;object-position:50% 50%;-webkit-mask:none;mask:none}
+ .b9 .m{top:9svh;left:calc(var(--s)*80);font-size:calc(var(--s)*132)}.b9 em{font-size:.2em}
+ .b10>img:not(.lg2){inset:0;width:100%;height:100%;object-position:50% 0;-webkit-mask:none;mask:none}.b10 .m{top:auto;bottom:5svh;font-size:min(calc(var(--s)*250),32svh)}.b10 em{display:inline;font-size:.17em;letter-spacing:.1em;margin:0 0 0 .3em;text-indent:0;vertical-align:.12em}.b10 .lg2{display:none}.b10{background:#000}
+ #ei2{padding:calc(var(--u)*130) max(calc(var(--u)*72),calc(50vw - var(--u)*648)) calc(var(--u)*170)}#ei2 .h{font-size:calc(var(--u)*40)}.koe{margin-top:calc(var(--u)*56)}.koe span{width:calc(var(--u)*170);height:calc(var(--u)*170)}.koe p{font-size:calc(var(--u)*24);margin-top:calc(var(--u)*24)}.koe small{font-size:calc(var(--u)*15)}
+ .ro{margin-top:calc(var(--u)*150)}.mc{margin-top:calc(var(--u)*30)}.ro ol{font-size:calc(var(--u)*15);margin-top:calc(var(--u)*10)}.ro li b{font-size:calc(var(--u)*24)}
+ .cr{margin-top:calc(var(--u)*130);display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*60)}.cr div{padding:calc(var(--u)*16) 0}.jo{margin-top:calc(var(--u)*130);font-size:calc(var(--u)*56)}
+ #asa{--g:calc(var(--u)*1.55);padding:calc(var(--u)*670) max(calc(var(--u)*72),calc(50vw - var(--u)*648)) calc(var(--u)*70)}#asa>p:not(.d):not(.n){font-size:calc(var(--u)*42);margin-top:calc(var(--u)*56)}.kan{margin-top:calc(var(--u)*90);height:calc(var(--u)*8)}.kan i{height:calc(var(--u)*8);box-shadow:0 0 0 calc(var(--u)*2.4) #0a0c14}
+ #asa .lo{width:calc(var(--u)*440);margin-top:calc(var(--u)*170)}#asa .d{font-size:calc(var(--u)*26);margin-top:calc(var(--u)*36)}#asa .n{font-size:calc(var(--u)*12);margin-top:calc(var(--u)*130)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="top">
+  <svg class="a dia" viewBox="0 0 390 916" preserveAspectRatio="none"><path d="M0 0H339.8L0 746.4Z" fill="#fefefe"/></svg>
+  <svg class="a w1" viewBox="0 0 2628 1800"><path d="M0 0H1221.4L401.9 1800H0Z" fill="#fefefe"/></svg>
+  <img class="a w1 kvw" src="kvw.webp" alt="">
+  <img class="a kv" src="kv.webp" alt="キョロ、ダンさん、アカリ、マキオの四人。マキオの肩から、水色のケーブルが足もとへのびている。">
+  <img class="a lg" src="logo.webp" alt="現場ほっとけん団">
+  <p class="a cp v">みんなが帰ったあと、<br>現場をほっとけない四人。</p>
+  <p class="a dt">Xで日常の漫画、はじまる。<b>2027</b></p>
+</section>
+
+<section id="uta">
+  <p class="in r">昨今、ケーブル盗難の被害が、<br>あとを絶ちません。</p>
+  <div class="two">
+  <figure class="fa1">
+    <h2 class="r">盗難は、<br>五年で約三倍。</h2>
+    <svg class="ch r" viewBox="0 0 342 226" role="img" aria-label="金属盗の件数の折れ線。令和2年5,478件、令和6年20,701件、令和7年15,712件"><path d="M0 188.5H342" stroke="#2b3560"/><path class="o" d="M-900 146.3L12.0 146.3C33.2 141.0 54.4 136.7 75.6 130.6C96.8 124.5 118.0 118.7 139.2 109.0C160.4 99.3 181.6 76.8 202.8 64.0C224.0 51.1 245.2 30.3 266.4 30.3C287.6 30.3 308.8 55.6 330.0 68.3"/><path class="l" d="M-900 146.3L12.0 146.3C33.2 141.0 54.4 136.7 75.6 130.6C96.8 124.5 118.0 118.7 139.2 109.0C160.4 99.3 181.6 76.8 202.8 64.0C224.0 51.1 245.2 30.3 266.4 30.3C287.6 30.3 308.8 55.6 330.0 68.3"/><g fill="#fff"><circle cx="12.0" cy="146.3" r="3.4"/><circle cx="75.6" cy="130.6" r="3.4"/><circle cx="139.2" cy="109.0" r="3.4"/><circle cx="202.8" cy="64.0" r="3.4"/><circle cx="266.4" cy="30.3" r="3.4"/><circle cx="330.0" cy="68.3" r="3.4"/></g><g class="sj" fill="#fff"><text x="12" y="132" font-size="17">5,478</text><text x="266" y="17" font-size="17" text-anchor="middle">20,701</text><text x="329" y="102" font-size="27" text-anchor="end">15,712</text></g><g class="kk" fill="#aeb8d6" font-size="10.5"><text x="342" y="101" text-anchor="end" fill="#fff">件</text><text x="0" y="208">令和2年</text><text x="266" y="208" text-anchor="middle">6年</text><text x="342" y="208" text-anchor="end">7年</text></g></svg>
+    <figcaption class="r">金属の盗難の件数（全国）。<br>令和6年は、半分以上がケーブルでした。</figcaption>
+  </figure>
+  <figure class="fa2">
+    <h2 class="r">人手は、<br>十人が七人に。</h2>
+    <ul class="met r" aria-label="ヘルメット十個のうち、三個が消えている図"><li class="" style="--i:0"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="" style="--i:1"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="" style="--i:2"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="" style="--i:3"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="" style="--i:4"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="" style="--i:5"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="" style="--i:6"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="ki" style="--i:7"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="ki" style="--i:8"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li><li class="ki" style="--i:9"><svg viewBox="0 0 60 44"><path d="M7 33C7 18 16 7 30 7S53 18 53 33Z"/><path d="M3 33H57Q59 33 59 35.5T57 38H3Q1 38 1 35.5T3 33Z"/><path class="ri" d="M24 8.2V24M36 8.2V24"/></svg></li></ul>
+    <figcaption class="r">建設業で働く人は、685万人から478万人に。<br>平成9年と、令和7年の比較です。</figcaption>
+  </figure>
+  </div>
+</section>
+
+<section id="toi"><h2 class="r">放っておいて、<br>いいんですか？</h2><img src="last.webp" alt="夜の資材置き場で、泥棒を食い止める四人"></section>
+
+<section id="toha">
+  <div class="tl"><h2 class="r">みんなが帰ったあと、<br>現場をほっとけない四人。</h2>
+  <p class="r" style="--d:.1s">頼まれていないのに、来てしまう。<br>見て見ぬふりが、できない。<br>それが、現場ほっとけん団です。</p></div>
+  <ul><li class="r" style="--d:0.0s"><a href="#dan"><span><img src="std_dan.webp" alt=""></span><small>聞く人</small><b>ダンさん</b><p>困っている人を、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.1s"><a href="#kyoro"><span><img src="std_kyoro.webp" alt=""></span><small>気づく人</small><b>キョロ</b><p>夜の現場を、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.2s"><a href="#akari"><span><img src="std_akari.webp" alt=""></span><small>段取る人</small><b>アカリ</b><p>置きっぱなしを、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.3s"><a href="#makio"><span><img src="std_makio.webp" alt=""></span><small>試す人</small><b>マキオ</b><p>重い仕事を、<br>ほっとけない。</p></a></li></ul>
+</section>
+
+<section class="p" id="dan">
+  <header class="r"><p>聞く人</p><h2>ダンさん</h2></header>
+  <div class="fg" style="--fw:338;--fl:30;--fh:397"><img class="a r" src="fig_dan.webp" alt="ダンさん"><div class="a bl r " style="--x:18;--y:14;--bw:58;--bh:148;--d:.35s;--ox:98%;--oy:102%"><svg viewBox="0 0 58 148"><path d="M44.4 136.8A29.0 74.0 0 1 1 54.6 108.7L57 151Z"/></svg><p class="v">で、ケーブルは？</p></div></div>
+  <h3 class="r">聞きはじめると、<br>朝になる。</h3>
+  <p class="tx r">団長、五十代。仕事の相談も、<br>飼い犬の話も、同じ顔で聞く。<br>聞いたことは全部、手帳に書く。<br>いまの手帳は、四十七冊目。</p>
+  <dl class="r"><div><dt>好きなもの</dt><dd>あまい缶コーヒー</dd></div><div><dt>苦手なもの</dt><dd>「たぶん大丈夫」という返事</dd></div><div><dt>頼みどき</dt><dd>何から相談すればいいか、<br>分からないとき</dd></div><div><dt>くわしいこと</dt><dd>現場の困りごと、ぜんぶ</dd></div></dl>
+  <div class="row"><ul class="fc r"><li><img src="face_dan0.webp" alt=""><p>いつもの顔。怒っていない。</p></li><li><img src="face_dan1.webp" alt=""><p>朝四時の顔。まだ聞いている。</p></li><li><img src="face_dan2.webp" alt=""><p>鍵をかけたか、思い出した顔。</p></li><li><img src="face_dan3.webp" alt=""><p>相談が終わった顔。</p></li></ul><ul class="it r"><li><span><img src="item_dan0.webp" alt=""></span><b>手帳</b><p>だれにも<br>見せない</p></li><li><span><img src="item_dan1.webp" alt=""></span><b>缶コーヒー</b><p>相談の<br>おとも</p></li><li><span><img src="item_dan2.webp" alt=""></span><b>眼鏡</b><p>寝るときも<br>かけている</p></li></ul></div>
+  <div class="ng"><small class="r">ほっとけない理由</small><p class="r">最後まで聞かずに、<br>帰った夜がある。</p><p class="r ima" style="--d:.35s">だから、朝になるまで聞く。</p></div>
+</section>
+<section class="p" id="kyoro">
+  <header class="r"><p>気づく人</p><h2>キョロ</h2></header>
+  <div class="fg" style="--fw:366;--fl:10;--fh:397"><img class="a r" src="fig_kyoro.webp" alt="キョロ"><div class="a bl r " style="--x:22;--y:28;--bw:50;--bh:90;--d:.35s;--ox:112%;--oy:108%"><svg viewBox="0 0 50 90"><path d="M37.5 84.0A25.0 45.0 0 1 1 47.1 66.1L56 97Z"/></svg><p class="v">僕です</p></div></div>
+  <h3 class="r">遠くは見える。<br>となりは、見えない。</h3>
+  <p class="tx r">見張り、二十四歳。双眼鏡は、<br>寝るときも、食べるときも外さない。<br>遠くの異変には、いちばんに気づく。<br>足もとのバケツには、気づかない。</p>
+  <dl class="r"><div><dt>好きなもの</dt><dd>見晴らしのいい場所</dd></div><div><dt>苦手なもの</dt><dd>目の前のもの</dd></div><div><dt>頼みどき</dt><dd>夜や休みの日、置いたケーブルが<br>気になるとき</dd></div><div><dt>くわしいこと</dt><dd>ケーブルの見守り<nb>（Cable-i）、</nb><br>ドラムの位置<nb>（Drum-i）</nb></dd></div></dl>
+  <div class="row"><ul class="fc r"><li><img src="face_kyoro0.webp" alt=""><p>見張り中。</p></li><li><img src="face_kyoro1.webp" alt=""><p>異変に気づいた。</p></li><li><img src="face_kyoro2.webp" alt=""><p>見られているのは、自分だ。</p></li><li><img src="face_kyoro3.webp" alt=""><p>異変は、タヌキだった。</p></li></ul><ul class="it r"><li><span><img src="item_kyoro0.webp" alt=""></span><b>双眼鏡</b><p>外した顔は<br>だれも知らない</p></li><li><span><img src="item_kyoro1.webp" alt=""></span><b>スマホ</b><p>近すぎて、<br>読めない</p></li><li><span><img src="item_kyoro2.webp" alt=""></span><b>寝袋</b><p>金曜の荷物は<br>これだけ</p></li></ul></div>
+  <div class="ng"><small class="r">ほっとけない理由</small><p class="r">窓から見たことを、<br>だれにも言えなかった。</p><p class="r ima" style="--d:.35s">だから、見張って、知らせる。</p></div>
+</section>
+<section class="p" id="akari">
+  <header class="r"><p>段取る人</p><h2>アカリ</h2></header>
+  <div class="fg" style="--fw:404;--fl:-6;--fh:245"><img class="a r" src="fig_akari.webp" alt="アカリ"><div class="a bl r " style="--x:268;--y:-104;--bw:78;--bh:112;--d:.35s;--ox:8%;--oy:111%"><svg viewBox="0 0 78 112"><path d="M5.2 84.0A39.0 56.0 0 1 1 20.7 105.4L6 124Z"/></svg><p class="v">それ、いつ<br>使います？</p></div></div>
+  <h3 class="r">置きっぱなしが、<br>いちばん嫌い。</h3>
+  <p class="tx r">段取り、三十四歳。使う日から数えて、<br>届く日と、置く場所を決める。<br>予定は、すべて分きざみ。<br>鍋の白菜を入れる時間も、決めてある。</p>
+  <dl class="r"><div><dt>好きなもの</dt><dd>予定どおり</dd></div><div><dt>苦手なもの</dt><dd>「とりあえず、そこに置いて」</dd></div><div><dt>頼みどき</dt><dd>届いてから使うまで、<br>日が空いてしまうとき</dd></div><div><dt>くわしいこと</dt><dd>使う日に合わせた再配送<nb>（cargo-i）</nb></dd></div></dl>
+  <div class="row"><ul class="fc r"><li><img src="face_akari0.webp" alt=""><p>ふつう。</p></li><li><img src="face_akari1.webp" alt=""><p>少し、怒っている。</p></li><li><img src="face_akari2.webp" alt=""><p>説明する。長くはない。</p></li><li><img src="face_akari3.webp" alt=""><p>予定どおりに、終わった。</p></li></ul><ul class="it r"><li><span><img src="item_akari0.webp" alt=""></span><b>地図のピン</b><p>刺した場所に<br>届く</p></li><li><span><img src="item_akari1.webp" alt=""></span><b>地図</b><p>折る順番が<br>決まっている</p></li><li><span><img src="item_akari2.webp" alt=""></span><b>工具袋</b><p>中身を動かすと<br>すぐ分かる</p></li></ul></div>
+  <div class="ng"><small class="r">ほっとけない理由</small><p class="r">早めに届けたケーブルが、<br>次の朝、消えていた。</p><p class="r ima" style="--d:.35s">だから、使う日に届ける。</p></div>
+</section>
+<section class="p" id="makio">
+  <header class="r"><p>試す人</p><h2>マキオ</h2></header>
+  <div class="fg" style="--fw:362;--fl:16;--fh:395"><img class="a r" src="fig_makio.webp" alt="マキオ"><div class="a bl r " style="--x:20;--y:0;--bw:58;--bh:150;--d:.35s;--ox:116%;--oy:102%"><svg viewBox="0 0 58 150"><path d="M44.4 138.6A29.0 75.0 0 1 1 54.6 110.2L67 153Z"/></svg><p class="v">まあ、持ってみな</p></div></div>
+  <h3 class="r">力持ちなのに、<br>軽いほうをすすめる。</h3>
+  <p class="tx r">力仕事、四十代。黒い銅のケーブルと、<br>青いアルミのケーブル。両手に持って、<br>まず、持ち比べてもらう。<br>みんなが楽に運べるほど、自分の出番は<br>減っていく。それでも、すすめる。</p>
+  <dl class="r"><div><dt>好きなもの</dt><dd>青いケーブル</dd></div><div><dt>苦手なもの</dt><dd>持たずに決めること</dd></div><div><dt>頼みどき</dt><dd>重いケーブルを運ぶ人手が、<br>足りないとき</dd></div><div><dt>くわしいこと</dt><dd>アルミケーブル、銅との持ち比べ</dd></div></dl>
+  <div class="row"><ul class="fc r"><li><img src="face_makio0.webp" alt=""><p>すすめている顔。</p></li><li><img src="face_makio1.webp" alt=""><p>重いほうを、持っている顔。</p></li><li><img src="face_makio2.webp" alt=""><p>軽さが、伝わった顔。</p></li><li><img src="face_makio3.webp" alt=""><p>青いほうは、連れて帰りたい。</p></li></ul><ul class="it r"><li><span><img src="item_makio0.webp" alt=""></span><b>銅ケーブル</b><p>重い。<br>でも、頼れる</p></li><li><span><img src="item_makio1.webp" alt=""></span><b>アルミケーブル</b><p>同じサイズなら<br>銅の半分以下※</p></li><li><span><img src="item_makio2.webp" alt=""></span><b>はかり</b><p>論より、<br>目盛り</p></li></ul></div>
+  <div class="ng"><small class="r">ほっとけない理由</small><p class="r">重くて、<br>一本しか、運べなかった。</p><p class="r ima" style="--d:.35s">だから、軽いほうをすすめる。</p></div>
+</section>
+
+<section id="wa">
+  <div class="tl"><h2 class="r">ひとりでは、足りない。<br>四人で、一本。</h2><p class="r">団のしるしは、四本の芯が入ったケーブル。<br>一本ずつでは、細い。だから、束になる。</p></div>
+  <div class="wa">
+  <svg class="a" viewBox="0 0 390 400"><g fill="none"><circle cx="195" cy="200" r="126" stroke="#0a0c14" stroke-width="7.4"/><circle cx="195" cy="200" r="126" stroke="#14f3fb" stroke-width="4.2"/></g><g fill="#0a0c14"><path d="M-6.5-6.5L7.5 0L-6.5 6.5Z" transform="translate(284.1 110.9) rotate(45)"/><path d="M-6.5-6.5L7.5 0L-6.5 6.5Z" transform="translate(284.1 289.1) rotate(135)"/><path d="M-6.5-6.5L7.5 0L-6.5 6.5Z" transform="translate(105.9 289.1) rotate(225)"/><path d="M-6.5-6.5L7.5 0L-6.5 6.5Z" transform="translate(105.9 110.9) rotate(315)"/></g></svg>
+  <img class="a si r" src="shirushi.webp" alt="四色の芯が入ったケーブルの断面。団のしるし。">
+  <div class="a f" style="--x:195;--y:74;--iw:78;--t:9"><img src="face_dan0.webp" alt="ダンさん"></div>
+  <div class="a f" style="--x:321;--y:200;--iw:80;--t:4"><img src="face_kyoro0.webp" alt="キョロ"></div>
+  <div class="a f" style="--x:195;--y:326;--iw:88;--t:8"><img src="face_akari0.webp" alt="アカリ"></div>
+  <div class="a f" style="--x:69;--y:200;--iw:80;--t:12"><img src="face_makio0.webp" alt="マキオ"></div>
+  <p class="a w r" style="--x:284;--y:58">聞くだけでは、<br>夜は守れない。</p>
+  <p class="a w r" style="--x:276;--y:300">気づくだけでは、<br>物は動かない。</p>
+  <p class="a w r" style="--x:20;--y:300">段取るだけでは、<br>運べない。</p>
+  <p class="a w r" style="--x:18;--y:58">試すだけでは、<br>本音は聞けない。</p>
+  </div>
+</section>
+
+<section id="x">
+  <div class="tl"><h2 class="r">四人の日常を、<br>Xで毎日。<em>（予定）</em></h2>
+  <p class="r">夕方五時に、四コマを一本。<br>更新担当は、キョロ。……やれるのか？</p></div>
+  <div class="feed" tabindex="0" role="region" aria-label="Xに出す四コマの見本。横に動かせます"><article class="po"><header><img class="i1" src="face_dan0.webp" alt="ダンさん"><div><b>現場ほっとけん団</b><small>当番 ダンさん　12月1日 17:00</small></div></header><p>鍵の話。</p><ol><li><img src="y11.webp" alt="" loading="lazy"></li><li><img src="y12.webp" alt="" loading="lazy"></li><li><img src="y13.webp" alt="" loading="lazy"></li><li><img src="y14.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>盗難 なし。<br>作業も、なし。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i2" src="face_kyoro0.webp" alt="キョロ"><div><b>現場ほっとけん団</b><small>当番 キョロ　12月2日 17:00</small></div></header><p>見張りの話。</p><ol><li><img src="y21.webp" alt="" loading="lazy"></li><li><img src="y22.webp" alt="" loading="lazy"></li><li><img src="y23.webp" alt="" loading="lazy"></li><li><img src="y24.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>近づいた者 なし。<br>ゆうべも、ひとり。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i3" src="face_akari0.webp" alt="アカリ"><div><b>現場ほっとけん団</b><small>当番 アカリ　12月3日 17:00</small></div></header><p>近道の話。</p><ol><li><img src="y31.webp" alt="" loading="lazy"></li><li><img src="y32.webp" alt="" loading="lazy"></li><li><img src="y33.webp" alt="" loading="lazy"></li><li><img src="y34.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>むだ なし。四分短縮。<br>お茶、二時間。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i4" src="face_makio0.webp" alt="マキオ"><div><b>現場ほっとけん団</b><small>当番 マキオ　12月4日 17:00</small></div></header><p>片方だけの手袋の話。</p><ol><li><img src="y41.webp" alt="" loading="lazy"></li><li><img src="y42.webp" alt="" loading="lazy"></li><li><img src="y43.webp" alt="" loading="lazy"></li><li><img src="y44.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>ひとりぼっち なし。<br>団長が、浮いている。</b><img src="ijou.webp" alt="異常なし"></div></article></div>
+  <div class="bo"><div><h3 class="r">あなたの現場の<br>「ほっとけない話」が、<br>次の四コマになる。</h3><p class="r">Xで投稿し、募集します（予定）。<br>YouTubeでは、四コマが動きだします（予定）。</p></div><ul class="ask"><li><div class="a bl r s" style="--x:12;--y:16;--bw:56;--bh:122;--d:0.20s;--ox:50%;--oy:111%"><svg viewBox="0 0 56 122"><path d="M28.0 122.0A28.0 61.0 0 1 1 42.0 113.8L28 136Z"/></svg><p class="v">何を、どこに<br>いつまで？</p></div><img src="face_dan0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:34;--bw:52;--bh:104;--d:0.32s;--ox:50%;--oy:113%"><svg viewBox="0 0 52 104"><path d="M26.0 104.0A26.0 52.0 0 1 1 39.0 97.0L26 118Z"/></svg><p class="v">夜は、誰が<br>見てます？</p></div><img src="face_kyoro0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:16;--bw:52;--bh:118;--d:0.44s;--ox:50%;--oy:112%"><svg viewBox="0 0 52 118"><path d="M26.0 118.0A26.0 59.0 0 1 1 39.0 110.1L26 132Z"/></svg><p class="v">使う日は<br>いつです？</p></div><img src="face_akari0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:34;--bw:52;--bh:104;--d:0.56s;--ox:50%;--oy:113%"><svg viewBox="0 0 52 104"><path d="M26.0 104.0A26.0 52.0 0 1 1 39.0 97.0L26 118Z"/></svg><p class="v">何人で<br>運んでる？</p></div><img src="face_makio0.webp" alt=""></li></ul></div>
+</section>
+
+<section id="ei"><div class="st">
+  <div class="b b0"><p class="m">四コマでは、<br>おさまらない話がある。</p></div>
+  <div class="b b1"><p class="m">十二年前の、ある夜。<br>現場から、<br class="sp">ケーブルが消えた。</p></div>
+  <ol class="pa"><li class="k1"><img src="yoru1.webp" alt=""><p class="v">あのとき、<br>聞いていれば。</p><small>ダンさん</small></li><li class="k2"><img src="yoru2.webp" alt=""><p class="v">あのとき、<br>知らせていれば。</p><small>キョロ</small></li><li class="k3"><img src="yoru3.webp" alt=""><p class="v">あのとき、<br>間に合っていれば。</p><small>アカリ</small></li><li class="k4"><img src="yoru4.webp" alt=""><p class="v">あのとき、<br>もう一本、<br>運べていれば。</p><small>マキオ</small></li></ol>
+  <div class="b b6"><div class="yon"><i style="background-image:url(yoru1.webp)"></i><i style="background-image:url(yoru2.webp)"></i><i style="background-image:url(yoru3.webp)"></i><i style="background-image:url(yoru4.webp)"></i></div><p class="m">四人は、<br class="sp">まだ知らない。<br>同じ現場に、<br class="sp">いたことを。</p></div>
+  <div class="b b8"><p class="m">ひとりでは、守れなかった。<br>今度は、四人いる。</p></div>
+  <div class="b b9"><img src="s7w.webp" alt="朝日に向かって歩いていく四人の後ろ姿"><p class="m">全現場が、<br class="sp">泣いた。<em>（予定）</em></p></div>
+  <div class="b b10"><img src="title.webp" alt="四色のケーブルを背に立つ四人"><p class="m"><span>映画化</span><em>（目標）</em></p><img class="lg2" src="logo.webp" alt="現場ほっとけん団"></div>
+</div></section>
+
+<section id="ei2">
+  <p class="h r">絶賛の声、ぞくぞく。<em>（全員、出演者）</em></p>
+  <ul class="koe"><li class="r" style="--d:0.0s"><span><img src="face_dan2.webp" alt=""></span><p>「最後まで聞いた。<br>朝だった。」</p><small>ダンさん</small></li><li class="r" style="--d:0.1s"><span><img src="face_kyoro2.webp" alt=""></span><p>「近すぎて、<br>見えなかった。」</p><small>キョロ</small></li><li class="r" style="--d:0.2s"><span><img src="face_akari3.webp" alt=""></span><p>「予定より、<br>三分長い。」</p><small>アカリ</small></li><li class="r" style="--d:0.3s"><span><img src="face_makio1.webp" alt=""></span><p>「重い話だったが、<br>持てた。」</p><small>マキオ</small></li></ul>
+  <div class="ro"><p class="h r">映画まで、あと。</p>
+  <svg class="r mc" viewBox="0 0 342 44" preserveAspectRatio="none"><path d="M6 22H336" stroke="#2b3560" stroke-width="4"/><path class="l" d="M6 22H30" stroke="#14f3fb" stroke-width="4"/></svg>
+  <ol class="r"><li><b>第一話</b>いま、ここ</li><li><b>百話</b>毎日つづける</li><li><b>短いアニメ</b>四コマが動く</li><li><b>映画</b>あの夜の話</li></ol></div>
+  <dl class="cr r"><div><dt>主演</dt><dd>ダンさん　キョロ　アカリ　マキオ</dd></div><div><dt>脚本</dt><dd>あなたの現場の「ほっとけない話」</dd></div><div><dt>上映時間</dt><dd>夕方五時から、朝八時まで</dd></div><div><dt>公開</dt><dd>百話、つづいたら</dd></div></dl>
+  <p class="jo r">冗談です。<em>（半分）</em></p>
+</section>
+
+<section id="asa">
+  <p class="r">朝八時。</p>
+  <p class="r">みなさんが来るころ、<br>四人は、もういない。</p>
+  <p class="r">ケーブルは、きのうのまま。</p>
+  <div class="kan"><i></i></div>
+  <img class="lo r" src="logo.webp" alt="現場ほっとけん団"><p class="d r">2027年、夕方五時。<br>はじまる。</p>
+<p class="n">※企画提案用の見本です。団名は仮称です。SNS・YouTubeの開設、更新の頻度、開始の時期は予定です。映画化は目標で、決まった事実はありません。<br>※盗難の件数は、金属盗の認知件数（犯罪統計。山梨県警察の資料より）。令和2年5,478件、令和6年20,701件、令和7年15,712件。令和6年の被害品は、金属ケーブルが55.5％です。<br>※働く人の数は、建設業就業者数の年平均（総務省「労働力調査」をもとに国土交通省が作成した資料より）。<br>※アルミケーブルの重さは、住電HSTケーブルの標準銅CVTケーブルとの、同一サイズでの比較です（同社サイトより）。<br>※登場する人物・団体・出来事は、すべてフィクションです。</p>
+</section>
+</main>
+
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+$$('.r').forEach(e=>io.observe(e));
+// 映画：画面を止めて、場面だけを静かに入れかえる
+const ei=$('#ei'),pa=$$('.pa li'),bs=[$('.b0'),$('.b1'),...pa,$('.b6'),$('.b8'),$('.b9'),$('.b10')],w=[.8,.8,.8,.8,.8,.8,1,1.1,1.2,1.2],sum=w.reduce((a,b)=>a+b);let cur=-1,tk=0;
+function set(n){if(n===cur)return;cur=n;bs.forEach((b,i)=>b.classList.toggle('on',i===n));pa.forEach((l,i)=>l.classList.toggle('was',n>i+2&&n<6))}
+function beat(){tk=0;const r=ei.getBoundingClientRect(),q=Math.max(0,Math.min(.9999,-r.top/(r.height-innerHeight)))*sum;let a=0,n=0;while(n<w.length-1&&(a+=w[n])<=q)n++;set(n)}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(beat)},{passive:true});addEventListener('resize',beat);beat();
+window.__all=()=>{$$('.r').forEach(e=>e.classList.add('on'))};window.__beat=n=>{const r=ei.getBoundingClientRect();let a=0;for(let i=0;i<n;i++)a+=w[i];scrollTo(0,scrollY+r.top+(a+w[n]*.5)/sum*(r.height-innerHeight));beat()};
+</script>
+</body>
+</html>
