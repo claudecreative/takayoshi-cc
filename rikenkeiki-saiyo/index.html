@@ -54,7 +54,7 @@ async function show(){
 }
 (async()=>{M=await(await fetch('manifest.json',{cache:'no-store'})).json();
   try{const o=JSON.parse(localStorage.getItem(NAME)||'null');if(o&&o.t>Date.now()){KEY=await imp(hex(o.k));await dec(hex(M.check));await show();return}}catch(e){try{localStorage.removeItem(NAME)}catch(_){}}
-  let solo=0;try{solo=sessionStorage.getItem('rk-solo')&&new URLSearchParams(location.search).get('next')==='top.html'}catch(_){}if(solo){document.title='採用サイト TOPページの確認';document.querySelector('.gate h1').innerHTML='採用サイト<br>TOPページの確認';document.querySelector('.gate .sub').innerHTML='RECRUIT QUESTの背景に、社員4名の写真を入れた版です。<br>パスワードを入れると、TOPページが開きます。'}
+  let solo=0;try{solo=sessionStorage.getItem('rk-solo')&&new URLSearchParams(location.search).get('next')==='top.html'}catch(_){}if(solo){document.title='採用サイト TOPページの確認';document.querySelector('.gate h1').innerHTML='採用サイト<br>TOPページの確認';document.querySelector('.gate .sub').innerHTML='RECRUIT QUESTの背景に、<wbr>社員4名の写真を<wbr>入れた版です。<br>パスワードを入れると、<wbr>TOPページが<wbr>開きます。';document.querySelector('.gate .sub').style.wordBreak='keep-all'}
   $('gate').hidden=false;$('pw').focus()})();
 $('f').onsubmit=async e=>{e.preventDefault();$('err').textContent='確認しています…';
   try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim()),'PBKDF2',false,['deriveBits']),drv=s=>crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(s),iterations:M.iter,hash:'SHA-256'},base,256);let raw=await drv(M.salt);
