@@ -87,7 +87,7 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
 .ng{margin:calc(var(--u)*40) calc(var(--u)*var(--mg)*-1) 0;padding-bottom:calc(var(--u)*40);background:var(--night);color:#fff;overflow:hidden}
 .ng figure{position:relative;aspect-ratio:4/3}.ng figure img{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
 .ng figure p{position:absolute;top:8.5%;right:7%;font-family:Min,serif;font-size:calc(var(--u)*18);line-height:1.75;letter-spacing:.14em;text-shadow:0 0 calc(var(--u)*9) rgba(4,8,20,.75)}
-#dan .ng img{object-position:34% 50%}#kyoro .ng img{object-position:88% 50%}#kyoro .ng figure p{right:auto;left:10%}#akari .ng img{object-position:14% 50%}#akari .ng figure p{color:#141b33;text-shadow:0 0 calc(var(--u)*6) rgba(236,242,250,.9);font-size:calc(var(--u)*16.5);top:7%}#makio .ng img{object-position:100% 50%}#makio .ng figure p{right:4%;font-size:calc(var(--u)*16.5)}
+#dan .ng img{object-position:34% 50%}#hat .ng img{object-position:88% 50%}#hat .ng figure p{right:auto;left:10%}#pitari .ng img{object-position:14% 50%}#pitari .ng figure p{color:#141b33;text-shadow:0 0 calc(var(--u)*6) rgba(236,242,250,.9);font-size:calc(var(--u)*16.5);top:7%}#makio .ng img{object-position:100% 50%}#makio .ng figure p{right:4%;font-size:calc(var(--u)*16.5)}
 .bt{padding:calc(var(--u)*14) calc(var(--u)*var(--mg)) 0}
 .ng small{display:block;font-size:calc(var(--u)*11.5);font-weight:700;letter-spacing:.14em;color:var(--cy);line-height:1}
 .bt p{font-family:Min,serif;font-size:calc(var(--u)*17);line-height:1.95;letter-spacing:.06em;margin-top:calc(var(--u)*14)}
@@ -182,7 +182,7 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
  .p{display:grid;grid-template-columns:repeat(2,calc(var(--u)*320));column-gap:calc(var(--u)*32);grid-template-rows:auto auto auto auto 1fr;padding-top:calc(var(--u)*110)}
  .fg{--k:calc(var(--u)*.92);grid-column:1;grid-row:1/6;margin:calc(var(--u)*20) 0 0 calc(var(--u)*-34);align-self:center}
  .p header{margin-top:calc(var(--u)*10)}.p header,.p h3,.tx,.p dl{grid-column:2}
- :is(#dan,#akari) .fg{grid-column:2;margin-left:calc(var(--u)*-10)}:is(#dan,#akari) :is(header,h3,.tx,dl){grid-column:1}
+ :is(#dan,#pitari) .fg{grid-column:2;margin-left:calc(var(--u)*-10)}:is(#dan,#pitari) :is(header,h3,.tx,dl){grid-column:1}
  .p h3{margin-top:calc(var(--u)*22)}.tx{margin-top:calc(var(--u)*10);font-size:calc(var(--u)*14)}
  .fc{grid-template-columns:repeat(4,1fr)}.fc li{height:calc(var(--u)*204)}
  .row,.ng{grid-column:1/3}.fc p{font-size:calc(var(--u)*12.4)}.it b{font-size:calc(var(--u)*14)}.it p{font-size:calc(var(--u)*12.4)}.it span{height:calc(var(--u)*92)}.it img{max-width:calc(var(--u)*112);max-height:calc(var(--u)*92)}
@@ -193,9 +193,9 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
  #toi h2{font-size:calc(var(--u)*84)}#toi{padding-bottom:calc(var(--u)*110)}
  #toha{padding-top:calc(var(--u)*120)}#toha ul{grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*10)}#toha span{height:calc(var(--u)*250)}#toha img{height:calc(var(--u)*214)!important}#toha li:nth-child(1) img{height:calc(var(--u)*200)!important}#toha li:nth-child(4) img{height:calc(var(--u)*188)!important}
  #toha b{font-size:calc(var(--u)*18)}#toha p{font-size:calc(var(--u)*13)}#toha .tl p{font-size:calc(var(--u)*15)}
- .ng{margin-top:calc(var(--u)*56);padding:0;display:grid;grid-template-columns:calc(var(--u)*420) 1fr;align-items:center}.ng figure{aspect-ratio:4/3}.ng figure img{-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent)}.ng figure p,#makio .ng figure p{font-size:calc(var(--u)*20)}#akari .ng figure p{font-size:calc(var(--u)*18)}
- :is(#kyoro,#makio) .ng{grid-template-columns:1fr calc(var(--u)*420)}:is(#kyoro,#makio) .ng figure{order:2}:is(#kyoro,#makio) .ng figure img{-webkit-mask:linear-gradient(270deg,#000 86%,transparent);mask:linear-gradient(270deg,#000 86%,transparent)}
- .bt{padding:0 calc(var(--u)*24) 0 calc(var(--u)*22)}:is(#kyoro,#makio) .bt{padding:0 calc(var(--u)*10) 0 calc(var(--u)*var(--mg))}.ng small{font-size:calc(var(--u)*13)}.bt p{font-size:calc(var(--u)*17.5)}.bt .ima{font-size:calc(var(--u)*15)}
+ .ng{margin-top:calc(var(--u)*56);padding:0;display:grid;grid-template-columns:calc(var(--u)*420) 1fr;align-items:center}.ng figure{aspect-ratio:4/3}.ng figure img{-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent)}.ng figure p,#makio .ng figure p{font-size:calc(var(--u)*20)}#pitari .ng figure p{font-size:calc(var(--u)*18)}
+ :is(#hat,#makio) .ng{grid-template-columns:1fr calc(var(--u)*420)}:is(#hat,#makio) .ng figure{order:2}:is(#hat,#makio) .ng figure img{-webkit-mask:linear-gradient(270deg,#000 86%,transparent);mask:linear-gradient(270deg,#000 86%,transparent)}
+ .bt{padding:0 calc(var(--u)*24) 0 calc(var(--u)*22)}:is(#hat,#makio) .bt{padding:0 calc(var(--u)*10) 0 calc(var(--u)*var(--mg))}.ng small{font-size:calc(var(--u)*13)}.bt p{font-size:calc(var(--u)*17.5)}.bt .ima{font-size:calc(var(--u)*15)}
  #onaji{padding-bottom:calc(var(--u)*96)}#onaji p{font-size:calc(var(--u)*30)}
  #x{padding-block:calc(var(--u)*150) calc(var(--u)*150)}.feed{grid-auto-columns:calc(var(--u)*312);gap:calc(var(--u)*18);padding-top:calc(var(--u)*44)}#x h3{font-size:calc(var(--u)*27)}
  #ei2{padding-top:calc(var(--u)*100)}#ei2 .h{font-size:calc(var(--u)*28)}.koe{grid-template-columns:repeat(4,1fr)}.koe span{width:calc(var(--u)*120);height:calc(var(--u)*120)}.koe p{font-size:calc(var(--u)*18)}.koe small{font-size:calc(var(--u)*13)}
@@ -212,10 +212,10 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
  /* 四人：左右に開いて、交互に */
  .p{display:grid;grid-template-columns:calc(var(--u)*640) calc(var(--u)*580);column-gap:calc(var(--u)*76);grid-template-rows:1fr auto auto auto 1fr;padding-top:calc(var(--u)*150)}
  .fg{--k:calc(var(--u)*1.72);grid-column:1;grid-row:1/6;align-self:center;margin:0 0 0 calc(var(--u)*-26)}
- #akari .fg{--k:calc(var(--u)*1.86);margin-left:calc(var(--u)*-60);margin-top:calc(var(--u)*150)}
+ #pitari .fg{--k:calc(var(--u)*1.86);margin-left:calc(var(--u)*-60);margin-top:calc(var(--u)*150)}
  .p header{grid-column:2;align-self:end}.p h3,.tx,.p dl{grid-column:2}.p dl{align-self:start}
- :is(#dan,#akari){grid-template-columns:calc(var(--u)*580) calc(var(--u)*640)}
- :is(#dan,#akari) .fg{grid-column:2;margin-left:0}:is(#dan,#akari) :is(header,h3,.tx,dl){grid-column:1}
+ :is(#dan,#pitari){grid-template-columns:calc(var(--u)*580) calc(var(--u)*640)}
+ :is(#dan,#pitari) .fg{grid-column:2;margin-left:0}:is(#dan,#pitari) :is(header,h3,.tx,dl){grid-column:1}
  .p h2{line-height:1.2;margin-top:calc(var(--u)*10)}
  .p h3{margin-top:calc(var(--u)*30)}.tx{margin-top:calc(var(--u)*16);font-size:calc(var(--u)*var(--tb))}
  .p dl{margin-top:calc(var(--u)*32)}.p dl br{display:none}.p dl div{padding:calc(var(--u)*13) 0}
@@ -248,9 +248,9 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
  #toha ul{margin-top:calc(var(--u)*56);gap:calc(var(--u)*12)}#toha span{height:calc(var(--u)*470);padding-bottom:calc(var(--u)*26)}#toha img{height:calc(var(--u)*412)!important}#toha li:nth-child(1) img{height:calc(var(--u)*392)!important}#toha li:nth-child(4) img{height:calc(var(--u)*366)!important}
  #toha a:hover span{background:#e3e9f8}#toha small{font-size:calc(var(--u)*14);margin-top:calc(var(--u)*18)}#toha b{font-size:calc(var(--u)*24)}#toha li p{font-size:calc(var(--u)*16);margin-top:calc(var(--u)*6)}#toha li p br{display:none}
  .ng{grid-column:1/3;margin:calc(var(--u)*84) 0 0;padding-block:calc(var(--u)*84);overflow:visible;box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);grid-template-columns:calc(var(--u)*800) 1fr;column-gap:calc(var(--u)*72)}
- :is(#kyoro,#makio) .ng{grid-template-columns:1fr calc(var(--u)*800)}.ng figure{aspect-ratio:16/9}.ng figure img{object-position:50% 50%!important;-webkit-mask:none!important;mask:none!important}
- .ng figure p{top:9%;font-size:calc(var(--u)*33)}#dan .ng figure p{right:9%}#kyoro .ng figure p{left:15%}#akari .ng figure p{right:8%;top:6.5%;font-size:calc(var(--u)*28)}#makio .ng figure p{right:2.6%;font-size:calc(var(--u)*28);line-height:1.65}
- .bt,:is(#kyoro,#makio) .bt{padding:0}.ng small{font-size:calc(var(--u)*15)}.bt p{font-size:calc(var(--u)*25);margin-top:calc(var(--u)*26)}.bt .ima{font-size:calc(var(--u)*18);margin-top:calc(var(--u)*24)}
+ :is(#hat,#makio) .ng{grid-template-columns:1fr calc(var(--u)*800)}.ng figure{aspect-ratio:16/9}.ng figure img{object-position:50% 50%!important;-webkit-mask:none!important;mask:none!important}
+ .ng figure p{top:9%;font-size:calc(var(--u)*33)}#dan .ng figure p{right:9%}#hat .ng figure p{left:15%}#pitari .ng figure p{right:8%;top:6.5%;font-size:calc(var(--u)*28)}#makio .ng figure p{right:2.6%;font-size:calc(var(--u)*28);line-height:1.65}
+ .bt,:is(#hat,#makio) .bt{padding:0}.ng small{font-size:calc(var(--u)*15)}.bt p{font-size:calc(var(--u)*25);margin-top:calc(var(--u)*26)}.bt .ima{font-size:calc(var(--u)*18);margin-top:calc(var(--u)*24)}
  #onaji{padding-bottom:calc(var(--u)*150)}#onaji img{height:min(41.9vw,82vh);object-fit:cover;object-position:50% 60%}#onaji p{font-size:calc(var(--u)*46);line-height:1.75}#onaji img+p{margin-top:calc(var(--u)*6)}
  #wa .tl h2{font-size:calc(var(--u)*44)}#wa .tl p{margin-top:calc(var(--u)*26)}.wa .w{font-size:calc(var(--k)*9.6)}
  #x{padding-block:calc(var(--u)*180) calc(var(--u)*170)}#x h2 br{display:none}
@@ -273,7 +273,7 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
   <svg class="a dia" viewBox="0 0 390 916" preserveAspectRatio="none"><path d="M0 0H339.8L0 746.4Z" fill="#fefefe"/></svg>
   <svg class="a w1" viewBox="0 0 2628 1800"><path d="M0 0H1221.4L401.9 1800H0Z" fill="#fefefe"/></svg>
   <img class="a w1 kvw" src="kvw.webp" alt="">
-  <img class="a kv" src="kv.webp" alt="キョロ、ダンさん、アカリ、マキオの四人。マキオの肩から、水色のケーブルが足もとへのびている。">
+  <img class="a kv" src="kv.webp" alt="ハット、ダンさん、ピタリ、マキオの四人。マキオの肩から、水色のケーブルが足もとへのびている。">
   <img class="a lg" src="logo.webp" alt="現場ほっとけん団">
   <p class="a cp v">みんなが帰ったあと、<br>現場をほっとけない四人。</p>
   <p class="a dt">Xで日常の漫画、はじまる。<b>2027</b></p>
@@ -300,7 +300,7 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
 <section id="toha">
   <div class="tl"><h2 class="r">みんなが帰ったあと、<br>現場をほっとけない四人。</h2>
   <p class="r" style="--d:.1s">頼まれていないのに、来てしまう。<br>見て見ぬふりが、できない。<br>それが、現場ほっとけん団です。</p></div>
-  <ul><li class="r" style="--d:0.0s"><a href="#dan"><span><img src="std_dan.webp" alt=""></span><small>聞く人</small><b>ダンさん</b><p>困っている人を、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.1s"><a href="#kyoro"><span><img src="std_kyoro.webp" alt=""></span><small>気づく人</small><b>キョロ</b><p>夜の現場を、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.2s"><a href="#akari"><span><img src="std_akari.webp" alt=""></span><small>段取る人</small><b>アカリ</b><p>置きっぱなしを、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.3s"><a href="#makio"><span><img src="std_makio.webp" alt=""></span><small>試す人</small><b>マキオ</b><p>重い仕事を、<br>ほっとけない。</p></a></li></ul>
+  <ul><li class="r" style="--d:0.0s"><a href="#dan"><span><img src="std_dan.webp" alt=""></span><small>聞く人</small><b>ダンさん</b><p>困っている人を、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.1s"><a href="#hat"><span><img src="std_hat.webp" alt=""></span><small>気づく人</small><b>ハット</b><p>夜の現場を、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.2s"><a href="#pitari"><span><img src="std_pitari.webp" alt=""></span><small>段取る人</small><b>ピタリ</b><p>置きっぱなしを、<br>ほっとけない。</p></a></li><li class="r" style="--d:0.3s"><a href="#makio"><span><img src="std_makio.webp" alt=""></span><small>試す人</small><b>マキオ</b><p>重い仕事を、<br>ほっとけない。</p></a></li></ul>
 </section>
 
 <section class="p" id="dan">
@@ -313,25 +313,25 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
   <div class="ng"><figure class="r"><img src="bk_dan.webp" alt="雨の窓ぎわで、受話器を持ったまま固まる、十二年前のダンさん" loading="lazy"><p class="v">あのとき、<br>聞いていれば。</p></figure>
   <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前の、夕方。<br>呼びとめられたのに、<br>最後まで聞かずに、帰った。<br>その夜、ケーブルが消えた。</p><p class="r ima" style="--d:.35s">だから、朝になるまで聞く。</p></div></div>
 </section>
-<section class="p" id="kyoro">
-  <header class="r"><p>気づく人</p><h2>キョロ</h2></header>
-  <div class="fg" style="--fw:366;--fl:10;--fh:397"><img class="a r" src="fig_kyoro.webp" alt="キョロ"><div class="a bl r " style="--x:22;--y:28;--bw:50;--bh:90;--d:.35s;--ox:112%;--oy:108%"><svg viewBox="0 0 50 90"><path d="M37.5 84.0A25.0 45.0 0 1 1 47.1 66.1L56 97Z"/></svg><p class="v">僕です</p></div></div>
+<section class="p" id="hat">
+  <header class="r"><p>気づく人</p><h2>ハット</h2></header>
+  <div class="fg" style="--fw:366;--fl:10;--fh:397"><img class="a r" src="fig_hat.webp" alt="ハット"><div class="a bl r " style="--x:22;--y:28;--bw:50;--bh:90;--d:.35s;--ox:112%;--oy:108%"><svg viewBox="0 0 50 90"><path d="M37.5 84.0A25.0 45.0 0 1 1 47.1 66.1L56 97Z"/></svg><p class="v">僕です</p></div></div>
   <h3 class="r">遠くは見える。<br>となりは、見えない。</h3>
-  <p class="tx r">見張り、二十四歳。双眼鏡は、<br>寝るときも、食べるときも外さない。<br>遠くの異変には、いちばんに気づく。<br>足もとのバケツには、気づかない。</p>
+  <p class="tx r">見張り、二十四歳。双眼鏡は、<br>寝るときも、食べるときも外さない。<br>遠くの異変に、いちばんにハッと気づく。<br>足もとのバケツには、気づかない。</p>
   <dl class="r"><div><dt>好きなもの</dt><dd>見晴らしのいい場所</dd></div><div><dt>苦手なもの</dt><dd>目の前のもの</dd></div><div><dt>頼みどき</dt><dd>夜や休みの日、置いたケーブルが<br>気になるとき</dd></div><div><dt>くわしいこと</dt><dd>ケーブルの見守り<nb>（Cable-i）、</nb><br>ドラムの位置<nb>（Drum-i）</nb></dd></div></dl>
-  <div class="row"><ul class="fc r"><li><img src="face_kyoro0.webp" alt=""><p>見張り中。</p></li><li><img src="face_kyoro1.webp" alt=""><p>異変に気づいた。</p></li><li><img src="face_kyoro2.webp" alt=""><p>見られているのは、自分だ。</p></li><li><img src="face_kyoro3.webp" alt=""><p>異変は、タヌキだった。</p></li></ul><ul class="it r"><li><span><img src="item_kyoro0.webp" alt=""></span><b>双眼鏡</b><p>外した顔は<br>だれも知らない</p></li><li><span><img src="item_kyoro1.webp" alt=""></span><b>スマホ</b><p>近すぎて、<br>読めない</p></li><li><span><img src="item_kyoro2.webp" alt=""></span><b>寝袋</b><p>金曜の荷物は<br>これだけ</p></li></ul></div>
-  <div class="ng"><figure class="r"><img src="bk_kyoro.webp" alt="夜明けの部屋で、双眼鏡を抱えてうずくまる、十二歳のキョロ" loading="lazy"><p class="v">あのとき、<br>知らせていれば。</p></figure>
-  <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前の、夜。十二歳。<br>双眼鏡で、見てしまった。<br>でも、だれにも言えなかった。</p><p class="r ima" style="--d:.35s">だから、見張って、知らせる。</p></div></div>
+  <div class="row"><ul class="fc r"><li><img src="face_hat0.webp" alt=""><p>見張り中。</p></li><li><img src="face_hat1.webp" alt=""><p>異変に気づいた。</p></li><li><img src="face_hat2.webp" alt=""><p>見られているのは、自分だ。</p></li><li><img src="face_hat3.webp" alt=""><p>異変は、タヌキだった。</p></li></ul><ul class="it r"><li><span><img src="item_hat0.webp" alt=""></span><b>双眼鏡</b><p>外した顔は<br>だれも知らない</p></li><li><span><img src="item_hat1.webp" alt=""></span><b>スマホ</b><p>近すぎて、<br>読めない</p></li><li><span><img src="item_hat2.webp" alt=""></span><b>寝袋</b><p>金曜の荷物は<br>これだけ</p></li></ul></div>
+  <div class="ng"><figure class="r"><img src="bk_hat.webp" alt="夜明けの部屋で、双眼鏡を抱えてうずくまる、十二歳のハット" loading="lazy"><p class="v">あのとき、<br>知らせていれば。</p></figure>
+  <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前の、夜。十二歳。<br>双眼鏡で、見てしまった。<br>でも、だれにも言えなかった。</p><p class="r ima" style="--d:.35s">だから、ハッと気づいて、<nb>知らせる。</nb></p></div></div>
 </section>
-<section class="p" id="akari">
-  <header class="r"><p>段取る人</p><h2>アカリ</h2></header>
-  <div class="fg" style="--fw:404;--fl:-6;--fh:245"><img class="a r" src="fig_akari.webp" alt="アカリ"><div class="a bl r " style="--x:268;--y:-104;--bw:78;--bh:112;--d:.35s;--ox:8%;--oy:111%"><svg viewBox="0 0 78 112"><path d="M5.2 84.0A39.0 56.0 0 1 1 20.7 105.4L6 124Z"/></svg><p class="v">それ、いつ<br>使います？</p></div></div>
+<section class="p" id="pitari">
+  <header class="r"><p>段取る人</p><h2>ピタリ</h2></header>
+  <div class="fg" style="--fw:404;--fl:-6;--fh:245"><img class="a r" src="fig_pitari.webp" alt="ピタリ"><div class="a bl r " style="--x:268;--y:-104;--bw:78;--bh:112;--d:.35s;--ox:8%;--oy:111%"><svg viewBox="0 0 78 112"><path d="M5.2 84.0A39.0 56.0 0 1 1 20.7 105.4L6 124Z"/></svg><p class="v">それ、いつ<br>使います？</p></div></div>
   <h3 class="r">置きっぱなしが、<br>いちばん嫌い。</h3>
-  <p class="tx r">段取り、三十四歳。使う日から数えて、<br>届く日と、置く場所を決める。<br>予定は、すべて分きざみ。<br>鍋の白菜を入れる時間も、決めてある。</p>
+  <p class="tx r">段取り、三十四歳。使う日から数えて、<br>届く日と、置く場所を、ピタリと決める。<br>予定は、すべて分きざみ。<br>鍋の白菜を入れる時間も、決めてある。</p>
   <dl class="r"><div><dt>好きなもの</dt><dd>予定どおり</dd></div><div><dt>苦手なもの</dt><dd>「とりあえず、そこに置いて」</dd></div><div><dt>頼みどき</dt><dd>届いてから使うまで、<br>日が空いてしまうとき</dd></div><div><dt>くわしいこと</dt><dd>使う日に合わせた再配送<nb>（cargo-i）</nb></dd></div></dl>
-  <div class="row"><ul class="fc r"><li><img src="face_akari0.webp" alt=""><p>ふつう。</p></li><li><img src="face_akari1.webp" alt=""><p>少し、怒っている。</p></li><li><img src="face_akari2.webp" alt=""><p>説明する。長くはない。</p></li><li><img src="face_akari3.webp" alt=""><p>予定どおりに、終わった。</p></li></ul><ul class="it r"><li><span><img src="item_akari0.webp" alt=""></span><b>地図のピン</b><p>刺した場所に<br>届く</p></li><li><span><img src="item_akari1.webp" alt=""></span><b>地図</b><p>折る順番が<br>決まっている</p></li><li><span><img src="item_akari2.webp" alt=""></span><b>工具袋</b><p>中身を動かすと<br>すぐ分かる</p></li></ul></div>
-  <div class="ng"><figure class="r"><img src="bk_akari.webp" alt="朝霧の置き場で、地面に残った跡に手を置く、二十二歳のアカリ" loading="lazy"><p class="v">あのとき、<br>間に合っていれば。</p></figure>
-  <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前。二十二歳。<br>早めに届けたケーブルが、<br>次の朝、消えていた。</p><p class="r ima" style="--d:.35s">だから、使う日に届ける。</p></div></div>
+  <div class="row"><ul class="fc r"><li><img src="face_pitari0.webp" alt=""><p>ふつう。</p></li><li><img src="face_pitari1.webp" alt=""><p>少し、怒っている。</p></li><li><img src="face_pitari2.webp" alt=""><p>説明する。長くはない。</p></li><li><img src="face_pitari3.webp" alt=""><p>予定どおりに、終わった。</p></li></ul><ul class="it r"><li><span><img src="item_pitari0.webp" alt=""></span><b>地図のピン</b><p>刺した場所に<br>届く</p></li><li><span><img src="item_pitari1.webp" alt=""></span><b>地図</b><p>折る順番が<br>決まっている</p></li><li><span><img src="item_pitari2.webp" alt=""></span><b>工具袋</b><p>中身を動かすと<br>すぐ分かる</p></li></ul></div>
+  <div class="ng"><figure class="r"><img src="bk_pitari.webp" alt="朝霧の置き場で、地面に残った跡に手を置く、二十二歳のピタリ" loading="lazy"><p class="v">あのとき、<br>間に合っていれば。</p></figure>
+  <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前。二十二歳。<br>早めに届けたケーブルが、<br>次の朝、消えていた。</p><p class="r ima" style="--d:.35s">だから、使う日に、<nb>ピタリと届ける。</nb></p></div></div>
 </section>
 <section class="p" id="makio">
   <header class="r"><p>試す人</p><h2>マキオ</h2></header>
@@ -344,7 +344,7 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
   <div class="bt"><small class="r">ほっとけない理由</small><p class="r">十二年前の、大雨。<br>重くて、一本しか、運べなかった。<br>残りは、持っていかれた。</p><p class="r ima" style="--d:.35s">だから、軽いほうをすすめる。</p></div></div>
 </section>
 
-<section id="onaji"><img src="bk_onaji.webp" alt="夜の置き場に、ダンさん、マキオ、アカリが別々に立っている。山の家の窓に、あかりが一つ" loading="lazy"><p class="r">四人は、まだ知らない。</p><p class="r" style="--d:.7s">同じ現場に、いたことを。</p></section>
+<section id="onaji"><img src="bk_onaji.webp" alt="夜の置き場に、ダンさん、マキオ、ピタリが別々に立っている。山の家の窓に、あかりが一つ" loading="lazy"><p class="r">四人は、まだ知らない。</p><p class="r" style="--d:.7s">同じ現場に、いたことを。</p></section>
 
 <section id="wa">
   <div class="tl"><h2 class="r">ひとりでは、足りない。<br>四人で、一本。</h2><p class="r">団のしるしは、四本の芯が入ったケーブル。<br>一本ずつでは、細い。だから、束になる。</p></div>
@@ -352,8 +352,8 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
   <svg class="a" viewBox="0 0 390 400"><g fill="none"><circle cx="195" cy="200" r="126" stroke="#0a0c14" stroke-width="7.4"/><circle cx="195" cy="200" r="126" stroke="#14f3fb" stroke-width="4.2"/></g><g fill="#0a0c14"><path d="M-6.5-6.5L7.5 0L-6.5 6.5Z" transform="translate(284.1 110.9) rotate(45)"/><path d="M-6.5-6.5L7.5 0L-6.5 6.5Z" transform="translate(284.1 289.1) rotate(135)"/><path d="M-6.5-6.5L7.5 0L-6.5 6.5Z" transform="translate(105.9 289.1) rotate(225)"/><path d="M-6.5-6.5L7.5 0L-6.5 6.5Z" transform="translate(105.9 110.9) rotate(315)"/></g></svg>
   <img class="a si r" src="shirushi.webp" alt="四色の芯が入ったケーブルの断面。団のしるし。">
   <div class="a f" style="--x:195;--y:74;--iw:78;--t:9"><img src="face_dan0.webp" alt="ダンさん"></div>
-  <div class="a f" style="--x:321;--y:200;--iw:80;--t:4"><img src="face_kyoro0.webp" alt="キョロ"></div>
-  <div class="a f" style="--x:195;--y:326;--iw:88;--t:8"><img src="face_akari0.webp" alt="アカリ"></div>
+  <div class="a f" style="--x:321;--y:200;--iw:80;--t:4"><img src="face_hat0.webp" alt="ハット"></div>
+  <div class="a f" style="--x:195;--y:326;--iw:88;--t:8"><img src="face_pitari0.webp" alt="ピタリ"></div>
   <div class="a f" style="--x:69;--y:200;--iw:80;--t:12"><img src="face_makio0.webp" alt="マキオ"></div>
   <p class="a w r" style="--x:284;--y:58">聞くだけでは、<br>夜は守れない。</p>
   <p class="a w r" style="--x:276;--y:300">気づくだけでは、<br>物は動かない。</p>
@@ -364,9 +364,9 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
 
 <section id="x">
   <div class="tl"><h2 class="r">四人の日常を、<br>Xで毎日。<em>（予定）</em></h2>
-  <p class="r">夕方五時に、四コマを一本。<br>更新担当は、キョロ。……やれるのか？</p></div>
-  <div class="feed" tabindex="0" role="region" aria-label="Xに出す四コマの見本。横に動かせます"><article class="po"><header><img class="i1" src="face_dan0.webp" alt="ダンさん"><div><b>現場ほっとけん団</b><small>当番 ダンさん　12月1日 17:00</small></div></header><p>鍵の話。</p><ol><li><img src="y11.webp" alt="" loading="lazy"></li><li><img src="y12.webp" alt="" loading="lazy"></li><li><img src="y13.webp" alt="" loading="lazy"></li><li><img src="y14.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>盗難 なし。<br>作業も、なし。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i2" src="face_kyoro0.webp" alt="キョロ"><div><b>現場ほっとけん団</b><small>当番 キョロ　12月2日 17:00</small></div></header><p>見張りの話。</p><ol><li><img src="y21.webp" alt="" loading="lazy"></li><li><img src="y22.webp" alt="" loading="lazy"></li><li><img src="y23.webp" alt="" loading="lazy"></li><li><img src="y24.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>近づいた者 なし。<br>ゆうべも、ひとり。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i3" src="face_akari0.webp" alt="アカリ"><div><b>現場ほっとけん団</b><small>当番 アカリ　12月3日 17:00</small></div></header><p>近道の話。</p><ol><li><img src="y31.webp" alt="" loading="lazy"></li><li><img src="y32.webp" alt="" loading="lazy"></li><li><img src="y33.webp" alt="" loading="lazy"></li><li><img src="y34.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>むだ なし。四分短縮。<br>お茶、二時間。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i4" src="face_makio0.webp" alt="マキオ"><div><b>現場ほっとけん団</b><small>当番 マキオ　12月4日 17:00</small></div></header><p>片方だけの手袋の話。</p><ol><li><img src="y41.webp" alt="" loading="lazy"></li><li><img src="y42.webp" alt="" loading="lazy"></li><li><img src="y43.webp" alt="" loading="lazy"></li><li><img src="y44.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>ひとりぼっち なし。<br>団長が、浮いている。</b><img src="ijou.webp" alt="異常なし"></div></article></div>
-  <div class="bo"><div><h3 class="r">あなたの現場の<br>「ほっとけない話」が、<br>次の四コマになる。</h3><p class="r">Xで投稿し、募集します（予定）。<br>YouTubeでは、四コマが動きだします（予定）。</p></div><ul class="ask"><li><div class="a bl r s" style="--x:12;--y:16;--bw:56;--bh:122;--d:0.20s;--ox:50%;--oy:111%"><svg viewBox="0 0 56 122"><path d="M28.0 122.0A28.0 61.0 0 1 1 42.0 113.8L28 136Z"/></svg><p class="v">何を、どこに<br>いつまで？</p></div><img src="face_dan0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:34;--bw:52;--bh:104;--d:0.32s;--ox:50%;--oy:113%"><svg viewBox="0 0 52 104"><path d="M26.0 104.0A26.0 52.0 0 1 1 39.0 97.0L26 118Z"/></svg><p class="v">夜は、誰が<br>見てます？</p></div><img src="face_kyoro0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:16;--bw:52;--bh:118;--d:0.44s;--ox:50%;--oy:112%"><svg viewBox="0 0 52 118"><path d="M26.0 118.0A26.0 59.0 0 1 1 39.0 110.1L26 132Z"/></svg><p class="v">使う日は<br>いつです？</p></div><img src="face_akari0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:34;--bw:52;--bh:104;--d:0.56s;--ox:50%;--oy:113%"><svg viewBox="0 0 52 104"><path d="M26.0 104.0A26.0 52.0 0 1 1 39.0 97.0L26 118Z"/></svg><p class="v">何人で<br>運んでる？</p></div><img src="face_makio0.webp" alt=""></li></ul></div>
+  <p class="r">夕方五時に、四コマを一本。<br>更新担当は、ハット。……やれるのか？</p></div>
+  <div class="feed" tabindex="0" role="region" aria-label="Xに出す四コマの見本。横に動かせます"><article class="po"><header><img class="i1" src="face_dan0.webp" alt="ダンさん"><div><b>現場ほっとけん団</b><small>当番 ダンさん　12月1日 17:00</small></div></header><p>鍵の話。</p><ol><li><img src="y11.webp" alt="" loading="lazy"></li><li><img src="y12.webp" alt="" loading="lazy"></li><li><img src="y13.webp" alt="" loading="lazy"></li><li><img src="y14.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>盗難 なし。<br>作業も、なし。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i2" src="face_hat0.webp" alt="ハット"><div><b>現場ほっとけん団</b><small>当番 ハット　12月2日 17:00</small></div></header><p>見張りの話。</p><ol><li><img src="y21.webp" alt="" loading="lazy"></li><li><img src="y22.webp" alt="" loading="lazy"></li><li><img src="y23.webp" alt="" loading="lazy"></li><li><img src="y24.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>近づいた者 なし。<br>ゆうべも、ひとり。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i3" src="face_pitari0.webp" alt="ピタリ"><div><b>現場ほっとけん団</b><small>当番 ピタリ　12月3日 17:00</small></div></header><p>近道の話。</p><ol><li><img src="y31.webp" alt="" loading="lazy"></li><li><img src="y32.webp" alt="" loading="lazy"></li><li><img src="y33.webp" alt="" loading="lazy"></li><li><img src="y34.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>むだ なし。四分短縮。<br>お茶、二時間。</b><img src="ijou.webp" alt="異常なし"></div></article><article class="po"><header><img class="i4" src="face_makio0.webp" alt="マキオ"><div><b>現場ほっとけん団</b><small>当番 マキオ　12月4日 17:00</small></div></header><p>片方だけの手袋の話。</p><ol><li><img src="y41.webp" alt="" loading="lazy"></li><li><img src="y42.webp" alt="" loading="lazy"></li><li><img src="y43.webp" alt="" loading="lazy"></li><li><img src="y44.webp" alt="" loading="lazy"></li></ol><div class="oc"><small>特記事項</small><b>ひとりぼっち なし。<br>団長が、浮いている。</b><img src="ijou.webp" alt="異常なし"></div></article></div>
+  <div class="bo"><div><h3 class="r">あなたの現場の<br>「ほっとけない話」が、<br>次の四コマになる。</h3><p class="r">Xで投稿し、募集します（予定）。<br>YouTubeでは、四コマが動きだします（予定）。</p></div><ul class="ask"><li><div class="a bl r s" style="--x:12;--y:16;--bw:56;--bh:122;--d:0.20s;--ox:50%;--oy:111%"><svg viewBox="0 0 56 122"><path d="M28.0 122.0A28.0 61.0 0 1 1 42.0 113.8L28 136Z"/></svg><p class="v">何を、どこに<br>いつまで？</p></div><img src="face_dan0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:34;--bw:52;--bh:104;--d:0.32s;--ox:50%;--oy:113%"><svg viewBox="0 0 52 104"><path d="M26.0 104.0A26.0 52.0 0 1 1 39.0 97.0L26 118Z"/></svg><p class="v">夜は、誰が<br>見てます？</p></div><img src="face_hat0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:16;--bw:52;--bh:118;--d:0.44s;--ox:50%;--oy:112%"><svg viewBox="0 0 52 118"><path d="M26.0 118.0A26.0 59.0 0 1 1 39.0 110.1L26 132Z"/></svg><p class="v">使う日は<br>いつです？</p></div><img src="face_pitari0.webp" alt=""></li><li><div class="a bl r s" style="--x:14;--y:34;--bw:52;--bh:104;--d:0.56s;--ox:50%;--oy:113%"><svg viewBox="0 0 52 104"><path d="M26.0 104.0A26.0 52.0 0 1 1 39.0 97.0L26 118Z"/></svg><p class="v">何人で<br>運んでる？</p></div><img src="face_makio0.webp" alt=""></li></ul></div>
 </section>
 
 <section id="ei">
@@ -378,11 +378,11 @@ em{font-style:normal;font-weight:500;letter-spacing:.04em}
 
 <section id="ei2">
   <p class="h r">絶賛の声、ぞくぞく。<em>（全員、出演者）</em></p>
-  <ul class="koe"><li class="r" style="--d:0.0s"><span><img src="face_dan2.webp" alt=""></span><p>「最後まで聞いた。<br>朝だった。」</p><small>ダンさん</small></li><li class="r" style="--d:0.1s"><span><img src="face_kyoro2.webp" alt=""></span><p>「近すぎて、<br>見えなかった。」</p><small>キョロ</small></li><li class="r" style="--d:0.2s"><span><img src="face_akari3.webp" alt=""></span><p>「予定より、<br>三分長い。」</p><small>アカリ</small></li><li class="r" style="--d:0.3s"><span><img src="face_makio1.webp" alt=""></span><p>「重い話だったが、<br>持てた。」</p><small>マキオ</small></li></ul>
+  <ul class="koe"><li class="r" style="--d:0.0s"><span><img src="face_dan2.webp" alt=""></span><p>「最後まで聞いた。<br>朝だった。」</p><small>ダンさん</small></li><li class="r" style="--d:0.1s"><span><img src="face_hat2.webp" alt=""></span><p>「近すぎて、<br>見えなかった。」</p><small>ハット</small></li><li class="r" style="--d:0.2s"><span><img src="face_pitari3.webp" alt=""></span><p>「予定より、<br>三分長い。」</p><small>ピタリ</small></li><li class="r" style="--d:0.3s"><span><img src="face_makio1.webp" alt=""></span><p>「重い話だったが、<br>持てた。」</p><small>マキオ</small></li></ul>
   <div class="ro"><p class="h r">映画まで、あと。</p>
   <svg class="r mc" viewBox="0 0 342 44" preserveAspectRatio="none"><path d="M6 22H336" stroke="#2b3560" stroke-width="4"/><path class="l" d="M6 22H30" stroke="#14f3fb" stroke-width="4"/></svg>
   <ol class="r"><li><b>第一話</b>いま、ここ</li><li><b>百話</b>毎日つづける</li><li><b>短いアニメ</b>四コマが動く</li><li><b>映画</b>あの夜の話</li></ol></div>
-  <dl class="cr r"><div><dt>主演</dt><dd>ダンさん　キョロ　アカリ　マキオ</dd></div><div><dt>脚本</dt><dd>あなたの現場の「ほっとけない話」</dd></div><div><dt>上映時間</dt><dd>夕方五時から、朝八時まで</dd></div><div><dt>公開</dt><dd>百話、つづいたら</dd></div></dl>
+  <dl class="cr r"><div><dt>主演</dt><dd>ダンさん　ハット　ピタリ　マキオ</dd></div><div><dt>脚本</dt><dd>あなたの現場の「ほっとけない話」</dd></div><div><dt>上映時間</dt><dd>夕方五時から、朝八時まで</dd></div><div><dt>公開</dt><dd>百話、つづいたら</dd></div></dl>
   <p class="jo r">冗談です。<em>（半分は、、）</em></p>
 </section>
 
