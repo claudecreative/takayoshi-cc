@@ -2,6 +2,6 @@
 (async()=>{const root=new URL('./',location.href).href,hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),say=t=>{document.getElementById('m').textContent=t};let k=null;try{const o=JSON.parse(localStorage.getItem('rikenkeiki-saiyo')||'null');if(o&&o.t>Date.now())k=o.k}catch(e){}
 const gate=()=>{location.replace(root+'index.html?next=kenkyu.html')};if(!k){gate();return}
 try{const key=await crypto.subtle.importKey('raw',hex(k),'AES-GCM',false,['decrypt']),dec=async b=>{const u=new Uint8Array(b);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)))},get=async f=>{const r=await fetch(root+f,{cache:'no-store'});if(!r.ok)throw 0;return r};
-const L=JSON.parse(await dec(hex((await(await get('manifest.json')).json()).index)));const x=(await dec(await(await get('d/'+L.pages['kenkyu.html'])).arrayBuffer())).replace('__INDEX__',root+'index.html#list');document.open();document.write(x);document.close()}
+const L=JSON.parse(await dec(hex((await(await get('manifest.json')).json()).index)));const x=(await dec(await(await get('d/'+L.pages['kenkyu.html'])).arrayBuffer())).replace('__INDEX__',root+'index.html#list');let y=x;try{if(sessionStorage.getItem('rk-solo'))y=x.replace(/<a href="[^"]*" style="[^"]*">確認用　一覧へもどる<\/a>/,'')}catch(e){}document.open();document.write(y);document.close()}
 catch(e){if(new URLSearchParams(location.search).get('r'))say('読み込めませんでした。少し待ってから、もう一度開いてください。');else gate()}})();
 </script></body></html>
