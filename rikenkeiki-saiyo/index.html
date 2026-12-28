@@ -56,7 +56,9 @@ async function show(){
   try{const o=JSON.parse(localStorage.getItem(NAME)||'null');if(o&&o.t>Date.now()){KEY=await imp(hex(o.k));await dec(hex(M.check));await show();return}}catch(e){try{localStorage.removeItem(NAME)}catch(_){}}
   $('gate').hidden=false;$('pw').focus()})();
 $('f').onsubmit=async e=>{e.preventDefault();$('err').textContent='確認しています…';
-  try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim()),'PBKDF2',false,['deriveBits']);const raw=await crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(M.salt),iterations:M.iter,hash:'SHA-256'},base,256);KEY=await imp(raw);await dec(hex(M.check));
+  try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim()),'PBKDF2',false,['deriveBits']),drv=s=>crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(s),iterations:M.iter,hash:'SHA-256'},base,256);let raw=await drv(M.salt);
+    try{KEY=await imp(raw);await dec(hex(M.check))}
+    catch(n){if(!M.alt)throw n;const w=hex(M.alt.key),k2=await imp(await drv(M.alt.salt));raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:w.slice(0,12)},k2,w.slice(12));KEY=await imp(raw);await dec(hex(M.check))}
     try{localStorage.setItem(NAME,JSON.stringify({k:toHex(raw),t:Date.now()+864e5}))}catch(_){}$('err').textContent='';await show();window.scrollTo(0,0)}
   catch(x){$('err').textContent='パスワードが違います。'}};
 </script></body></html>
