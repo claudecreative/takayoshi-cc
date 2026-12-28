@@ -1,20 +1,46 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>現場ほっとけん団 ご提案資料</title>
+<meta name="robots" content="noindex,nofollow"><title>ご提案資料</title>
 <style>
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px clamp(18px,4vw,48px);background:#fff;color:#0a1030;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
-.lg{width:min(300px,58vw);margin-bottom:clamp(24px,4vh,44px)}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);width:100%;max-width:1240px}
-a{color:inherit;text-decoration:none;display:block}a img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #d8deec;transition:border-color .2s}
-a:hover img,a:focus-visible img{border-color:#013be4}a:focus-visible{outline:2px solid #013be4;outline-offset:4px}
-b{display:block;font-size:19px;margin-top:14px;letter-spacing:.04em}span{display:block;font-size:14px;line-height:1.7;color:#66708f;margin-top:2px}
-p{font-size:12px;line-height:1.8;color:#66708f;margin:clamp(28px,5vh,48px) 0 0}
-@media (max-width:719px){nav{grid-template-columns:1fr;gap:26px;max-width:420px}b{margin-top:10px;font-size:17px}span{font-size:13px}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:#0a1030;background:#fff}
+#gate{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+h1{margin:0 0 26px;font-size:20px;line-height:1.6;font-weight:700;letter-spacing:.06em}
+form{display:flex;gap:8px;width:100%;max-width:340px}
+input{flex:1;min-width:0;font-family:inherit;font-size:16px;line-height:1.2;padding:13px 14px;border:1px solid #b9c3da;border-radius:4px;color:inherit;background:#fff}
+button{font-family:inherit;font-weight:700;font-size:15px;padding:0 22px;border:0;border-radius:4px;background:#013be4;color:#fff;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.5;cursor:default}input:focus-visible,button:focus-visible{outline:2px solid #013be4;outline-offset:2px}
+#msg{min-height:24px;margin-top:16px;font-size:14px;line-height:1.7}
+#bar{width:220px;height:3px;background:#e3e8f4;margin-top:10px;visibility:hidden}#bar i{display:block;height:100%;width:0;background:#013be4}
+body.go form{visibility:hidden}body.go #bar{visibility:visible}
 </style></head><body>
-<img class="lg" src="logo.webp" alt="現場ほっとけん団">
-<nav><a href="teian.pdf"><img src="m_teian.webp" alt=""><b>キャラクター提案書</b><span>PDF・18ページ</span></a>
-<a href="site/"><img src="m_site.webp" alt=""><b>ティザーサイト</b><span>スマホでも、パソコンでも</span></a>
-<a href="site/film.mp4"><img src="m_film.webp" alt=""><b>映画（目標）の予告編</b><span>1分49秒・音が出ます</span></a></nav>
-<p>企画提案用の見本です。団名は仮称です。</p>
-</body></html>
+<main id="gate"><h1>ご提案資料</h1>
+<form id="f"><input id="pw" type="password" placeholder="パスワード" aria-label="パスワード" autocomplete="current-password" autocapitalize="off"><button id="ok">開く</button></form><div id="msg" role="status"></div><div id="bar"><i></i></div></main>
+<script>
+(function(){
+var S='hstchara',PAGE='menu',R='',$=function(i){return document.getElementById(i)},hex=function(h){return new Uint8Array(h.match(/../g).map(function(x){return parseInt(x,16)}))};
+function store(v){try{if(v===undefined)return sessionStorage.getItem(S);if(v===null)sessionStorage.removeItem(S);else sessionStorage.setItem(S,v)}catch(e){}return null}
+async function dec(k,b){b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}
+async function get(id){for(var i=0;i<3;i++){try{var r=await fetch(R+'d/'+id+(i?'?t='+Date.now():''),i?{cache:'no-store'}:{});if(r.ok)return await r.arrayBuffer()}catch(e){}await new Promise(function(s){setTimeout(s,500*(i+1))})}throw new Error('net')}
+async function run(pw,raw){
+  var m=await(await fetch(R+'manifest.json?t='+Date.now(),{cache:'no-store'})).json(),bits;
+  if(raw)bits=hex(raw);else{var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(m.salt),iterations:m.iter,hash:'SHA-256'},b,256))}
+  var k=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+  try{await dec(k,hex(m.check))}catch(e){throw new Error('pw')}
+  store(Array.from(bits).map(function(x){return x.toString(16).padStart(2,'0')}).join(''));
+  document.body.classList.add('go');$('msg').textContent='読み込んでいます。';
+  var ix=JSON.parse(new TextDecoder().decode(await dec(k,hex(m.index)))),p=ix[PAGE],n=Object.keys(p.a),sum=p.s,got=0,u={},html;
+  var add=function(s){got+=s;$('bar').firstChild.style.width=Math.min(100,100*got/sum)+'%'};
+  var q=n.slice(),job=async function(){while(q.length){var f=q.shift(),a=p.a[f],d=await dec(k,await get(a[0]));u[f]=URL.createObjectURL(new Blob([d],{type:a[1]}));add(a[2])}};
+  var w=[(async function(){html=new TextDecoder().decode(await dec(k,await get(p.h)));add(p.z)})()];for(var i=0;i<6;i++)w.push(job());await Promise.all(w);
+  // あとから取り出すもの（PDFや動画）は、開いたページから呼ぶ
+  window.__file=async function(f){var a=p.l[f];return URL.createObjectURL(new Blob([await dec(k,await get(a[0]))],{type:a[1]}))};
+  html=html.replace(/@@([\w.\/-]+)@@/g,function(_,f){return u[f]||''});
+  document.open();document.write(html);document.close();
+  if(location.hash){var H=location.hash.slice(1),c=0,go=function(){var e=document.getElementById(H);if(e){document.documentElement.style.scrollBehavior='auto';e.scrollIntoView();document.documentElement.style.scrollBehavior=''}if(c++<4)setTimeout(go,250)};setTimeout(go,120)}
+}
+function fail(e){document.body.classList.remove('go');$('ok').disabled=false;$('msg').textContent=e.message==='pw'?'パスワードが違います。もう一度入力してください。':'読み込めませんでした。通信を確かめて、もう一度開いてください。'}
+$('f').onsubmit=function(e){e.preventDefault();$('ok').disabled=true;$('msg').textContent='確認しています。';run($('pw').value.normalize('NFKC').trim().toLowerCase()).catch(fail)};
+var raw=store();if(raw){document.body.classList.add('go');$('msg').textContent='読み込んでいます。';run('',raw).catch(function(e){if(e.message==='pw'){store(null);document.body.classList.remove('go');$('msg').textContent=''}else fail(e)})}
+})();
+</script></body></html>
