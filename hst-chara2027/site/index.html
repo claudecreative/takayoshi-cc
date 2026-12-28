@@ -35,6 +35,37 @@ async function run(pw,raw){
   var w=[(async function(){html=new TextDecoder().decode(await dec(k,await get(p.h)));add(p.z)})()];for(var i=0;i<6;i++)w.push(job());await Promise.all(w);
   // あとから取り出すもの（PDFや動画）は、開いたページから呼ぶ
   window.__file=async function(f){var a=p.l[f];return URL.createObjectURL(new Blob([await dec(k,await get(a[0]))],{type:a[1]}))};
+  // 動画：小分けに取り出して、届いた分から流す。できない端末では、軽い版を丸ごと取り出す
+  var MS=window.ManagedMediaSource||window.MediaSource;
+  window.__stream=function(v,f){
+    if(v.__again)return v.__again();
+    var s=p.v[f],N=s.q.length,c=[],has=[],ms,sb,busy=0,ok,u;
+    var part=function(i){return c[i]||(c[i]=get(s.q[i]).then(function(b){return dec(k,b)}).catch(function(e){c[i]=null;throw e}))};
+    var at=function(t){for(var i=N-1;i>0&&s.t[i]>t+.05;)i--;return i};
+    var inb=function(t){for(var b=v.buffered,i=0;i<b.length;i++)if(b.start(i)<=t+.1&&b.end(i)>t+.1)return 1;return 0};
+    var next=function(){if(!has[0])return 0;var t=v.currentTime,i=at(t);while(i<N&&has[i])i++;return i>=N?-1:i<2||s.t[i]-t<(v.paused?6:45)?i:-2};
+    var pump=function(){
+      if(busy||!sb||sb.updating)return;var i=next();
+      if(i===-1&&ms.readyState==='open')ms.endOfStream();
+      if(i<0)return;busy=sb;
+      if(i+1<N&&(!v.paused||i<1))part(i+1).catch(function(){});
+      part(i).then(function(b){if(busy===sb){has[i]=1;sb.appendBuffer(b)}},function(){if(busy===sb){busy=0;setTimeout(pump,1200)}})
+    };
+    // つなぐ。終わったあとは、もう一度つなぎ直す（取り出した分は、そのまま使う）
+    var set=function(){
+      var m=ms=new MS(),r=new Promise(function(q){ok=q});sb=null;busy=0;has=[];
+      m.addEventListener('sourceopen',function(){
+        if(m!==ms||m.sourceBuffers.length)return;var x=sb=m.addSourceBuffer(s.m);try{m.duration=s.d}catch(e){}
+        x.addEventListener('updateend',function(){if(x!==sb)return;busy=0;if(has[0])ok();pump()});pump()
+      });
+      if(u)URL.revokeObjectURL(u);v.preload='auto';v.src=u=URL.createObjectURL(m);return r
+    };
+    ['timeupdate','play','progress'].forEach(function(n){v.addEventListener(n,pump)});
+    ['seeking','waiting'].forEach(function(n){v.addEventListener(n,function(){var i=at(v.currentTime);if(has[i]&&i<N-1&&!inb(v.currentTime))has[i]=0;pump()})});
+    if(window.ManagedMediaSource)v.disableRemotePlayback=true;
+    v.__again=set;return set()
+  };
+  window.__stream.ok=function(f){return !!(p.v&&p.v[f]&&MS&&MS.isTypeSupported(p.v[f].m))};
   html=html.replace(/@@([\w.\/-]+)@@/g,function(_,f){return u[f]||''});
   document.open();document.write(html);document.close();
   if(location.hash){var H=location.hash.slice(1),c=0,go=function(){var e=document.getElementById(H);if(e){document.documentElement.style.scrollBehavior='auto';e.scrollIntoView();document.documentElement.style.scrollBehavior=''}if(c++<4)setTimeout(go,250)};setTimeout(go,120)}
