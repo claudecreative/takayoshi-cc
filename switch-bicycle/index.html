@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SWITCH BICYCLE　いつも、シンプルでありたい人へ。</title>
+<meta name="description" content="それが、スイッチのデイリースタンダード。背の高さで選ぶ、14車種の自転車。（ご提案用の見本）">
+<meta property="og:title" content="SWITCH BICYCLE　いつも、シンプルでありたい人へ。">
+<meta property="og:image" content="i/ogp.jpg">
+<link rel="icon" href="i/switch_logo_button.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--k:#23272B;--g:#5D646A;--l:#D9DCDC;--p:#F3F5F5;--x:clamp(20px,5vw,88px);--e:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}#bikes{scroll-margin-top:112px}#lucca,#saddle,#shop,#msg{scroll-margin-top:60px}
+body{background:#fff;color:var(--k);font:400 17px/1.9 'Zen Kaku Gothic New','Hiragino Sans',Meiryo,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.lock{overflow:hidden}
+img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}ul{list-style:none}
+:focus-visible{outline:2px solid var(--k);outline-offset:4px;border-radius:4px}
+h2{font-weight:500;font-size:clamp(30px,3.6vw,56px);line-height:1.5;letter-spacing:.05em}
+section{scroll-margin-top:0}.w{padding-inline:var(--x);max-width:1680px;margin-inline:auto}
+.lk{display:inline-flex;align-items:center;gap:14px;min-height:48px;border-bottom:1.5px solid var(--k);font-weight:500}.lk svg,.mk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--e)}.lk:hover svg{transform:translate(4px,0)}
+/* 入口 */
+#in{position:fixed;inset:0;z-index:50;background:#F4F5F3;display:grid;place-items:center;align-content:center;gap:34px;overflow:hidden;transition:opacity .5s,visibility 0s .5s}
+#in.off{opacity:0;visibility:hidden}
+#sw{width:clamp(150px,17vw,210px);aspect-ratio:1;border-radius:50%;position:relative;z-index:2;transition:transform .2s var(--e)}
+#sw img{width:100%;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.16));transition:filter .2s}
+#sw:hover{transform:translateY(-3px)}#sw:active,#in.on #sw{transform:scale(.95)}#in.on #sw img{filter:invert(1)}
+#in p{font-size:clamp(17px,1.4vw,22px);letter-spacing:.08em;z-index:2;transition:opacity .3s}#in small{position:absolute;right:20px;bottom:14px}#in small button{padding:14px;font-size:15px;color:var(--g)}
+#in i{position:absolute;left:50%;top:calc(50% - 36px);width:200px;height:200px;margin:-100px;border-radius:50%;background:radial-gradient(circle,#fff 40%,rgba(255,255,255,.7) 60%,rgba(255,255,255,0) 78%);transform:scale(.2);opacity:0}
+#in.on i{animation:bl 1s var(--e) forwards}#in.on p{opacity:0}@keyframes bl{30%{opacity:1}100%{opacity:1;transform:scale(16)}}
+/* 上 */
+header{position:sticky;top:0;z-index:20;background:#fff;height:72px}
+header .w{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}header img{height:27px;width:auto}
+nav{display:flex;gap:clamp(18px,2.4vw,38px);font-size:15px;font-weight:500}nav a{padding:12px 0;border-bottom:1.5px solid transparent}nav a:hover{border-color:var(--k)}
+#mb{display:none;width:48px;height:48px;margin-right:-12px;place-items:center}#mb span,#mb span:before{display:block;width:22px;height:2px;background:var(--k);transition:transform .3s}#mb span:before{content:"";transform:translateY(8px)}#mb[aria-expanded=true] span{transform:rotate(45deg)}#mb[aria-expanded=true] span:before{transform:rotate(-90deg)}
+/* 絵 */
+#hero{position:relative;height:calc(100svh - 72px);min-height:460px;max-height:1100px;overflow:hidden;background:#E3E8EA}
+#hero>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+#still{opacity:0;transition:opacity 1.2s}#hero.end #still{opacity:1}
+#hero h1{inset:auto;right:7vw;top:13%;width:auto;height:auto;writing-mode:vertical-rl;font-weight:500;font-size:clamp(28px,3.4vw,62px);line-height:1.65;letter-spacing:.1em;opacity:0;transition:opacity 1.4s .4s}#hero.end h1{opacity:1}
+/* 想い */
+#msg{padding-block:clamp(88px,11vw,190px)}#msg .w{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,7vw,130px);align-items:center}
+#msg h2{margin-bottom:1.1em}#msg p{margin-bottom:1.1em;word-break:keep-all}#msg p:last-child{margin:0}#msg img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+/* 自転車 */
+#bikes{padding-bottom:clamp(88px,10vw,170px)}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;margin-bottom:clamp(28px,3vw,52px)}
+#hs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#hs span{margin-right:12px;font-weight:500}
+#hs button{min-width:62px;height:48px;padding:0 14px;border-radius:24px;border:1.5px solid var(--l);font:500 17px/1 Inter,'Zen Kaku Gothic New',sans-serif}#hs button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+#n{color:var(--g);font-size:16px;margin-bottom:18px}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.2vw,22px)}
+#g li a{display:block;height:100%}#g .pic{background:var(--p);aspect-ratio:1/.86;display:flex;align-items:flex-end;justify-content:center;padding-bottom:11%;overflow:hidden}
+#g .pic img{height:auto;transition:transform .6s var(--e)}#g a:hover .pic img{transform:translateX(10px)}
+#g b{display:block;font-weight:500;font-size:18px;line-height:1.5;margin-top:14px}#g em{display:block;font-style:normal;color:var(--g);font-size:15px;line-height:1.6}
+#g li.ph{grid-column:span 2;position:relative}#g li.ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}#g li.ph span{position:absolute;right:22px;top:14px;font-weight:500;font-size:20px}
+#g em span{display:inline-block}#g li[hidden]{display:none}#g li{animation:up .5s var(--e)}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+/* 色 */
+#lucca{background:var(--p);padding-block:clamp(72px,8vw,140px)}#lucca .w{display:grid;grid-template-columns:.8fr 1.5fr;gap:clamp(28px,5vw,90px);align-items:center}
+#lucca .st{position:relative;aspect-ratio:1100/713}#lucca .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}#lucca .st img.a{opacity:1}
+#cs{display:flex;gap:10px;margin:34px 0 14px}#cs button{width:52px;height:52px;border-radius:50%;padding:5px;border:1.5px solid transparent}#cs button i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c)}#cs button[aria-pressed=true]{border-color:var(--k)}
+#cn{font-weight:500;font-size:20px}#lucca small{display:block;font-size:15px;color:var(--g);margin:4px 0 22px}
+/* サドル */
+#saddle{padding-block:clamp(88px,10vw,170px)}#saddle .w{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,7vw,130px);align-items:center}
+#saddle .pn{background:var(--p);aspect-ratio:5/4;display:grid;place-items:center}#saddle .pn img{width:min(373px,72%)}#saddle p{margin:1.3em 0 1.6em}#saddle small{display:block;font-size:15px;color:var(--g);margin-top:18px}
+/* お店 */
+#shop{border-top:1px solid var(--l);padding-block:clamp(72px,8vw,140px)}#shop .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,130px)}
+#shop h2{font-size:clamp(26px,2.7vw,42px)}#shop p{margin:.9em 0 1.4em}
+#shop label{display:block;font-weight:500;margin-bottom:8px}#pf{width:100%;max-width:420px;height:56px;padding:0 44px 0 16px;border:1.5px solid var(--k);border-radius:0;font:500 17px 'Zen Kaku Gothic New',sans-serif;color:var(--k);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2323272B' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none}
+#rs{margin-top:20px;min-height:7.5em}#rs li{border-top:1px solid var(--l);padding:14px 0}#rs li a{text-decoration:underline;text-underline-offset:4px}
+#shop .bz{background:var(--k);color:#fff;padding:clamp(28px,3.4vw,60px)}#shop .bz .lk{border-color:#fff}
+footer{background:var(--p);padding-block:56px 32px;font-size:15px}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 60px}footer img{height:26px;width:auto;margin-bottom:16px}footer ul{display:flex;flex-wrap:wrap;gap:4px 30px;align-content:start}footer li a{display:block;padding:9px 0}footer li a:hover{text-decoration:underline;text-underline-offset:4px}footer .cp{width:100%;color:var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.s{opacity:1;transform:none}
+@media(max-width:1080px){#g{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){
+ body{font-size:16px}header,html{--h:60px}header{height:60px}header img{height:22px}#mb{display:grid}
+ nav{position:absolute;top:60px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px var(--x) 20px;font-size:18px;display:none;border-bottom:1px solid var(--l)}nav.o{display:flex}nav a{padding:14px 0;border-bottom:1px solid var(--l)}
+ #hero{height:auto;min-height:0;max-height:none;background:#fff;overflow:visible}#hero>*{position:static;height:auto;aspect-ratio:16/9}
+ #hero #still{position:absolute;inset:0 0 auto;object-position:50% 50%}#hero h1{writing-mode:horizontal-tb;opacity:1;aspect-ratio:auto;padding:30px var(--x) 0;font-size:clamp(28px,8vw,46px);letter-spacing:.05em}
+ #msg .w,#lucca .w,#saddle .w,#shop .w{grid-template-columns:minmax(0,1fr)}#lucca .st{order:-1}
+ #g{grid-template-columns:repeat(2,1fr)}#g b{font-size:16px}#g em{font-size:14px}#hs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:8px}#hs span{grid-column:1/-1;margin:0}#hs button{min-width:0;padding:0}#g li.ph span{right:16px;top:8px;font-size:17px}#msg p,#shop p{text-wrap:balance}footer .cp span{text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="lock">
+<div id="in" role="dialog" aria-modal="true" aria-label="入口"><i></i><button id="sw" aria-label="スイッチを押して、サイトを開く"><img src="i/switch_logo_button.png" alt="" width="550" height="550"></button><p>シンプルな日々に、スイッチしよう。</p><small><button id="sk">とばす</button></small></div>
+<audio id="au" src="i/switch_activation.mp3" preload="auto"></audio>
+<header><div class="w"><a href="#hero" aria-label="いちばん上へ"><img src="i/logo_h.png" alt="SWITCH BICYCLE" width="190" height="27"></a><button id="mb" aria-expanded="false" aria-controls="nv" aria-label="メニュー"><span></span></button><nav id="nv" aria-label="メニュー"><a href="#msg">想い</a><a href="#bikes">自転車</a><a href="#lucca">ルッカの色</a><a href="#saddle">サドル</a><a href="#shop">お店をさがす</a></nav></div></header>
+<main>
+<section id="hero" aria-label="いつも、シンプルでありたい人へ。"><video id="v" src="i/top.mp4" poster="i/top.jpg" muted playsinline preload="auto" aria-hidden="true"></video><img id="still" src="i/top_end.jpg" alt="ボーダーの服の女の子と、ミント色のルッカ" width="1920" height="1080"><h1>いつも、シンプルで<br>ありたい人へ。</h1></section>
+<section id="msg"><div class="w"><div class="rv"><h2>シンプルな日常で、<br>見えてくるもの。</h2><p>暮らしに、ほんの少し余白をつくる。</p><p>そうすると、いつもの景色のなかに、<br>大切なものが見えてくる気がします。</p><p>小さな手が、そっとハンドルを握る。<br>その隣で、歩幅を合わせる人がいる。</p><p>何かを足さなくても、満たされる時間がある。</p><p>私たちは、そんな日々に、<br>そっとなじむ自転車を<wbr>つくりたいと思っています。</p></div><img class="rv" src="i/story_hands_lucca.webp" alt="ボーダーの服の子どもの手が、茶色のグリップを握っている" width="1448" height="1086" loading="lazy"></div></section>
+<section id="bikes"><div class="w"><div class="hd rv"><h2>毎日に、似合う一台。</h2><div id="hs" role="group" aria-label="背の高さで選ぶ"><span>背の高さで選ぶ（cm）</span></div></div><p id="n" aria-live="polite"></p><ul id="g"></ul></div></section>
+<section id="lucca"><div class="w"><div><h2>好きな色と、<br>出会う。</h2><div id="cs" role="group" aria-label="ルッカの色"></div><p id="cn" aria-live="polite"></p><small>ルッカ スタンダードモデル　16・18インチ</small><a class="lk" href="https://switch-bicycle.co.jp/products/dtl.html?id=76" target="_blank" rel="noopener">ルッカをくわしく見る<svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a></div><div class="st" id="st"></div></div></section>
+<section id="saddle"><div class="w"><div class="pn rv"><img src="i/saddle.png" alt="黒いサドルプラス。うしろが広く、まんなかにくぼみがある" width="373" height="320" loading="lazy"></div><div class="rv"><h2>心地よさも、<br>日常の一部に。</h2><p>フィット感のあるくぼみと、<br>やわらかく、広い座面。<br>いつもの道を、もう少し心地よく。</p><a class="lk" href="https://switch-bicycle.co.jp/products/dtl.html?id=54" target="_blank" rel="noopener">サドルプラスをくわしく見る<svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a><small>サニーサイド、ステップオーバー、ヴィンセント、スティーリーに対応</small></div></div></section>
+<section id="shop"><div class="w"><div class="rv"><h2>お店をさがす</h2><p>実物を見て、またがって、選べます。</p><label for="pf">都道府県</label><select id="pf"><option value="">えらんでください</option></select><div id="rs" aria-live="polite"></div></div><div class="bz rv"><h2>お取り扱いを<br>ご希望のお店の方へ</h2><p>街の自転車店、ホームセンターなど、<br>お店の広さに合わせてご相談ください。</p><a class="lk" href="https://switch-bicycle.co.jp/contact/" target="_blank" rel="noopener">お問い合わせ<svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a><p style="margin:1.4em 0 0">電話　<a href="tel:0255216247">025-521-6247</a></p></div></div></section>
+</main>
+<footer><div class="w"><div><img src="i/logo_h.png" alt="SWITCH BICYCLE" width="183" height="26" loading="lazy"><p>いつも、シンプルでありたい人へ。<br>それが、スイッチのデイリースタンダード。</p></div><ul><li><a href="https://switch-bicycle.co.jp/faq/" target="_blank" rel="noopener">よくある質問</a></li><li><a href="https://switch-bicycle.co.jp/baa/" target="_blank" rel="noopener">安全基準（BAA）</a></li><li><a href="https://switch-bicycle.co.jp/quality/" target="_blank" rel="noopener">品質保証</a></li><li><a href="https://switch-bicycle.co.jp/company/" target="_blank" rel="noopener">会社案内</a></li><li><a href="https://switch-bicycle.co.jp/recruit/" target="_blank" rel="noopener">採用情報</a></li></ul><p class="cp"><span>© SWITCH BICYCLE</span><span>ご提案用の見本です。公式サイトは switch-bicycle.co.jp</span></p></div></footer>
+<!-- お店の一覧。しんせいさんが確認したお店だけを入れる。例：{"name":"店名","pref":"新潟県","addr":"住所","tel":"","url":""} -->
+<script type="application/json" id="dealers">[]</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 入口と映像。音はボタンを押したときだけ */
+const I=$('#in'),v=$('#v'),H=$('#hero'); let gone=false;
+const end=()=>H.classList.add('end');
+function start(){if(gone)return; gone=true; I.classList.add('off'); document.body.classList.remove('lock'); if(calm){end();return} v.muted=true; const p=v.play(); p&&p.catch(end)}
+$('#sw').onclick=()=>{const a=$('#au'); a.currentTime=0; const p=a.play(); p&&p.catch(()=>{}); I.classList.add('on'); setTimeout(start,calm?0:900)};
+$('#sk').onclick=start; v.onended=end; v.onerror=end;
+if(location.hash&&location.hash!=='#hero'){start()} else $('#sw').focus({preventScroll:true});
+/* メニュー */
+const mb=$('#mb'),nv=$('#nv'); const mn=o=>{nv.classList.toggle('o',o); mb.setAttribute('aria-expanded',o)}; mb.onclick=()=>mn(!nv.classList.contains('o')); nv.onclick=e=>e.target.closest('a')&&mn(false);
+/* 14車種：写真、名前、サイズ、適応身長、写真の幅(m) */
+const B=[['58_1','ルッカ','16・18インチ',100,1.422],['76_4','ルッカ スタンダード','16・18インチ',100,1.426],['59_2','リセエンヌ','20・22・24インチ',120,1.779],['57_2','レインズ','20・22・24インチ',120,1.743],['60_1','マーガレット','22・24インチ',130,1.798],['56_1','ジョッキー','24・26インチ',135,1.864],['78_2','ヴィンセント','27インチ',145,1.943],['75_1','ヴィンセント 2795','27.5インチ',145,1.995],['65_1','スティーリー','27.5インチ',145,2.013],['74_1','サニーサイド 266','26インチ',145,1.967],['66_2','ステップオーバー 266','26インチ',145,1.986],['64_1','ルッカデイリー','27インチ',145,2.097],['72_1','ヴィンセント CC','20インチ',145,1.743],['69_2','エヴァンス','フレーム500mm',160,1.902]];
+const P={0:['lucca','キッズ'],2:['margaret','チルドレン'],6:['sunnyside','デイリーユース']};
+$('#g').innerHTML=B.map((b,i)=>(P[i]?`<li class="ph"><img src="i/${P[i][0]}_with_person_wide.webp" alt="ボーダーの服の人と自転車" loading="lazy"><span>${P[i][1]}</span></li>`:'')+`<li data-d="${b[3]}"><a href="https://switch-bicycle.co.jp/products/dtl.html?id=${b[0].split('_')[0]}" target="_blank" rel="noopener"><span class="pic"><img src="i/${b[0]}.webp" alt="" style="width:${(b[4]/2.097*92).toFixed(1)}%" loading="lazy"></span><b>${b[1]}</b><em><span>${b[3]}cmから　</span><span>${b[2]}</span></em></a></li>`).join('');
+const D=[...new Set(B.map(b=>b[3]))]; $('#hs').insertAdjacentHTML('beforeend','<button data-h="0">すべて</button>'+D.map(d=>`<button data-h="${d}" aria-label="${d}センチの人が乗れる自転車">${d}</button>`).join(''));
+/* 選んだ背の高さで乗れる中から、いちばん近い車種を先に */
+function pick(h){let n=0; $$('#g li').forEach(e=>{const d=+e.dataset.d; e.hidden=h?!(d&&d===h):false; if(d&&!e.hidden)n++}); $$('#hs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===h)); $('#n').textContent=h?`${h}cmから乗れる自転車　${n}車種`:`${n}車種`}
+$('#hs').onclick=e=>{const b=e.target.closest('button'); b&&pick(+b.dataset.h)}; pick(0);
+/* ルッカの色 */
+const C=[['mint','ランディグリーン','#A9C6B7'],['ivory','マルディベージュ','#D9CFB2'],['peach','ジュディピンク','#E3B9B1'],['gray','メルクルディグレー','#A8ADA9'],['yellow','ヴァンドルディイエロー','#E8D594']];
+$('#cs').innerHTML=C.map(c=>`<button style="--c:${c[2]}" aria-label="${c[1]}"><i></i></button>`).join(''); $('#st').innerHTML=C.map(c=>`<img src="i/lucca_${c[0]}.webp" alt="ルッカ ${c[1]}">`).join('');
+const col=i=>{$$('#cs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j)); $$('#st img').forEach((m,j)=>{m.classList.toggle('a',i===j); m.setAttribute('aria-hidden',i!==j)}); $('#cn').textContent=C[i][1]}; $$('#cs button').forEach((b,i)=>b.onclick=()=>col(i)); col(0);
+/* お店 */
+const S=JSON.parse($('#dealers').textContent),pf=$('#pf'),rs=$('#rs');
+'北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ').forEach(p=>pf.add(new Option(p,p)));
+pf.onchange=()=>{rs.textContent=''; if(!pf.value)return; const L=S.filter(s=>s.pref===pf.value); if(!L.length){const p=document.createElement('p'); p.innerHTML='お店の一覧は、ただいま準備中です。<br>お近くの取扱店は、<a href="https://switch-bicycle.co.jp/contact/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">お問い合わせ</a>ください。'; rs.append(p); return}
+ const u=document.createElement('ul'); L.forEach(s=>{const l=document.createElement('li'),b=document.createElement('b'),a=document.createElement('a'); b.textContent=s.name; a.textContent=s.addr; a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.addr); a.target='_blank'; a.rel='noopener'; l.append(b,document.createElement('br'),a); u.append(l)}); rs.append(u)};
+/* 出てくる動き */
+const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('s'); o.unobserve(e.target)}}),{threshold:.12}); $$('.rv').forEach(e=>o.observe(e));
+}
+</script>
+</body>
+</html>
